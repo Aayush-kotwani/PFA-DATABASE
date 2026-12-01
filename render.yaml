@@ -22,12 +22,14 @@ services:
         value: "0"
       - key: ENABLE_SWAGGER
         value: "false"
+      - key: ENABLE_PUBLIC_ENDPOINT
+        value: "false"
       - key: PROXY_FIX_COUNT
         value: "1"
       - key: STORAGE_BACKEND
         value: r2
       - key: JWT_ACCESS_TOKEN_EXPIRES_MINUTES
-        value: "60"
+        value: "480"
       - key: R2_PRESIGNED_URL_EXPIRY
         value: "3600"
       - key: MAX_IMAGE_PIXELS
