@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFA Sterilization — DEL-ANK-001 Profile (F0-DESIGN Preview)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Control Toolbar -->
+  <div class="preview-bar">
+    <div class="preview-bar-left">
+      <span class="preview-badge">F0-DESIGN PREVIEW</span>
+      <span class="preview-title">Page 6: Dog Profile (/dogs/DEL-ANK-001)</span>
+    </div>
+    <div class="preview-controls">
+      <div class="preview-group" role="group" aria-label="Viewport Switcher">
+        <button class="preview-btn active" data-viewport-btn="desktop" onclick="setViewport('desktop')">Desktop 1280px</button>
+        <button class="preview-btn" data-viewport-btn="mobile" onclick="setViewport('mobile')">Mobile 390px</button>
+      </div>
+      <div class="preview-group" role="group" aria-label="Role Switcher">
+        <button class="preview-btn active" data-role-btn="admin" onclick="setRole('admin')">Admin</button>
+        <button class="preview-btn" data-role-btn="volunteer" onclick="setRole('volunteer')">Volunteer</button>
+      </div>
+      <div class="preview-group" role="group" aria-label="Theme Switcher">
+        <button class="preview-btn active" data-theme-btn="forest" onclick="setTheme('forest')">Forest</button>
+        <button class="preview-btn" data-theme-btn="teal" onclick="setTheme('teal')">Teal</button>
+        <button class="preview-btn" data-theme-btn="ocean" onclick="setTheme('ocean')">Ocean</button>
+        <button class="preview-btn" data-dark-btn onclick="toggleDarkMode()">Dark</button>
+      </div>
+      <a class="preview-page-link" href="dashboard.html">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Stage -->
+  <main class="preview-stage" id="preview-stage">
+    <div id="device-frame" class="device-frame mode-desktop">
+      <div class="app-shell">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar" id="desktop-sidebar">
+          <div>
+            <div class="brand-row">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <span class="brand-name">PFA Sterilization</span>
+              <span class="brand-ver">v1.0</span>
+            </div>
+
+            <div class="nav-section">
+              <div class="nav-section-label">Operational</div>
+              <div class="nav-list">
+                <a class="nav-item" href="dashboard.html">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                  <span data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a class="nav-item active" href="dog-profile.html">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  <span data-i18n="nav_dogs">Dog Directory</span>
+                </a>
+                <button class="nav-item cta-subtle" onclick="showToast('Add New Dog 5-step wizard opens in F0b')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                  <span data-i18n="nav_add">Add New Dog</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Vaccinations Due queue')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span data-i18n="nav_due">Vaccinations Due</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Area Directory')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="nav_areas">Area Directory</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-section" data-admin-only>
+              <div class="nav-section-label">Admin</div>
+              <div class="nav-list">
+                <button class="nav-item" onclick="showToast('Admin: User Management')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <span data-i18n="nav_users">User Management</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: Area Setup & Colors')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/></svg>
+                  <span data-i18n="nav_area_setup">Area Setup & Colors</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: System Audit Log')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  <span data-i18n="nav_audit">System Audit Log</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: Reports & Exports')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="nav_reports">Reports & Exports</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <span class="status-online-pill" title="Online">
+              <span class="status-online-dot"></span>
+              <span class="online-label">Online</span>
+            </span>
+          </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="main-column">
+          <!-- Desktop Top Header -->
+          <header class="top-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle Sidebar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </button>
+              <div class="breadcrumb">
+                <a class="breadcrumb-muted" href="dashboard.html" data-i18n="nav_dogs">Dog Directory</a>
+                <span class="breadcrumb-muted">/</span>
+                <span class="mono">DEL-ANK-001</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="search-trigger" onclick="openModal('search-modal')">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  Search
+                </span>
+                <span class="kbd-pill">Ctrl K</span>
+              </button>
+
+              <div class="lang-toggle" role="group" aria-label="Language">
+                <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
+              </div>
+
+              <div class="avatar-wrap" id="avatar-wrap">
+                <button class="avatar-btn" onclick="toggleAvatarMenu()" aria-label="User Menu">AK</button>
+                <div class="avatar-dropdown" id="avatar-dropdown">
+                  <div class="dropdown-user-info">
+                    <div class="dropdown-user-name">Aayush Kapoor</div>
+                    <span class="dropdown-user-role" id="user-role-chip">Admin</span>
+                  </div>
+                  <button class="dropdown-item" onclick="showToast('Profile settings')">My Profile</button>
+                  <button class="dropdown-item danger" onclick="showToast('Signed out')">Sign Out</button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Mobile Top Bar -->
+          <header class="mobile-top-bar">
+            <div class="mobile-brand-left">
+              <a href="dashboard.html" style="display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--color-surface-subtle);" aria-label="Back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </a>
+              <span class="mobile-page-title mono">DEL-ANK-001</span>
+            </div>
+            <div class="mobile-top-right">
+              <div class="lang-toggle">
+                <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
+              </div>
+              <button class="avatar-btn" style="width:34px;height:34px;font-size:12px;" onclick="showToast('Aayush Kapoor')">AK</button>
+            </div>
+          </header>
+
+          <!-- Content Area -->
+          <div class="content-area">
+            <!-- Profile Hero Card (4px area-color left-edge bar) -->
+            <section class="card profile-hero">
+              <div class="profile-hero-left">
+                <button class="profile-photo-btn" onclick="openModal('lightbox-modal')" title="Click to enlarge photo">
+                  <svg class="profile-photo" viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="112" height="112" fill="#E8F2EF"/>
+                    <circle cx="56" cy="48" r="24" fill="#124E3F" opacity="0.18"/>
+                    <path d="M36 36l-8-14 14 6zM76 36l8-14-14 6z" fill="#124E3F" opacity="0.25"/>
+                    <circle cx="48" cy="46" r="3" fill="#0F2922"/>
+                    <circle cx="64" cy="46" r="3" fill="#0F2922"/>
+                    <ellipse cx="56" cy="54" rx="4.5" ry="3" fill="#0F2922"/>
+                    <text x="56" y="96" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#124E3F" font-weight="600">Tap to zoom</text>
+                  </svg>
+                </button>
+                <div>
+                  <h1 class="profile-code">DEL-ANK-001</h1>
+                  <div class="profile-pills">
+                    <span class="badge badge-success">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                      Released
+                    </span>
+                    <span class="area-pill">
+                      <span class="area-dot" style="background:#0D9488;"></span>
+                      Ankur Vihar • Ward 14
+                    </span>
+                    <span class="badge badge-neutral">Ear notch: Yes</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <button class="btn btn-secondary" onclick="showToast('Edit Dog page (/dogs/DEL-ANK-001/edit)')">Edit Dog</button>
+                <button class="btn btn-danger-outline" data-admin-only onclick="openModal('delete-dog-modal')">Delete Dog</button>
+              </div>
+            </section>
+
+            <!-- 5-Tab Navigation -->
+            <div class="tabs-bar" role="tablist">
+              <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+              <button class="tab-btn" data-tab="cases" onclick="switchTab('cases')">Cases (1)</button>
+              <button class="tab-btn" data-tab="vaccinations" onclick="switchTab('vaccinations')">Vaccinations (2)</button>
+              <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">Photos (3)</button>
+              <button class="tab-btn" data-tab="qr" onclick="switchTab('qr')">QR & Tag</button>
+            </div>
+
+            <!-- TAB 1: OVERVIEW -->
+            <div class="tab-panel active" id="tab-overview">
+              <div class="dashboard-grid">
+                <div class="dashboard-col">
+                  <div class="card">
+                    <h2 class="card-title" data-i18n="next_action">Next action</h2>
+                    <p style="margin:0 0 12px;color:var(--color-text-secondary);">Schedule the next anti-rabies booster vaccination.</p>
+                    <div style="margin-bottom:16px;">
+                      <span class="badge badge-warning">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Due in 7 days
+                      </span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('add-vax-modal')">Record Vaccination</button>
+                  </div>
+
+                  <div class="card">
+                    <h2 class="card-title" data-i18n="medical_summary">Medical summary</h2>
+                    <div class="form-grid">
+                      <div>
+                        <div class="detail-item-label">Medical conditions</div>
+                        <div class="detail-item-val">Mild skin infection on left ear (resolved post-op).</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Medical history</div>
+                        <div class="detail-item-val">Sterilized on 18 Nov 2026. No known allergies.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dashboard-col">
+                  <div class="card">
+                    <h2 class="card-title" data-i18n="physical_details">Physical details</h2>
+                    <div class="detail-grid">
+                      <div>
+                        <div class="detail-item-label">Sex</div>
+                        <div class="detail-item-val">Male</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Age Group</div>
+                        <div class="detail-item-val">Adult (3 years)</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Weight</div>
+                        <div class="detail-item-val mono">18.5 kg</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Body Condition</div>
+                        <div class="detail-item-val">Normal</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Coat</div>
+                        <div class="detail-item-val">Black & tan, short</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">Temperament</div>
+                        <div class="detail-item-val">Friendly</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <h2 class="card-title" data-i18n="location">Capture location</h2>
+                    <div class="form-grid">
+                      <div>
+                        <div class="detail-item-label">Address & Landmark</div>
+                        <div class="detail-item-val">Block C Lane 4, near Mother Dairy Booth, Ankur Vihar</div>
+                      </div>
+                      <div>
+                        <div class="detail-item-label">GPS Coordinates</div>
+                        <div class="detail-item-val mono">28.7321, 77.2784</div>
+                      </div>
+                      <div>
+                        <button class="btn btn-secondary btn-sm" onclick="showToast('Opens Google Maps at 28.7321, 77.2784')">Open in Google Maps ↗</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <h2 class="card-title" data-i18n="guardian">Guardian</h2>
+                    <div class="detail-grid">
+                      <div>
+                        <div class="detail-item-label">Name</div>
+                        <div class="detail-item-val">Ramesh Kumar</div>
+                      </div>
+                      <div data-admin-only>
+                        <div class="detail-item-label">Phone (Admin only)</div>
+                        <div class="detail-item-val mono">+91 98765 43210</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: CASES -->
+            <div class="tab-panel" id="tab-cases">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h2 class="card-title" style="margin:0;">Surgical & Clinical History</h2>
+                <button class="btn btn-primary" onclick="openModal('add-case-modal')">+ Add Case</button>
+              </div>
+              <div class="timeline">
+                <div class="card timeline-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <div>
+                      <strong style="color:var(--color-ink-dark);">Spay / Neuter Sterilization</strong>
+                      <span class="badge badge-success" style="margin-left:8px;">Success</span>
+                    </div>
+                    <span class="mono" style="font-size:12px;color:var(--color-text-muted);">Surgery: 18 Nov 2026</span>
+                  </div>
+                  <div class="detail-grid">
+                    <div><div class="detail-item-label">Picked Up</div><div class="detail-item-val">17 Nov 2026 • By Manoj (Van #2)</div></div>
+                    <div><div class="detail-item-label">Surgeon</div><div class="detail-item-val">Dr. Sneha Verma</div></div>
+                    <div><div class="detail-item-label">Recovery</div><div class="detail-item-val">4 days • Released same spot (Yes)</div></div>
+                    <div><div class="detail-item-label">Drop Date</div><div class="detail-item-val">22 Nov 2026 • Block C Lane 4</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: VACCINATIONS -->
+            <div class="tab-panel" id="tab-vaccinations">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h2 class="card-title" style="margin:0;">Vaccination Records</h2>
+                <button class="btn btn-primary" onclick="openModal('add-vax-modal')">+ Add Vaccination</button>
+              </div>
+              <div class="attention-list">
+                <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <div style="font-weight:600;color:var(--color-ink-dark);">Anti-Rabies (ARV)</div>
+                    <div style="font-size:13px;color:var(--color-text-muted);margin-top:4px;">Given: <span class="mono">18 Nov 2026</span> • Batch: <span class="mono">ARV-2026-884</span> • By Dr. Sneha Verma</div>
+                  </div>
+                  <span class="badge badge-warning">Next Due: 18 Nov 2027 (Due in 7 days)</span>
+                </div>
+                <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <div style="font-weight:600;color:var(--color-ink-dark);">7-in-1 (DHPPiL)</div>
+                    <div style="font-size:13px;color:var(--color-text-muted);margin-top:4px;">Given: <span class="mono">18 Nov 2026</span> • Batch: <span class="mono">DHP-441</span> • By Dr. Sneha Verma</div>
+                  </div>
+                  <span class="badge badge-success">Upcoming: 18 Nov 2027</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: PHOTOS -->
+            <div class="tab-panel" id="tab-photos">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                <h2 class="card-title" style="margin:0;">Photo Gallery (3 / 15)</h2>
+                <button class="btn btn-primary" onclick="openModal('upload-photo-modal')">Take / Upload Photo</button>
+              </div>
+              <div class="photos-grid">
+                <div class="photo-card">
+                  <svg viewBox="0 0 240 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#E8F2EF"/><circle cx="120" cy="74" r="32" fill="#124E3F" opacity="0.2"/><text x="120" y="136" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#124E3F">Intake Photo</text></svg>
+                  <div class="photo-card-meta">
+                    <span class="badge badge-warning">intake</span>
+                    <span class="badge badge-success">Primary</span>
+                  </div>
+                </div>
+                <div class="photo-card">
+                  <svg viewBox="0 0 240 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#DBEAFE"/><circle cx="120" cy="74" r="32" fill="#1E40AF" opacity="0.18"/><text x="120" y="136" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1E40AF">Post-Surgery</text></svg>
+                  <div class="photo-card-meta">
+                    <span class="badge badge-info">post_surgery</span>
+                    <span style="font-size:12px;color:var(--color-text-muted);">18 Nov</span>
+                  </div>
+                </div>
+                <div class="photo-card">
+                  <svg viewBox="0 0 240 160" width="100%" height="160" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="160" fill="#D1FAE5"/><circle cx="120" cy="74" r="32" fill="#065F46" opacity="0.18"/><text x="120" y="136" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#065F46">Release Photo</text></svg>
+                  <div class="photo-card-meta">
+                    <span class="badge badge-success">release</span>
+                    <span style="font-size:12px;color:var(--color-text-muted);">22 Nov</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: QR & TAG -->
+            <div class="tab-panel" id="tab-qr">
+              <div class="card" style="max-width:520px;">
+                <h2 class="card-title">QR Code & Collar Tag</h2>
+                <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px;">
+                  <svg width="136" height="136" viewBox="0 0 136 136" style="border:1px solid var(--color-border);border-radius:12px;background:#fff;padding:8px;">
+                    <rect x="8" y="8" width="36" height="36" fill="none" stroke="#0F2922" stroke-width="6"/>
+                    <rect x="18" y="18" width="16" height="16" fill="#0F2922"/>
+                    <rect x="92" y="8" width="36" height="36" fill="none" stroke="#0F2922" stroke-width="6"/>
+                    <rect x="102" y="18" width="16" height="16" fill="#0F2922"/>
+                    <rect x="8" y="92" width="36" height="36" fill="none" stroke="#0F2922" stroke-width="6"/>
+                    <rect x="18" y="102" width="16" height="16" fill="#0F2922"/>
+                    <rect x="56" y="16" width="10" height="10" fill="#0F2922"/>
+                    <rect x="70" y="30" width="10" height="10" fill="#0F2922"/>
+                    <rect x="56" y="56" width="24" height="24" fill="#124E3F"/>
+                    <rect x="92" y="64" width="14" height="14" fill="#0F2922"/>
+                    <rect x="64" y="96" width="16" height="16" fill="#0F2922"/>
+                    <rect x="96" y="96" width="26" height="26" fill="#0F2922"/>
+                  </svg>
+                  <div>
+                    <div class="mono" style="font-size:18px;font-weight:700;color:var(--color-ink-dark);">DEL-ANK-001</div>
+                    <p style="margin:6px 0 0;font-size:13px;color:var(--color-text-muted);">Authenticated staff lookup QR. Scanning opens this dog's profile for logged-in PFA staff.</p>
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-primary" onclick="showToast('Downloading DEL-ANK-001_qr.png')">Download PNG QR</button>
+                  <button class="btn btn-secondary" onclick="showToast('Opens Printable 85×54mm Tag (/dogs/DEL-ANK-001/tag)')">Open Printable Tag</button>
+                  <button class="btn btn-danger-outline" data-admin-only onclick="openModal('rotate-qr-modal')">Rotate QR Token</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Bottom Nav -->
+          <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+            <a class="bottom-tab" href="dashboard.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Home</span>
+            </a>
+            <a class="bottom-tab active" href="dog-profile.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              <span>Dogs</span>
+            </a>
+            <div class="bottom-fab-slot">
+              <button class="bottom-fab" onclick="showToast('Add New Dog 5-step wizard')" aria-label="Add New Dog">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <button class="bottom-tab" onclick="showToast('Vaccinations Due')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Due</span>
+            </button>
+            <button class="bottom-tab" onclick="openMobileMore()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span>More</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Mobile More Slide-up Drawer -->
+      <div class="mobile-drawer-backdrop" id="mobile-more-drawer" onclick="if(event.target===this) closeMobileMore()">
+        <div class="mobile-drawer-sheet">
+          <div class="drawer-handle"></div>
+          <div class="nav-list">
+            <button class="nav-item" onclick="closeMobileMore(); showToast('Area Directory')">Area Directory</button>
+            <button class="nav-item" onclick="closeMobileMore(); showToast('My Profile')">Profile & Password</button>
+            <button class="nav-item" data-admin-only onclick="closeMobileMore(); showToast('Admin: User Management')">User Management</button>
+            <button class="nav-item" style="color:var(--color-danger-text);" onclick="closeMobileMore(); showToast('Signed out')">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dialogs & Modals -->
+  <div class="modal-backdrop" id="add-vax-modal" onclick="if(event.target===this) closeModal('add-vax-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Record Vaccination</h3>
+        <button class="icon-close-btn" onclick="closeModal('add-vax-modal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Vaccine Name</label>
+          <select class="form-select"><option>Anti-Rabies (ARV)</option><option>7-in-1 (DHPPiL)</option><option>Deworming</option></select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Date Administered</label>
+          <input class="form-input" type="date" value="2026-12-01" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Batch Number</label>
+          <input class="form-input" type="text" placeholder="e.g. ARV-2026-901" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('add-vax-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('add-vax-modal'); showToast('Vaccination recorded')">Save Vaccination</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="add-case-modal" onclick="if(event.target===this) closeModal('add-case-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Surgical Case</h3>
+        <button class="icon-close-btn" onclick="closeModal('add-case-modal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Pickup Date</label>
+          <input class="form-input" type="date" value="2026-12-01" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Procedure</label>
+          <input class="form-input" type="text" value="Spay / Neuter Sterilization" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Surgery Outcome</label>
+          <select class="form-select"><option>success</option><option>complication</option><option>death</option></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('add-case-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="closeModal('add-case-modal'); showToast('Surgical case saved')">Save Case</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="upload-photo-modal" onclick="if(event.target===this) closeModal('upload-photo-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Take / Upload Photo</h3>
+        <button class="icon-close-btn" onclick="closeModal('upload-photo-modal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <button class="btn btn-primary" onclick="showToast('Camera capture ready (max 1200px JPEG)')">Take Photo with Camera</button>
+        <div class="form-field">
+          <label class="form-label">Photo Type</label>
+          <select class="form-select"><option>intake</option><option>post_surgery</option><option>release</option><option>other</option></select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('upload-photo-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="delete-dog-modal" onclick="if(event.target===this) closeModal('delete-dog-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Delete Dog Record?</h3>
+        <button class="icon-close-btn" onclick="closeModal('delete-dog-modal')">✕</button>
+      </div>
+      <p style="margin:0;color:var(--color-text-secondary);">Are you sure you want to permanently delete <strong class="mono">DEL-ANK-001</strong> and all linked surgical cases and photos? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('delete-dog-modal')">Cancel</button>
+        <button class="btn btn-danger" onclick="closeModal('delete-dog-modal'); showToast('Delete cancelled in preview')">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rotate-qr-modal" onclick="if(event.target===this) closeModal('rotate-qr-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Rotate QR Token?</h3>
+        <button class="icon-close-btn" onclick="closeModal('rotate-qr-modal')">✕</button>
+      </div>
+      <p style="margin:0;color:var(--color-text-secondary);">Warning: Rotating the QR token will invalidate all existing physical collar tags printed for <strong class="mono">DEL-ANK-001</strong>. Continue?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('rotate-qr-modal')">Cancel</button>
+        <button class="btn btn-danger" onclick="closeModal('rotate-qr-modal'); showToast('QR Token rotated')">Rotate Token</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lightbox-modal" onclick="if(event.target===this) closeModal('lightbox-modal')">
+    <div class="modal-card" style="max-width:420px;text-align:center;">
+      <div class="modal-header">
+        <h3 class="modal-title mono">DEL-ANK-001 — Primary Photo</h3>
+        <button class="icon-close-btn" onclick="closeModal('lightbox-modal')">✕</button>
+      </div>
+      <svg viewBox="0 0 240 240" width="100%" height="240" style="border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="240" fill="#E8F2EF"/>
+        <circle cx="120" cy="110" r="56" fill="#124E3F" opacity="0.18"/>
+        <text x="120" y="205" text-anchor="middle" font-size="13" font-family="Inter, sans-serif" fill="#124E3F" font-weight="600">Intake Photo Preview (1200px max)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="search-modal" onclick="if(event.target===this) closeModal('search-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick Search</h3>
+        <button class="icon-close-btn" onclick="closeModal('search-modal')">✕</button>
+      </div>
+      <input class="form-input" type="text" placeholder="Search by dog code, landmark, or guardian..." />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Mobile screen page 1 Login ->  https://www.figma.com/design/NPns7OBSLkbruuouaeqAZQ/PFA-Mobile-App-%E2%80%94-Login-Screen?node-id=0-1&t=nwopeiZka9cxShYF-1
+
+
+Mobile screen page 2 404 Not found-> https://www.figma.com/design/GHCcEDRHlLw7BVjRfgZpbG/PFA-Dog-Sterilization---Vaccination-App-%E2%80%94-Mobile-UI?node-id=0-1&t=TerJJUoI9E8DvjmV-1
+
+
+Mobile screens from 12 to 20 / user management to /Add photo -> 
+
+https://www.figma.com/design/GHCcEDRHlLw7BVjRfgZpbG/PFA-Dog-Sterilization---Vaccination-App-%E2%80%94-Mobile-UI?node-id=1-59&t=TerJJUoI9E8DvjmV-1
+
+
+Desktop — Login & 404 page 1 and 2 -> https://www.figma.com/design/tGuAjZJhTjlrC6fISsr6YE/PFA-Dog-Sterilization---Vaccination-App-%E2%80%94-Desktop-UI?t=TerJJUoI9E8DvjmV-1
+
+Desktop — Core App (Pages 3–11) ->https://www.figma.com/design/tGuAjZJhTjlrC6fISsr6YE/PFA-Dog-Sterilization---Vaccination-App-%E2%80%94-Desktop-UI?node-id=6-2&t=TerJJUoI9E8DvjmV-1
+
+Desktop — Admin, Errors & Drawers pages(12 to 20)-> https://www.figma.com/design/tGuAjZJhTjlrC6fISsr6YE/PFA-Dog-Sterilization---Vaccination-App-%E2%80%94-Desktop-UI?node-id=11-2&t=TerJJUoI9E8DvjmV-1

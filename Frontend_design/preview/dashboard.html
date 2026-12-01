@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFA Sterilization — Dashboard (F0-DESIGN Preview)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preview Control Toolbar -->
+  <div class="preview-bar">
+    <div class="preview-bar-left">
+      <span class="preview-badge">F0-DESIGN PREVIEW</span>
+      <span class="preview-title">Page 3: Dashboard (/)</span>
+    </div>
+    <div class="preview-controls">
+      <div class="preview-group" role="group" aria-label="Viewport Switcher">
+        <button class="preview-btn active" data-viewport-btn="desktop" onclick="setViewport('desktop')">Desktop 1280px</button>
+        <button class="preview-btn" data-viewport-btn="mobile" onclick="setViewport('mobile')">Mobile 390px</button>
+      </div>
+      <div class="preview-group" role="group" aria-label="Role Switcher">
+        <button class="preview-btn active" data-role-btn="admin" onclick="setRole('admin')">Admin</button>
+        <button class="preview-btn" data-role-btn="volunteer" onclick="setRole('volunteer')">Volunteer</button>
+      </div>
+      <div class="preview-group" role="group" aria-label="Theme Switcher">
+        <button class="preview-btn active" data-theme-btn="forest" onclick="setTheme('forest')">Forest</button>
+        <button class="preview-btn" data-theme-btn="teal" onclick="setTheme('teal')">Teal</button>
+        <button class="preview-btn" data-theme-btn="ocean" onclick="setTheme('ocean')">Ocean</button>
+        <button class="preview-btn" data-dark-btn onclick="toggleDarkMode()">Dark</button>
+      </div>
+      <a class="preview-page-link" href="dog-profile.html">Open Dog Profile →</a>
+    </div>
+  </div>
+
+  <!-- Stage -->
+  <main class="preview-stage" id="preview-stage">
+    <div id="device-frame" class="device-frame mode-desktop">
+      <div class="app-shell">
+        <!-- Desktop Sidebar -->
+        <aside class="sidebar" id="desktop-sidebar">
+          <div>
+            <div class="brand-row">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <span class="brand-name">PFA Sterilization</span>
+              <span class="brand-ver">v1.0</span>
+            </div>
+
+            <div class="nav-section">
+              <div class="nav-section-label">Operational</div>
+              <div class="nav-list">
+                <a class="nav-item active" href="dashboard.html">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                  <span data-i18n="nav_dashboard">Dashboard</span>
+                </a>
+                <a class="nav-item" href="dog-profile.html">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  <span data-i18n="nav_dogs">Dog Directory</span>
+                </a>
+                <button class="nav-item cta-subtle" onclick="showToast('Add New Dog 5-step wizard opens in F0b')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                  <span data-i18n="nav_add">Add New Dog</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Vaccinations Due queue')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span data-i18n="nav_due">Vaccinations Due</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Area Directory')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="nav_areas">Area Directory</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-section" data-admin-only>
+              <div class="nav-section-label">Admin</div>
+              <div class="nav-list">
+                <button class="nav-item" onclick="showToast('Admin: User Management')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span data-i18n="nav_users">User Management</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: Area Setup & Colors')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  <span data-i18n="nav_area_setup">Area Setup & Colors</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: System Audit Log')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  <span data-i18n="nav_audit">System Audit Log</span>
+                </button>
+                <button class="nav-item" onclick="showToast('Admin: Reports & Exports')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="nav_reports">Reports & Exports</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-footer">
+            <span class="status-online-pill" title="Online">
+              <span class="status-online-dot"></span>
+              <span class="online-label">Online</span>
+            </span>
+          </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div class="main-column">
+          <!-- Desktop Top Header -->
+          <header class="top-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" aria-label="Toggle Sidebar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </button>
+              <div class="breadcrumb" data-i18n="nav_dashboard">Dashboard</div>
+            </div>
+            <div class="header-actions">
+              <button class="search-trigger" onclick="openModal('search-modal')">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  Search
+                </span>
+                <span class="kbd-pill">Ctrl K</span>
+              </button>
+
+              <div class="lang-toggle" role="group" aria-label="Language">
+                <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
+              </div>
+
+              <div class="avatar-wrap" id="avatar-wrap">
+                <button class="avatar-btn" onclick="toggleAvatarMenu()" aria-label="User Menu">AK</button>
+                <div class="avatar-dropdown" id="avatar-dropdown">
+                  <div class="dropdown-user-info">
+                    <div class="dropdown-user-name">Aayush Kapoor</div>
+                    <span class="dropdown-user-role" id="user-role-chip">Admin</span>
+                  </div>
+                  <button class="dropdown-item" onclick="showToast('Profile settings')">My Profile</button>
+                  <button class="dropdown-item danger" onclick="showToast('Signed out')">Sign Out</button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Mobile Top Bar -->
+          <header class="mobile-top-bar">
+            <div class="mobile-brand-left">
+              <div class="brand-mark" style="width:28px;height:28px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="mobile-page-title" data-i18n="nav_dashboard">Dashboard</span>
+            </div>
+            <div class="mobile-top-right">
+              <div class="lang-toggle">
+                <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
+                <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
+              </div>
+              <button class="avatar-btn" style="width:34px;height:34px;font-size:12px;" onclick="showToast('Aayush Kapoor (Profile)')">AK</button>
+            </div>
+          </header>
+
+          <!-- Content Area -->
+          <div class="content-area">
+            <div class="page-header-row">
+              <div>
+                <h1 class="page-h1" data-i18n="greeting">Good afternoon, Aayush</h1>
+                <p class="page-subtitle" data-i18n="subtitle_dash">Here’s what needs attention today.</p>
+              </div>
+              <select class="form-select" id="area-filter" style="min-width:168px;" onchange="filterDashboardArea(this.value)">
+                <option value="all">All areas</option>
+                <option value="ankur">Ankur Vihar (Ward 14)</option>
+                <option value="civil">Civil Lines (Ward 12)</option>
+                <option value="railway">Railway Colony (Ward 8)</option>
+                <option value="bus">Bus Stand (Ward 3)</option>
+              </select>
+            </div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+              <a class="kpi-card" href="dog-profile.html">
+                <div class="kpi-value" id="kpi-total">1,284</div>
+                <div class="kpi-label" data-i18n="kpi_total">Total Dogs Registered</div>
+                <div class="kpi-meta">View dogs →</div>
+              </a>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpi-month">148</div>
+                <div class="kpi-label" data-i18n="kpi_month">Sterilized This Month</div>
+                <div class="kpi-meta" style="color:var(--color-success-text);">+12% vs last month</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpi-recovery">23</div>
+                <div class="kpi-label" data-i18n="kpi_recovery">Currently In Recovery</div>
+                <div><span class="badge badge-info">Needs release</span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpi-due">39</div>
+                <div class="kpi-label" data-i18n="kpi_due">Vaccinations Due / Overdue</div>
+                <div><span class="badge badge-danger">3 overdue</span></div>
+              </div>
+            </section>
+
+            <!-- Dashboard Grid -->
+            <section class="dashboard-grid">
+              <!-- Left Column -->
+              <div class="dashboard-col">
+                <div class="card">
+                  <h2 class="card-title" data-i18n="chart_title">Sterilizations — last 6 months</h2>
+                  <div class="bar-chart">
+                    <div class="bar-col">
+                      <span class="bar-val">84</span>
+                      <div class="bar-rect" style="height:56%;"></div>
+                      <span class="bar-month">Jun</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-val">96</span>
+                      <div class="bar-rect" style="height:64%;"></div>
+                      <span class="bar-month">Jul</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-val">112</span>
+                      <div class="bar-rect" style="height:75%;"></div>
+                      <span class="bar-month">Aug</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-val">124</span>
+                      <div class="bar-rect" style="height:83%;"></div>
+                      <span class="bar-month">Sep</span>
+                    </div>
+                    <div class="bar-col">
+                      <span class="bar-val">132</span>
+                      <div class="bar-rect" style="height:89%;"></div>
+                      <span class="bar-month">Oct</span>
+                    </div>
+                    <div class="bar-col is-latest">
+                      <span class="bar-val">148</span>
+                      <div class="bar-rect" style="height:100%;"></div>
+                      <span class="bar-month">Nov</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h2 class="card-title" data-i18n="needs_attention">Needs attention</h2>
+                  <div class="attention-list" id="attention-list">
+                    <div class="attention-row" data-area="ankur">
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#E6F4F1"/><circle cx="24" cy="22" r="10" fill="#124E3F" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#124E3F" stroke-width="2" fill="none"/></svg>
+                      <div class="attention-info">
+                        <div class="attention-title">
+                          <span class="mono">DEL-ANK-001</span>
+                          <span class="area-pill"><span class="area-dot" style="background:#0D9488;"></span>Ankur Vihar</span>
+                        </div>
+                        <div style="margin-top:6px;">
+                          <span class="badge badge-danger">Vaccination overdue</span>
+                        </div>
+                      </div>
+                      <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
+                    </div>
+
+                    <div class="attention-row" data-area="civil">
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#EFF6FF"/><circle cx="24" cy="22" r="10" fill="#2563EB" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#2563EB" stroke-width="2" fill="none"/></svg>
+                      <div class="attention-info">
+                        <div class="attention-title">
+                          <span class="mono">DEL-CA-014</span>
+                          <span class="area-pill"><span class="area-dot" style="background:#2563EB;"></span>Civil Lines</span>
+                        </div>
+                        <div style="margin-top:6px;">
+                          <span class="badge badge-warning">Recovery window exceeded (4d)</span>
+                        </div>
+                      </div>
+                      <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
+                    </div>
+
+                    <div class="attention-row" data-area="railway">
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#FEF3C7"/><circle cx="24" cy="22" r="10" fill="#D97706" opacity="0.25"/><path d="M16 34c2-5 14-5 16 0" stroke="#D97706" stroke-width="2" fill="none"/></svg>
+                      <div class="attention-info">
+                        <div class="attention-title">
+                          <span class="mono">DEL-RB-027</span>
+                          <span class="area-pill"><span class="area-dot" style="background:#D97706;"></span>Railway Colony</span>
+                        </div>
+                        <div style="margin-top:6px;">
+                          <span class="badge badge-info">Awaiting release</span>
+                        </div>
+                      </div>
+                      <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="dashboard-col">
+                <div class="card">
+                  <h2 class="card-title" data-i18n="dogs_by_area">Dogs by area</h2>
+                  <div class="area-bar-row">
+                    <div class="area-bar-header">
+                      <span><span class="area-dot" style="display:inline-block;background:#0D9488;margin-right:6px;"></span>Ankur Vihar</span>
+                      <span class="mono">312 dogs</span>
+                    </div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:90%;background:#0D9488;"></div></div>
+                  </div>
+                  <div class="area-bar-row">
+                    <div class="area-bar-header">
+                      <span><span class="area-dot" style="display:inline-block;background:#2563EB;margin-right:6px;"></span>Civil Lines</span>
+                      <span class="mono">268 dogs</span>
+                    </div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:77%;background:#2563EB;"></div></div>
+                  </div>
+                  <div class="area-bar-row">
+                    <div class="area-bar-header">
+                      <span><span class="area-dot" style="display:inline-block;background:#D97706;margin-right:6px;"></span>Railway Colony</span>
+                      <span class="mono">214 dogs</span>
+                    </div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:62%;background:#D97706;"></div></div>
+                  </div>
+                  <div class="area-bar-row">
+                    <div class="area-bar-header">
+                      <span><span class="area-dot" style="display:inline-block;background:#7C3AED;margin-right:6px;"></span>Bus Stand</span>
+                      <span class="mono">186 dogs</span>
+                    </div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:53%;background:#7C3AED;"></div></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h2 class="card-title" data-i18n="recent_activity">Recent activity</h2>
+                  <div class="activity-item">
+                    <div class="activity-text"><span class="mono">DEL-ANK-001</span> was sterilized & released</div>
+                    <div class="activity-time">Today, 11:32 AM</div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-text">New dog registered in Civil Lines</div>
+                    <div class="activity-time">Today, 9:18 AM</div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-text">Vaccination recorded for <span class="mono">DEL-CA-014</span></div>
+                    <div class="activity-time">Yesterday, 5:42 PM</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Mobile Bottom Nav -->
+          <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+            <a class="bottom-tab active" href="dashboard.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Home</span>
+            </a>
+            <a class="bottom-tab" href="dog-profile.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              <span>Dogs</span>
+            </a>
+            <div class="bottom-fab-slot">
+              <button class="bottom-fab" onclick="showToast('Add New Dog 5-step wizard')" aria-label="Add New Dog">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <button class="bottom-tab" onclick="showToast('Vaccinations Due')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Due</span>
+            </button>
+            <button class="bottom-tab" onclick="openMobileMore()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span>More</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Mobile More Slide-up Drawer -->
+      <div class="mobile-drawer-backdrop" id="mobile-more-drawer" onclick="if(event.target===this) closeMobileMore()">
+        <div class="mobile-drawer-sheet">
+          <div class="drawer-handle"></div>
+          <div class="nav-list">
+            <button class="nav-item" onclick="closeMobileMore(); showToast('Area Directory')">Area Directory</button>
+            <button class="nav-item" onclick="closeMobileMore(); showToast('My Profile')">Profile & Password</button>
+            <button class="nav-item" data-admin-only onclick="closeMobileMore(); showToast('Admin: User Management')">User Management</button>
+            <button class="nav-item" data-admin-only onclick="closeMobileMore(); showToast('Admin: Area Setup & Colors')">Area Setup & Colors</button>
+            <button class="nav-item" data-admin-only onclick="closeMobileMore(); showToast('Admin: Reports & Exports')">Reports & Exports</button>
+            <button class="nav-item" style="color:var(--color-danger-text);" onclick="closeMobileMore(); showToast('Signed out')">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Search Modal (Ctrl K) -->
+  <div class="modal-backdrop" id="search-modal" onclick="if(event.target===this) closeModal('search-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick Search</h3>
+        <button class="icon-close-btn" onclick="closeModal('search-modal')" aria-label="Close">✕</button>
+      </div>
+      <div class="form-field">
+        <input class="form-input" type="text" placeholder="Search by dog code, landmark, or guardian..." autofocus />
+      </div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <a class="attention-row" href="dog-profile.html">
+          <div class="attention-info">
+            <div class="attention-title"><span class="mono">DEL-ANK-001</span> • Ankur Vihar</div>
+            <div style="font-size:12px;color:var(--color-text-muted);">Released • Near Mother Dairy Booth</div>
+          </div>
+          <span class="badge badge-success">Open →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function filterDashboardArea(val) {
+      const kpis = {
+        all: ['1,284', '148', '23', '39'],
+        ankur: ['312', '42', '6', '11'],
+        civil: ['268', '34', '8', '9'],
+        railway: ['214', '29', '5', '12'],
+        bus: ['186', '21', '4', '7'],
+      };
+      const [total, month, rec, due] = kpis[val] || kpis.all;
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-month').textContent = month;
+      document.getElementById('kpi-recovery').textContent = rec;
+      document.getElementById('kpi-due').textContent = due;
+
+      document.querySelectorAll('#attention-list .attention-row').forEach(row => {
+        row.style.display = (val === 'all' || row.dataset.area === val) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
