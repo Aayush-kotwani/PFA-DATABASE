@@ -74,9 +74,10 @@ class Config:
     JWT_SECRET_KEY = _resolve_secret(
         "JWT_SECRET_KEY", "dev-only-insecure-jwt-key-do-not-use-in-prod"
     )
-    JWT_ACCESS_TOKEN_EXPIRES = timedelta(
-        minutes=int(os.getenv("JWT_ACCESS_TOKEN_EXPIRES_MINUTES", "60"))
+    JWT_ACCESS_TOKEN_EXPIRES_MINUTES = int(
+        os.getenv("JWT_ACCESS_TOKEN_EXPIRES_MINUTES", "480")
     )
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=JWT_ACCESS_TOKEN_EXPIRES_MINUTES)
 
     SQLALCHEMY_DATABASE_URI = _normalize_db_url(os.getenv("DATABASE_URL", ""))
     SQLALCHEMY_TRACK_MODIFICATIONS = False
@@ -125,6 +126,9 @@ class Config:
 
     PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:5000").rstrip("/")
     NGO_CONTACT_TEXT = os.getenv("NGO_CONTACT_TEXT", "Animal Welfare NGO Helpline")
+    ENABLE_PUBLIC_ENDPOINT = (
+        os.getenv("ENABLE_PUBLIC_ENDPOINT", "false").strip().lower() == "true"
+    )
 
 
 class TestingConfig(Config):

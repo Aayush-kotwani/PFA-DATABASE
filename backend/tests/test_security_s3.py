@@ -97,9 +97,10 @@ def test_change_password_and_token_revocation(client):
 
 
 def test_rotate_public_token_permissions_and_invalidation(
-    client, admin_headers, volunteer_headers, sample_area
+    app, client, admin_headers, volunteer_headers, sample_area
 ):
     """SEC-13: Admin-only token rotation invalidates old QR URL and activates new token."""
+    app.config["ENABLE_PUBLIC_ENDPOINT"] = True
     dog = _create_dog(client, admin_headers, sample_area.id)
     dog_id = dog["id"]
     old_token = dog["public_token"]

@@ -170,3 +170,7 @@ pfa new db app/
 - [x] **D3**: Interactive production first-admin creation script (`backend/scripts/create_admin.py`).
 - [x] **D4**: End-to-end smoke and security verification script (`backend/scripts/smoke_test.py`) with `--safe` read-only mode.
 - [x] **D5**: Root deployment & operations guide (`DEPLOYMENT.md`).
+- **Backend Pre-Frontend Tweaks (`backend-tweaks`)**:
+  - `ENABLE_PUBLIC_ENDPOINT` (default `false`): when `false`, `GET /api/public/dogs/<public_token>` returns `404` and QR PNGs encode `<PUBLIC_BASE_URL>/dogs/<id>` (staff-only route).
+  - `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` default updated to `480` (8 hours).
+  - Dev-only fake data seeder (`backend/scripts/seed_dev_data.py`) populated 12 `TEST-` dogs, 10 cases, 12 vaccinations, and 4 WebP photos into `pfa-dog-sterilization-db`.

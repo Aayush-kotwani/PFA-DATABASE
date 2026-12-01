@@ -36,6 +36,7 @@ def _volunteer_headers(client) -> dict[str, str]:
 def test_qr_png_and_public_dog_endpoint(app, client):
     """Verify QR PNG generation, strict public allow-list, and 404 on invalid/deleted dogs."""
     app.config["STORAGE_BACKEND"] = "local"
+    app.config["ENABLE_PUBLIC_ENDPOINT"] = True
     vol_headers = _volunteer_headers(client)
     adm_headers = _admin_headers(client)
 
