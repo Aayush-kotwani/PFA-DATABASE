@@ -82,4 +82,39 @@ describe('Axios API client interceptors', () => {
     expect(ui.toasts).toHaveLength(4);
     expect(ui.toasts[1].retryAfter).toBe(45);
   });
+
+  it('does NOT clear session, redirect, or show global toast on 401/429 from /api/auth/login', async () => {
+    const auth = useAuthStore();
+    const ui = useUiStore();
+    auth.setAuth('existing-token', { id: 1, role: 'admin' });
+    const logoutSpy = vi.spyOn(auth, 'logout');
+
+    const errHandler = client.interceptors.response.handlers[0].rejected;
+
+    await expect(
+      errHandler({
+        config: { url: '/api/auth/login' },
+        response: {
+          status: 401,
+          data: { error: { code: 'INVALID_CREDENTIALS', message: 'Invalid email or password' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 401, code: 'INVALID_CREDENTIALS' });
+
+    await expect(
+      errHandler({
+        config: { url: '/api/auth/login' },
+        response: {
+          status: 429,
+          headers: { 'retry-after': '60' },
+          data: { error: { code: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 429, retryAfter: 60 });
+
+    expect(logoutSpy).not.toHaveBeenCalled();
+    expect(auth.token).toBe('existing-token');
+    expect(routerMock.replace).not.toHaveBeenCalled();
+    expect(ui.toasts).toHaveLength(0);
+  });
 });

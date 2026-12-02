@@ -32,6 +32,13 @@ export function createApiClient({ routerRef = null } = {}) {
       const normalized = normalizeApiError(error);
       const auth = useAuthStore();
       const ui = useUiStore();
+      const requestUrl = String(error?.config?.url || '');
+      const isLoginRequest = requestUrl === '/api/auth/login' || requestUrl.endsWith('/api/auth/login');
+
+      // Login endpoint handles its own 401/403/422/429 inline banners without clearing existing state or global toasts
+      if (isLoginRequest) {
+        return Promise.reject(normalized);
+      }
 
       if (normalized.status === 401) {
         auth.logout();

@@ -13,6 +13,7 @@ describe('safeRedirect', () => {
     expect(safeRedirect('http://evil.example.com')).toBe('/');
     expect(safeRedirect('//evil.example.com/dogs/1')).toBe('/');
     expect(safeRedirect('/\\evil.example.com')).toBe('/');
+    expect(safeRedirect('javascript:alert(1)')).toBe('/');
     expect(safeRedirect('dogs/1')).toBe('/');
   });
 

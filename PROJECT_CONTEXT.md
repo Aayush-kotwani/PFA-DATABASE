@@ -190,7 +190,7 @@ pfa new db app/
 - [x] **F0a**: Contract check comparing spec, `design.md`, and `backend/openapi.json` (read-only; mismatch table + endpoints per page + up to 8 questions).
 - [x] **F0b**: Scaffold `frontend/` (Vue 3, Vite, PrimeVue + Tailwind, tokens, Axios interceptors, Pinia, Vue Query, Router guards, `usePermissions()`, i18n EN+HI, base components, style guide, `.env.example`, `_headers`/`_redirects`, initial unit tests).
   - *Note*: Set up the CSS-variable token system supporting `data-theme` (`light`/`dark`) and `data-preset` (`forest`/`teal`/`ocean`).
-- [ ] **P1**: Login (`/login`) — form, Zod validation, eye toggle, 401/403/429 countdown, redirect, language toggle + unit tests.
+- [x] **P1**: Login (`/login`) — form, Zod validation, eye toggle, 401/403/429 countdown, redirect, language toggle + unit tests.
 - [ ] **P2**: Error & Guard Views — 404 Not Found (`*`), Access Denied, and friendly 500 / Network Error state + unit tests.
 - [ ] **P3a**: App Shell & Navigation — desktop sidebar/top bar, mobile bottom nav + More drawer, network status pill, global search shortcut (`Ctrl+K`) in top bar (no in-app QR scanner; phone's native camera opens `/dogs/:id`) + unit tests.
   - *Note*: Dark-mode toggle in the top bar.

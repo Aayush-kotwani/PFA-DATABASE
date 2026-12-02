@@ -15,7 +15,7 @@ export function registerRouterGuards(router) {
       };
     }
 
-    if (to.path === '/login' && auth.isAuthenticated) {
+    if ((to.path === '/login' || to.meta.guestOnly) && auth.isAuthenticated) {
       const target = safeRedirect(to.query.redirect, '/');
       return target;
     }

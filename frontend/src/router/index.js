@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerRouterGuards } from '@/router/guards';
+import LoginView from '@/views/auth/LoginView.vue';
+import TempLandingView from '@/views/TempLandingView.vue';
 
 const PlaceholderView = {
   template: '<div class="p-8 text-center">Route scaffolded — implemented in upcoming phase.</div>',
@@ -9,13 +11,13 @@ const routes = [
   {
     path: '/login',
     name: 'login',
-    component: PlaceholderView,
-    meta: { requiresAuth: false },
+    component: LoginView,
+    meta: { requiresAuth: false, guestOnly: true },
   },
   {
     path: '/',
     name: 'dashboard',
-    component: PlaceholderView,
+    component: TempLandingView,
     meta: { requiresAuth: true },
   },
   {

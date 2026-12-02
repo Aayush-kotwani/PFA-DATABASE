@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "PFA Sterilization",
+    "portalTitle": "Dog Sterilization & Health Portal",
     "loading": "Loading field records...",
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -10,17 +11,33 @@
     "online": "Online",
     "offline": "Offline",
     "noData": "No records found",
-    "retry": "Retry"
+    "retry": "Retry",
+    "toggleDark": "Toggle dark mode"
   },
   "auth": {
     "signIn": "Sign In",
+    "signingIn": "Signing in...",
     "signOut": "Sign Out",
     "email": "Email",
+    "emailPlaceholder": "staff{'@'}ngo.org",
     "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "sessionExpired": "Your session has expired. Please sign in again.",
     "accessDenied": "Access Denied",
     "accessDeniedDesc": "Administrative privileges are required to view this page.",
-    "rateLimited": "Rate limited. Retrying in {seconds}s"
+    "rateLimited": "Rate limited. Retrying in {seconds}s",
+    "loginRateLimited": "Too many failed attempts. Try again in {seconds} seconds.",
+    "invalidCredentials": "Invalid email or password.",
+    "accountInactive": "Your account is inactive. Contact your administrator.",
+    "contactAdmin": "Forgot your password? Contact your administrator.",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "tempLandingNotice": "Temporary page, replaced in P3a/P3b",
+    "signedInAs": "Signed in as",
+    "roleLabel": "Role"
   },
   "nav": {
     "dashboard": "Dashboard",

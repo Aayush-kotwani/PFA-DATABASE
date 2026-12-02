@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "पीएफए नसबंदी पोर्टल",
+    "portalTitle": "डॉग नसबंदी एवं स्वास्थ्य पोर्टल",
     "loading": "फ़ील्ड रिकॉर्ड लोड हो रहे हैं...",
     "cancel": "रद्द करें",
     "confirm": "पुष्टि करें",
@@ -10,17 +11,33 @@
     "online": "ऑनलाइन",
     "offline": "ऑफ़लाइन",
     "noData": "कोई रिकॉर्ड नहीं मिला",
-    "retry": "पुनः प्रयास करें"
+    "retry": "पुनः प्रयास करें",
+    "toggleDark": "डार्क मोड बदलें"
   },
   "auth": {
     "signIn": "साइन इन करें",
+    "signingIn": "साइन इन हो रहा है...",
     "signOut": "साइन आउट",
     "email": "ईमेल",
+    "emailPlaceholder": "staff{'@'}ngo.org",
     "password": "पासवर्ड",
+    "passwordPlaceholder": "अपना पासवर्ड दर्ज करें",
+    "showPassword": "पासवर्ड दिखाएं",
+    "hidePassword": "पासवर्ड छिपाएं",
     "sessionExpired": "आपका सत्र समाप्त हो गया है। कृपया पुनः साइन इन करें।",
     "accessDenied": "पहुंच अस्वीकृत",
     "accessDeniedDesc": "इस पृष्ठ को देखने के लिए एडमिन अनुमति आवश्यक है।",
-    "rateLimited": "बहुत अधिक अनुरोध। {seconds} सेकंड में पुनः प्रयास करें।"
+    "rateLimited": "बहुत अधिक अनुरोध। {seconds} सेकंड में पुनः प्रयास करें।",
+    "loginRateLimited": "बहुत अधिक असफल प्रयास। {seconds} सेकंड में पुनः प्रयास करें।",
+    "invalidCredentials": "ईमेल या पासवर्ड गलत है।",
+    "accountInactive": "आपका खाता निष्क्रिय है। कृपया एडमिन से संपर्क करें।",
+    "contactAdmin": "पासवर्ड भूल गए? कृपया अपने एडमिन से संपर्क करें।",
+    "emailRequired": "ईमेल आवश्यक है",
+    "emailInvalid": "मान्य ईमेल पता दर्ज करें",
+    "passwordRequired": "पासवर्ड आवश्यक है",
+    "tempLandingNotice": "अस्थायी पृष्ठ, P3a/P3b में बदला जाएगा",
+    "signedInAs": "लॉग इन उपयोगकर्ता",
+    "roleLabel": "भूमिका"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
