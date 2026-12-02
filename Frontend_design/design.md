@@ -12,7 +12,7 @@ Dark mode and colour presets are implemented **purely through CSS custom propert
 - `data-theme="light" | "dark"` — defaults to the device setting (`window.matchMedia('(prefers-color-scheme: dark)')`) and persists in `localStorage` (`pfa_theme`).
 - `data-preset="forest" | "teal" | "ocean"` — chosen in **My Profile (`/profile`) → Preferences / Appearance** (never in the avatar menu) and persisted in `localStorage` (`pfa_preset`).
 
-**Strict Isolation Rule**: Presets change **only** the 5 brand/interactive tokens (`--color-primary`, `--color-primary-hover`, `--color-primary-tint`, `--color-primary-on-tint`, `--color-accent`, `--color-link`). They never alter status colours, area colours, or neutral surfaces.
+**Strict Isolation Rule**: Presets change **only** the 6 brand/interactive tokens (`--color-primary`, `--color-primary-hover`, `--color-primary-tint`, `--color-primary-on-tint`, `--color-link`, `--color-accent`). They never alter status colours, area colours, or neutral surfaces.
 
 ### Brand Presets (`data-preset`)
 | Preset | `--color-primary` | `--color-primary-hover` | `--color-primary-tint` (Light / Dark) | `--color-primary-on-tint` (Light / Dark) | `--color-link` (Light / Dark) | `--color-accent` (Non-text UI / Charts) |
@@ -123,9 +123,9 @@ Area sample colours are placeholders and may resemble status colours, so area do
 ## 5. Typography, 4px Spacing Grid, Radii, Shadows & Touch Targets
 
 ### Fonts (Self-Hosted / Preloaded, `font-display: swap`, Subsetted)
-- **Primary UI Font**: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` (weights **`400`**, **`500`**, **`600`** only; self-hosted/preloaded Latin subset with `font-display: swap`).
-- **Hindi UI Font**: `'IBM Plex Sans Devanagari'` (weights **`400`**, **`500`**, **`600`**; Devanagari subset with `font-display: swap`).
-- **Tabular Numbers & Dog Codes**: Monospace font dropped — `Inter` with `font-variant-numeric: tabular-nums` is used for dog codes (`DEL-ANK-001`), dates, and KPI counters to keep bundle size small and character shapes uniform.
+- **Production App (`frontend/`)**: Self-hosts `Inter` (weights `400`, `500`, `600`; Latin subset) and `IBM Plex Sans Devanagari` (weights `400`, `500`, `600`; Devanagari subset) with `font-display: swap`.
+- **Static Previews (`Frontend_design/preview/`)**: Zero external network calls — uses local `Inter` if installed, falling back to `system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
+- **Tabular Numbers & Dog Codes**: Monospace font dropped — `Inter` with `font-variant-numeric: tabular-nums` is used for dog codes (`DEL-ANK-001 (PLACEHOLDER)`), dates, and KPI counters to keep bundle size small and character shapes uniform.
 
 | Token | Size / Line-Height | Weight | Usage |
 | :--- | :--- | :--- | :--- |
@@ -137,10 +137,17 @@ Area sample colours are placeholders and may resemble status colours, so area do
 | `--text-label` | `13px` / `18px` | `500` | Form labels, nav items, buttons, tabs |
 | `--text-caption` | `12px` / `16px` | `500` | Badges, timestamps, helper text, sidebar group labels |
 
-### 4px Spacing Grid & Radii
+### 4px Spacing Grid, Radii, Shadows & Touch Targets
 - **Spacing**: `4px`, `8px`, `12px`, `16px`, `20px`, `24px`, `32px`.
 - **Radii**: `6px` (`--radius-sm`), `8px` (`--radius-md`), `12px` (`--radius-lg`), `9999px` (`--radius-full`).
-- **Touch Targets (`>= 44px`)**: All interactive controls (buttons, nav items, tabs, dropdown triggers, toggles, icon buttons) have a minimum `44px × 44px` hit area. Focusable elements display a visible `2px` focus-visible ring (`>= 3:1` contrast).
+- **Touch Targets**: `44px` minimum hit area (`min-height` and `min-width`) on mobile and touch devices (`max-width: 1023px` and `pointer: coarse`), including `.lang-btn`, `.btn-sm`, and `.icon-close-btn`. On desktop with a mouse, dense table row buttons may be visually smaller as long as the clickable area stays at least `36px`. Focusable elements display a visible `2px` focus-visible ring (`>= 3:1` contrast).
+
+### Shadows
+| Token | Light Mode (`data-theme="light"`) | Dark Mode (`data-theme="dark"`) | Usage |
+| :--- | :--- | :--- | :--- |
+| `--shadow-xs` | `0 1px 2px rgba(15, 41, 34, 0.04)` | `0 1px 2px rgba(0, 0, 0, 0.25)` | Subtle card elevation |
+| `--shadow-sm` | `0 1px 3px rgba(15, 41, 34, 0.08), 0 1px 2px rgba(15, 41, 34, 0.04)` | `0 2px 6px rgba(0, 0, 0, 0.35)` | Hover cards, top bar, tooltips |
+| `--shadow-lg` | `0 10px 25px -5px rgba(15, 41, 34, 0.12), 0 4px 10px -2px rgba(15, 41, 34, 0.05)` | `0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 4px 10px -2px rgba(0, 0, 0, 0.3)` | Modals, slide-over drawers, floating mobile `+` button |
 
 ---
 
@@ -159,7 +166,7 @@ Area sample colours are placeholders and may resemble status colours, so area do
   - `Admin` group (hidden for `volunteer`): `User Management`, `Area Setup & Colors`, `System Audit Log`, `Reports & Exports`.
   - Footer: `Online` status pill.
 - **Top Header Bar (`64px` sticky)**:
-  - Left: Sidebar collapse toggle + Active route title / breadcrumb.
+  - Left: Sidebar collapse toggle + Active route title / breadcrumb (`Dog Directory / DEL-ANK-001 (PLACEHOLDER)`).
   - Right: Global Search button (`Search` + `Ctrl K`), `EN / HI` language toggle, **Dark Mode one-tap Sun/Moon toggle** (persisted in `localStorage`, defaults to `prefers-color-scheme`), and **User Avatar (`AK`) dropdown menu** (displays user name, role chip, `My Profile` link, and `Sign Out` — **no** colour presets inside the avatar menu).
 
 ### Mobile Shell (`< 1024px`, previewed at `390px`)

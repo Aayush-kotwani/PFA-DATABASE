@@ -1,10 +1,11 @@
 # Project Execution Status
 
 - **Current Branch**: `frontend`
-- **Current Step**: `F0-DESIGN` — In Review (Design System + 2 Static HTML/CSS/JS Previews updated with WCAG AA contrast fixes, 7 statuses, `data-theme`/`data-preset` CSS variables, dark-mode top-bar toggle, and `Settings > Appearance` panel; awaiting PASS before ticking and starting `F0a`)
+- **Current Step**: `F0a` — Backend Contract Check (Completed; awaiting PASS before starting `F0b`)
 - **Steps Completed**:
   - Phase A (A1–A6), Phase B (B1–B10), Security Hardening (`SEC-01`–`SEC-15`), and Deployment (`D1`–`D5`) completed on `main` / `deploy-render`.
-  - `F0-DESIGN` (in review): Updated `Frontend_design/design.md` and `Frontend_design/preview/` (`dashboard.html`, `dog-profile.html`, `styles.css`, `app.js`).
-- **Next Step**: `F0a` (Contract check against `backend/openapi.json`) after `F0-DESIGN` PASS.
+  - `F0-DESIGN` (PASSED): Design System (`Frontend_design/design.md`) and 2 static HTML/CSS/JS previews (`Frontend_design/preview/`).
+  - `F0a` (awaiting PASS): Generated `Frontend_design/CONTRACT_NOTES.md` comparing spec, `design.md`, and `backend/openapi.json` + backend source.
+- **Next Step**: `F0b` (Scaffold `frontend/`) after `F0a` PASS (and backend QR/public-endpoint proposals if approved).
 - **Known Issues**: None
 - **Notes**: Watch-list added

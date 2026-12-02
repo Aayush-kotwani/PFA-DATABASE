@@ -189,6 +189,7 @@ pfa new db app/
 - [ ] **P2**: Error & Guard Views — 404 Not Found (`*`), Access Denied, and friendly 500 / Network Error state + unit tests.
 - [ ] **P3a**: App Shell & Navigation — desktop sidebar/top bar, mobile bottom nav + More drawer, network status pill, global search shortcut (`Ctrl+K`) in top bar (no in-app QR scanner; phone's native camera opens `/dogs/:id`) + unit tests.
   - *Note*: Dark-mode toggle in the top bar.
+- [ ] **BT2** *(before P3b)*: Dashboard stats additions (`monthly_sterilizations` 6 months, `sterilized_last_month`, `recovery_attention` > 3 days in `recovering`).
 - [ ] **P3b**: Dashboard (`/`) — KPIs, charts, needs-attention list from stats & due-vaccinations endpoints, volunteer vs admin view + unit tests.
 - [ ] **P4**: Dog List (`/dogs`) — search, URL-synced filters, desktop table, mobile cards, pagination, admin-only `guardian_phone` column + unit tests.
 - [ ] **P5**: Add Dog Stepper (`/dogs/new`) — 5 steps, camera/gallery + compression, 1-tap GPS, draft autosave/resume, photo retry, success screen with `dog_code` + unit tests.

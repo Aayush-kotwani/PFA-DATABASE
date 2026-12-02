@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 3-Second Professional Loader -->
+  <!-- ~300ms Anti-Flicker Professional Loader -->
   <div class="app-loader" id="app-loader" aria-live="polite" aria-label="Loading Dog Profile">
     <div class="loader-emblem">
       <div class="loader-ring"></div>
@@ -26,7 +26,7 @@
   <div class="preview-bar">
     <div class="preview-bar-left">
       <span class="preview-badge">PREVIEW-ONLY BAR</span>
-      <span class="preview-title">Page 6: Dog Profile (DEL-ANK-001) + Appearance Settings</span>
+      <span class="preview-title">Page 6: Dog Profile (DEL-ANK-001) + Appearance Settings — Placeholder Data</span>
     </div>
     <div class="preview-controls">
       <div class="preview-group" role="group" aria-label="Viewport Switcher">
@@ -220,16 +220,16 @@
             </section>
 
             <!-- 5-Tab Navigation -->
-            <div class="tabs-bar" role="tablist">
-              <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
-              <button class="tab-btn" data-tab="cases" onclick="switchTab('cases')">Cases (1)</button>
-              <button class="tab-btn" data-tab="vaccinations" onclick="switchTab('vaccinations')">Vaccinations (2)</button>
-              <button class="tab-btn" data-tab="photos" onclick="switchTab('photos')">Photos (3)</button>
-              <button class="tab-btn" data-tab="qr" onclick="switchTab('qr')">QR & Tag</button>
+            <div class="tabs-bar" role="tablist" aria-label="Dog Profile Sections">
+              <button class="tab-btn active" role="tab" id="tab-btn-overview" aria-selected="true" aria-controls="tab-overview" tabindex="0" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+              <button class="tab-btn" role="tab" id="tab-btn-cases" aria-selected="false" aria-controls="tab-cases" tabindex="-1" data-tab="cases" onclick="switchTab('cases')">Cases (1)</button>
+              <button class="tab-btn" role="tab" id="tab-btn-vaccinations" aria-selected="false" aria-controls="tab-vaccinations" tabindex="-1" data-tab="vaccinations" onclick="switchTab('vaccinations')">Vaccinations (2)</button>
+              <button class="tab-btn" role="tab" id="tab-btn-photos" aria-selected="false" aria-controls="tab-photos" tabindex="-1" data-tab="photos" onclick="switchTab('photos')">Photos (3)</button>
+              <button class="tab-btn" role="tab" id="tab-btn-qr" aria-selected="false" aria-controls="tab-qr" tabindex="-1" data-tab="qr" onclick="switchTab('qr')">QR &amp; Tag</button>
             </div>
 
             <!-- TAB 1: OVERVIEW -->
-            <div class="tab-panel active" id="tab-overview">
+            <div class="tab-panel active" role="tabpanel" id="tab-overview" aria-labelledby="tab-btn-overview">
               <div class="dashboard-grid">
                 <div class="dashboard-col">
                   <div class="card">
@@ -325,7 +325,7 @@
             </div>
 
             <!-- TAB 2: CASES -->
-            <div class="tab-panel" id="tab-cases">
+            <div class="tab-panel" role="tabpanel" id="tab-cases" aria-labelledby="tab-btn-cases">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 class="card-title" style="margin:0;">Surgical & Clinical History</h2>
                 <button class="btn btn-primary" onclick="openModal('add-case-modal')">+ Add Case</button>
@@ -350,7 +350,7 @@
             </div>
 
             <!-- TAB 3: VACCINATIONS -->
-            <div class="tab-panel" id="tab-vaccinations">
+            <div class="tab-panel" role="tabpanel" id="tab-vaccinations" aria-labelledby="tab-btn-vaccinations">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 class="card-title" style="margin:0;">Vaccination Records</h2>
                 <button class="btn btn-primary" onclick="openModal('add-vax-modal')">+ Add Vaccination</button>
@@ -374,7 +374,7 @@
             </div>
 
             <!-- TAB 4: PHOTOS -->
-            <div class="tab-panel" id="tab-photos">
+            <div class="tab-panel" role="tabpanel" id="tab-photos" aria-labelledby="tab-btn-photos">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <h2 class="card-title" style="margin:0;">Photo Gallery (3 / 15)</h2>
                 <button class="btn btn-primary" onclick="openModal('upload-photo-modal')">Take / Upload Photo</button>
@@ -405,7 +405,7 @@
             </div>
 
             <!-- TAB 5: QR & TAG -->
-            <div class="tab-panel" id="tab-qr">
+            <div class="tab-panel" role="tabpanel" id="tab-qr" aria-labelledby="tab-btn-qr">
               <div class="card" style="max-width:520px;">
                 <h2 class="card-title">QR Code & Collar Tag</h2>
                 <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px;">
@@ -518,20 +518,20 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Record Vaccination</h3>
-        <button class="icon-close-btn" onclick="closeModal('add-vax-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('add-vax-modal')">✕</button>
       </div>
       <div class="form-grid">
         <div class="form-field">
-          <label class="form-label">Vaccine Name</label>
-          <select class="form-select"><option>Anti-Rabies (ARV)</option><option>7-in-1 (DHPPiL)</option><option>Deworming</option></select>
+          <label class="form-label" for="vax-name">Vaccine Name</label>
+          <select class="form-select" id="vax-name"><option>Anti-Rabies (ARV)</option><option>7-in-1 (DHPPiL)</option><option>Deworming</option></select>
         </div>
         <div class="form-field">
-          <label class="form-label">Date Administered</label>
-          <input class="form-input" type="date" value="2026-12-01" />
+          <label class="form-label" for="vax-date">Date Administered</label>
+          <input class="form-input" id="vax-date" type="date" value="2026-12-01" />
         </div>
         <div class="form-field">
-          <label class="form-label">Batch Number</label>
-          <input class="form-input" type="text" placeholder="e.g. ARV-2026-901" />
+          <label class="form-label" for="vax-batch">Batch Number</label>
+          <input class="form-input" id="vax-batch" type="text" placeholder="e.g. ARV-2026-901" />
         </div>
       </div>
       <div class="modal-actions">
@@ -545,20 +545,20 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Add Surgical Case</h3>
-        <button class="icon-close-btn" onclick="closeModal('add-case-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('add-case-modal')">✕</button>
       </div>
       <div class="form-grid">
         <div class="form-field">
-          <label class="form-label">Pickup Date</label>
-          <input class="form-input" type="date" value="2026-12-01" />
+          <label class="form-label" for="case-pickup-date">Pickup Date</label>
+          <input class="form-input" id="case-pickup-date" type="date" value="2026-12-01" />
         </div>
         <div class="form-field">
-          <label class="form-label">Procedure</label>
-          <input class="form-input" type="text" value="Spay / Neuter Sterilization" />
+          <label class="form-label" for="case-procedure">Procedure</label>
+          <input class="form-input" id="case-procedure" type="text" value="Spay / Neuter Sterilization" />
         </div>
         <div class="form-field">
-          <label class="form-label">Surgery Outcome</label>
-          <select class="form-select"><option>success</option><option>complication</option><option>death</option></select>
+          <label class="form-label" for="case-outcome">Surgery Outcome</label>
+          <select class="form-select" id="case-outcome"><option>success</option><option>complication</option><option>death</option></select>
         </div>
       </div>
       <div class="modal-actions">
@@ -572,13 +572,13 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Take / Upload Photo</h3>
-        <button class="icon-close-btn" onclick="closeModal('upload-photo-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('upload-photo-modal')">✕</button>
       </div>
       <div class="form-grid">
         <button class="btn btn-primary" onclick="showToast('Camera capture ready (max 1200px JPEG)')">Take Photo with Camera</button>
         <div class="form-field">
-          <label class="form-label">Photo Type</label>
-          <select class="form-select"><option>intake</option><option>post_surgery</option><option>release</option><option>other</option></select>
+          <label class="form-label" for="photo-type-select">Photo Type</label>
+          <select class="form-select" id="photo-type-select"><option>intake</option><option>post_surgery</option><option>release</option><option>other</option></select>
         </div>
       </div>
       <div class="modal-actions">
@@ -591,7 +591,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Delete Dog Record?</h3>
-        <button class="icon-close-btn" onclick="closeModal('delete-dog-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('delete-dog-modal')">✕</button>
       </div>
       <p style="margin:0;color:var(--color-text-secondary);">Are you sure you want to permanently delete <strong class="mono">DEL-ANK-001</strong> and all linked surgical cases and photos? This action cannot be undone.</p>
       <div class="modal-actions">
@@ -605,7 +605,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Rotate QR Token?</h3>
-        <button class="icon-close-btn" onclick="closeModal('rotate-qr-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('rotate-qr-modal')">✕</button>
       </div>
       <p style="margin:0;color:var(--color-text-secondary);">Warning: Rotating the QR token will invalidate all existing physical collar tags printed for <strong class="mono">DEL-ANK-001</strong>. Continue?</p>
       <div class="modal-actions">
@@ -619,7 +619,7 @@
     <div class="modal-card" style="max-width:420px;text-align:center;">
       <div class="modal-header">
         <h3 class="modal-title mono">DEL-ANK-001 — Primary Photo</h3>
-        <button class="icon-close-btn" onclick="closeModal('lightbox-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('lightbox-modal')">✕</button>
       </div>
       <svg viewBox="0 0 240 240" width="100%" height="240" style="border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
         <rect width="240" height="240" fill="#E8F2EF"/>
@@ -633,18 +633,41 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3 class="modal-title">Quick Search</h3>
-        <button class="icon-close-btn" onclick="closeModal('search-modal')">✕</button>
+        <button class="icon-close-btn" aria-label="Close" onclick="closeModal('search-modal')">✕</button>
       </div>
-      <input class="form-input" type="text" placeholder="Search by dog code, landmark, or guardian..." />
+      <input class="form-input" id="profile-search-input" type="text" aria-label="Search dogs by code, landmark, or guardian" placeholder="Search by dog code, landmark, or guardian..." />
     </div>
   </div>
 
   <script src="app.js"></script>
   <script>
     function switchTab(name) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isSelected = b.dataset.tab === name;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        b.setAttribute('tabindex', isSelected ? '0' : '-1');
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + name);
+      });
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = e.key === 'ArrowRight'
+              ? (idx + 1) % tabs.length
+              : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].focus();
+            switchTab(tabs[nextIdx].dataset.tab);
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
