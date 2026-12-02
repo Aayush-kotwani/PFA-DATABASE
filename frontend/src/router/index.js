@@ -4,7 +4,7 @@ import AppShell from '@/layouts/AppShell.vue';
 import LoginView from '@/views/auth/LoginView.vue';
 import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
-import TempLandingView from '@/views/TempLandingView.vue';
+import DashboardView from '@/views/dashboard/DashboardView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -23,8 +23,8 @@ const routes = [
       {
         path: '',
         name: 'dashboard',
-        component: TempLandingView,
-        meta: { requiresAuth: true, titleKey: 'nav.dashboard', readyInStep: 'P3b' },
+        component: DashboardView,
+        meta: { requiresAuth: true, titleKey: 'nav.dashboard' },
       },
       {
         path: 'dogs',
