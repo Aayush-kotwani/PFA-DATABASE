@@ -60,5 +60,21 @@
     "released": "Released",
     "deceased": "Deceased",
     "lost": "Lost"
+  },
+  "errors": {
+    "notFoundTitle": "Page Not Found",
+    "notFoundDesc": "The page or dog record you are requesting does not exist or has been relocated.",
+    "goToDashboard": "Go to Dashboard",
+    "goToLogin": "Go to Login Page",
+    "goBack": "Go Back",
+    "goToProfile": "Go to My Profile",
+    "accessDeniedTitle": "Access Denied",
+    "accessDeniedDesc": "Administrative privileges are required to view this page.",
+    "currentRole": "Current role",
+    "serverErrorTitle": "Something went wrong",
+    "serverErrorDesc": "We could not load this data right now. Please try again in a moment.",
+    "tryAgain": "Try Again",
+    "retrying": "Retrying...",
+    "tempProfileNotice": "Placeholder — built in P11"
   }
 }

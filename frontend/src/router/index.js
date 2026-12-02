@@ -1,10 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerRouterGuards } from '@/router/guards';
 import LoginView from '@/views/auth/LoginView.vue';
+import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
+import NotFoundView from '@/views/errors/NotFoundView.vue';
 import TempLandingView from '@/views/TempLandingView.vue';
+import TempProfileView from '@/views/TempProfileView.vue';
 
-const PlaceholderView = {
-  template: '<div class="p-8 text-center">Route scaffolded — implemented in upcoming phase.</div>',
+const AdminPlaceholderView = {
+  template:
+    '<div class="p-8 text-center">Admin route placeholder — implemented in P12–P15.</div>',
 };
 
 const routes = [
@@ -21,9 +25,21 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/profile',
+    name: 'profile',
+    component: TempProfileView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/admin/users',
+    name: 'admin-users',
+    component: AdminPlaceholderView,
+    meta: { requiresAuth: true, requiresAdmin: true },
+  },
+  {
     path: '/access-denied',
     name: 'access-denied',
-    component: PlaceholderView,
+    component: AccessDeniedView,
     meta: { requiresAuth: true },
   },
   ...(import.meta.env.DEV
@@ -39,7 +55,7 @@ const routes = [
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
-    component: PlaceholderView,
+    component: NotFoundView,
     meta: { requiresAuth: false },
   },
 ];
