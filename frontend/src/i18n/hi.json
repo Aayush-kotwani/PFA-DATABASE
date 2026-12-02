@@ -40,6 +40,8 @@
     "roleLabel": "भूमिका"
   },
   "nav": {
+    "operational": "संचालन",
+    "admin": "एडमिन",
     "dashboard": "डैशबोर्ड",
     "dogs": "डॉग डायरेक्टरी",
     "addDog": "नया डॉग जोड़ें",
@@ -50,7 +52,20 @@
     "auditLog": "सिस्टम ऑडिट लॉग",
     "reports": "रिपोर्ट और एक्सपोर्ट",
     "profile": "मेरी प्रोफ़ाइल",
-    "styleGuide": "स्टाइल गाइड (डेव)"
+    "styleGuide": "स्टाइल गाइड (डेव)",
+    "homeShort": "होम",
+    "dogsShort": "डॉग्स",
+    "dueShort": "देय",
+    "moreShort": "अधिक",
+    "toggleSidebar": "साइडबार बदलें",
+    "userMenu": "उपयोगकर्ता मेनू",
+    "openSearch": "ग्लोबल खोज खोलें",
+    "searchTitle": "डॉग खोजें",
+    "searchPlaceholder": "डॉग कोड, देखभालकर्ता या लैंडमार्क से खोजें...",
+    "searchPrompt": "खोजने के लिए डॉग कोड, नाम या लैंडमार्क लिखें।",
+    "searchEmpty": "कोई डॉग नहीं मिला",
+    "searchEmptyDesc": "कृपया दूसरा डॉग कोड, नाम या लैंडमार्क आज़माएं।",
+    "tempRouteNotice": "अस्थायी प्लेसहोल्डर — {step} में बनाया जाएगा।"
   },
   "status": {
     "registered": "पंजीकृत",

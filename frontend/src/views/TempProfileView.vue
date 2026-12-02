@@ -1,6 +1,6 @@
 <template>
   <!-- TEMPORARY DEV PLACEHOLDER — replaced in P11 -->
-  <div class="flex min-h-screen items-center justify-center bg-[var(--color-bg)] p-4">
+  <div class="flex items-center justify-center py-8">
     <AppCard class="w-full max-w-md" :title="$t('nav.profile')">
       <p class="mt-0 mb-4 text-sm text-[var(--color-text-muted)]">
         {{ $t('errors.tempProfileNotice') }}

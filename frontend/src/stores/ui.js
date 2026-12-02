@@ -3,6 +3,7 @@ import { defineStore } from 'pinia';
 
 const THEME_KEY = 'pfa_theme';
 const PRESET_KEY = 'pfa_preset';
+const SIDEBAR_KEY = 'pfa_sidebar_collapsed';
 const VALID_PRESETS = ['forest', 'teal', 'ocean'];
 
 let toastCounter = 0;
@@ -10,6 +11,7 @@ let toastCounter = 0;
 export const useUiStore = defineStore('ui', () => {
   const theme = ref('light');
   const preset = ref('forest');
+  const sidebarCollapsed = ref(false);
   const toasts = ref([]);
   const activeRequests = ref(0);
   const loaderVisible = ref(false);
@@ -21,6 +23,8 @@ export const useUiStore = defineStore('ui', () => {
 
   function hydrateAppearance() {
     try {
+      sidebarCollapsed.value = localStorage.getItem(SIDEBAR_KEY) === '1';
+
       const savedPreset = localStorage.getItem(PRESET_KEY);
       setPreset(VALID_PRESETS.includes(savedPreset) ? savedPreset : 'forest');
 
@@ -37,6 +41,19 @@ export const useUiStore = defineStore('ui', () => {
       setPreset('forest');
       setTheme('light');
     }
+  }
+
+  function setSidebarCollapsed(next) {
+    sidebarCollapsed.value = Boolean(next);
+    try {
+      localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed.value ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function toggleSidebar() {
+    setSidebarCollapsed(!sidebarCollapsed.value);
   }
 
   /**
@@ -149,10 +166,13 @@ export const useUiStore = defineStore('ui', () => {
   return {
     theme,
     preset,
+    sidebarCollapsed,
     toasts,
     activeRequests,
     isLoading,
     hydrateAppearance,
+    setSidebarCollapsed,
+    toggleSidebar,
     setTheme,
     setPreset,
     addToast,

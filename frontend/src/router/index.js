@@ -1,15 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerRouterGuards } from '@/router/guards';
+import AppShell from '@/layouts/AppShell.vue';
 import LoginView from '@/views/auth/LoginView.vue';
 import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
 import TempLandingView from '@/views/TempLandingView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
-
-const AdminPlaceholderView = {
-  template:
-    '<div class="p-8 text-center">Admin route placeholder — implemented in P12–P15.</div>',
-};
+import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
 const routes = [
   {
@@ -20,21 +17,96 @@ const routes = [
   },
   {
     path: '/',
-    name: 'dashboard',
-    component: TempLandingView,
+    component: AppShell,
     meta: { requiresAuth: true },
-  },
-  {
-    path: '/profile',
-    name: 'profile',
-    component: TempProfileView,
-    meta: { requiresAuth: true },
-  },
-  {
-    path: '/admin/users',
-    name: 'admin-users',
-    component: AdminPlaceholderView,
-    meta: { requiresAuth: true, requiresAdmin: true },
+    children: [
+      {
+        path: '',
+        name: 'dashboard',
+        component: TempLandingView,
+        meta: { requiresAuth: true, titleKey: 'nav.dashboard', readyInStep: 'P3b' },
+      },
+      {
+        path: 'dogs',
+        name: 'dogs',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P4' },
+      },
+      {
+        path: 'dogs/new',
+        name: 'dog-create',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.addDog', readyInStep: 'P5' },
+      },
+      {
+        path: 'dogs/:id',
+        name: 'dog-detail',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P6' },
+      },
+      {
+        path: 'vaccinations/due',
+        name: 'vaccinations-due',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.vaccinationsDue', readyInStep: 'P9' },
+      },
+      {
+        path: 'areas',
+        name: 'areas',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.areas', readyInStep: 'P10' },
+      },
+      {
+        path: 'profile',
+        name: 'profile',
+        component: TempProfileView,
+        meta: { requiresAuth: true, titleKey: 'nav.profile', readyInStep: 'P11' },
+      },
+      {
+        path: 'admin/users',
+        name: 'admin-users',
+        component: TempRoutePlaceholderView,
+        meta: {
+          requiresAuth: true,
+          requiresAdmin: true,
+          titleKey: 'nav.users',
+          readyInStep: 'P12',
+        },
+      },
+      {
+        path: 'admin/areas',
+        name: 'admin-areas',
+        component: TempRoutePlaceholderView,
+        meta: {
+          requiresAuth: true,
+          requiresAdmin: true,
+          titleKey: 'nav.areaSetup',
+          readyInStep: 'P13',
+        },
+      },
+      {
+        path: 'admin/audit',
+        name: 'admin-audit',
+        component: TempRoutePlaceholderView,
+        meta: {
+          requiresAuth: true,
+          requiresAdmin: true,
+          titleKey: 'nav.auditLog',
+          readyInStep: 'P14',
+        },
+      },
+      {
+        path: 'admin/reports',
+        name: 'admin-reports',
+        component: TempRoutePlaceholderView,
+        meta: {
+          requiresAuth: true,
+          requiresAdmin: true,
+          titleKey: 'nav.reports',
+          readyInStep: 'P15',
+        },
+      },
+    ],
   },
   {
     path: '/access-denied',

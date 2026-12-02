@@ -1,6 +1,6 @@
 <template>
   <!-- TEMPORARY DEV LANDING — replaced in P3a/P3b -->
-  <div class="flex min-h-screen items-center justify-center bg-[var(--color-bg)] p-4">
+  <div class="flex items-center justify-center py-8">
     <AppCard class="w-full max-w-md" :title="$t('common.appName')">
       <p class="mt-0 mb-4 text-sm text-[var(--color-text-muted)]">
         {{ $t('auth.tempLandingNotice') }}

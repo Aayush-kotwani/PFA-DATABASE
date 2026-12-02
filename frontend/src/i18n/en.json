@@ -40,6 +40,8 @@
     "roleLabel": "Role"
   },
   "nav": {
+    "operational": "Operational",
+    "admin": "Admin",
     "dashboard": "Dashboard",
     "dogs": "Dog Directory",
     "addDog": "Add New Dog",
@@ -50,7 +52,20 @@
     "auditLog": "System Audit Log",
     "reports": "Reports & Exports",
     "profile": "My Profile",
-    "styleGuide": "Style Guide (Dev)"
+    "styleGuide": "Style Guide (Dev)",
+    "homeShort": "Home",
+    "dogsShort": "Dogs",
+    "dueShort": "Due",
+    "moreShort": "More",
+    "toggleSidebar": "Toggle sidebar",
+    "userMenu": "User menu",
+    "openSearch": "Open global search",
+    "searchTitle": "Search Dogs",
+    "searchPlaceholder": "Search by dog code, guardian, or landmark...",
+    "searchPrompt": "Type a dog code, guardian name, or landmark to search.",
+    "searchEmpty": "No matching dogs found",
+    "searchEmptyDesc": "Try a different dog code, guardian name, or landmark.",
+    "tempRouteNotice": "Temporary placeholder — implemented in {step}."
   },
   "status": {
     "registered": "Registered",
