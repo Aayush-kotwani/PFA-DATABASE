@@ -17,11 +17,11 @@ const I18N = {
     nav_area_setup: 'Area Setup & Colors',
     nav_audit: 'System Audit Log',
     nav_reports: 'Reports & Exports',
-    greeting: 'Good afternoon, Aayush',
-    subtitle_dash: 'Here’s what needs attention today.',
+    greeting: 'Good afternoon, Aayush (Sample)',
+    subtitle_dash: 'Placeholder field summary for preview',
     kpi_total: 'Total Dogs Registered',
     kpi_month: 'Sterilized This Month',
-    kpi_recovery: 'Currently In Recovery',
+    kpi_recovery: 'Currently Recovering',
     kpi_due: 'Vaccinations Due / Overdue',
     chart_title: 'Sterilizations — last 6 months',
     needs_attention: 'Needs attention',
@@ -43,8 +43,8 @@ const I18N = {
     nav_area_setup: 'क्षेत्र और रंग सेटअप',
     nav_audit: 'सिस्टम ऑडिट लॉग',
     nav_reports: 'रिपोर्ट और एक्सपोर्ट',
-    greeting: 'नमस्ते, आयुष',
-    subtitle_dash: 'आज ध्यान देने योग्य मुख्य कार्य।',
+    greeting: 'नमस्ते, आयुष (सैंपल)',
+    subtitle_dash: 'प्रीव्यू के लिए प्लेसहोल्डर सारांश',
     kpi_total: 'कुल पंजीकृत डॉग्स',
     kpi_month: 'इस माह नसबंदी',
     kpi_recovery: 'रिकवरी में',
@@ -86,10 +86,12 @@ function setViewport(mode) {
   if (stage) {
     stage.classList.toggle('is-mobile-stage', mode === 'mobile');
   }
-
   document.querySelectorAll('[data-viewport-btn]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.viewportBtn === mode);
   });
+  if (window.renderDashboardCurve) {
+    setTimeout(window.renderDashboardCurve, 260);
+  }
 }
 
 function toggleSidebar() {
@@ -99,59 +101,10 @@ function toggleSidebar() {
   try {
     localStorage.setItem('pfa_preview_sidebar_collapsed', collapsed ? '1' : '0');
   } catch (_) {}
-}
-
-function setTheme(theme) {
-  const themes = {
-    forest: { primary: '#124E3F', hover: '#0E3F33', tint: '#E8F2EF', ink: '#0F2922', accent: '#0D9488' },
-    teal:   { primary: '#0F766E', hover: '#115E59', tint: '#CCFBF1', ink: '#111827', accent: '#0D9488' },
-    ocean:  { primary: '#075985', hover: '#0369A1', tint: '#E0F2FE', ink: '#0C4A6E', accent: '#0EA5E9' },
-  };
-  const t = themes[theme] || themes.forest;
-  const root = document.documentElement.style;
-  root.setProperty('--color-primary', t.primary);
-  root.setProperty('--color-primary-hover', t.hover);
-  if (document.documentElement.dataset.colorMode !== 'dark') {
-    root.setProperty('--color-primary-tint', t.tint);
-    root.setProperty('--color-ink-dark', t.ink);
+  if (window.renderDashboardCurve) {
+    setTimeout(window.renderDashboardCurve, 220);
   }
-  root.setProperty('--color-accent-teal', t.accent);
-  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themeBtn === theme);
-  });
-  try { localStorage.setItem('pfa_preview_theme', theme); } catch (_) {}
 }
-
-function toggleDarkMode() {
-  const isDark = document.documentElement.dataset.colorMode === 'dark';
-  const next = isDark ? 'light' : 'dark';
-  document.documentElement.dataset.colorMode = next;
-  const root = document.documentElement.style;
-  if (next === 'dark') {
-    root.removeProperty('--color-primary-tint');
-    root.removeProperty('--color-ink-dark');
-  } else {
-    setTheme((() => { try { return localStorage.getItem('pfa_preview_theme') || 'forest'; } catch (_) { return 'forest'; } })());
-  }
-  document.querySelectorAll('[data-dark-btn]').forEach(btn => {
-    btn.classList.toggle('active', next === 'dark');
-  });
-  try { localStorage.setItem('pfa_preview_dark', next); } catch (_) {}
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  try {
-    if (localStorage.getItem('pfa_preview_sidebar_collapsed') === '1') {
-      const sidebar = document.getElementById('desktop-sidebar');
-      if (sidebar) sidebar.classList.add('collapsed');
-    }
-    const savedTheme = localStorage.getItem('pfa_preview_theme');
-    if (savedTheme) setTheme(savedTheme);
-    if (localStorage.getItem('pfa_preview_dark') === 'dark') {
-      toggleDarkMode();
-    }
-  } catch (_) {}
-});
 
 function setRole(role) {
   window.PFA_STATE.role = role;
@@ -178,6 +131,34 @@ function setLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   });
+}
+
+function applyPreset(preset) {
+  const valid = ['forest', 'teal', 'ocean'].includes(preset) ? preset : 'forest';
+  document.documentElement.dataset.preset = valid;
+  document.querySelectorAll('[data-preset-btn]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.presetBtn === valid);
+  });
+  try { localStorage.setItem('pfa_preset', valid); } catch (_) {}
+}
+
+function applyTheme(theme) {
+  const valid = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = valid;
+  document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+    btn.setAttribute('aria-pressed', valid === 'dark' ? 'true' : 'false');
+    btn.title = valid === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    const sun = btn.querySelector('.icon-sun');
+    const moon = btn.querySelector('.icon-moon');
+    if (sun) sun.style.display = valid === 'dark' ? 'block' : 'none';
+    if (moon) moon.style.display = valid === 'dark' ? 'none' : 'block';
+  });
+  try { localStorage.setItem('pfa_theme', valid); } catch (_) {}
+}
+
+function toggleDarkMode() {
+  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
 }
 
 function toggleAvatarMenu() {
@@ -221,5 +202,43 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
     closeMobileMore();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  try {
+    if (localStorage.getItem('pfa_preview_sidebar_collapsed') === '1') {
+      const sidebar = document.getElementById('desktop-sidebar');
+      if (sidebar) sidebar.classList.add('collapsed');
+    }
+    const savedPreset = params.get('preset') || localStorage.getItem('pfa_preset') || 'forest';
+    applyPreset(savedPreset);
+
+    const savedTheme = params.get('theme') || localStorage.getItem('pfa_theme');
+    const osDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (osDark ? 'dark' : 'light'));
+
+    if (params.get('vp') === 'mobile') {
+      setViewport('mobile');
+    }
+  } catch (_) {
+    applyPreset('forest');
+    applyTheme('light');
+  }
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loader = document.getElementById('app-loader');
+  if (loader) {
+    const delay = reducedMotion ? 0 : 300;
+    setTimeout(() => {
+      loader.classList.add('is-done');
+      document.body.classList.add('charts-ready');
+      if (window.renderDashboardCurve) {
+        setTimeout(window.renderDashboardCurve, 50);
+      }
+    }, delay);
+  } else {
+    document.body.classList.add('charts-ready');
   }
 });

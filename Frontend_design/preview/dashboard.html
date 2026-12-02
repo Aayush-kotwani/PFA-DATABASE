@@ -7,11 +7,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Preview Control Toolbar -->
+  <!-- 3-Second Professional Loader -->
+  <div class="app-loader" id="app-loader" aria-live="polite" aria-label="Loading PFA Sterilization Portal">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <div class="loader-crest">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+    </div>
+    <div class="loader-title">PFA Sterilization</div>
+    <div class="loader-sub">Loading field records &amp; analytics</div>
+    <div class="loader-progress-track">
+      <div class="loader-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Preview-Only Control Bar (Not in production app) -->
   <div class="preview-bar">
     <div class="preview-bar-left">
-      <span class="preview-badge">F0-DESIGN PREVIEW</span>
-      <span class="preview-title">Page 3: Dashboard (/)</span>
+      <span class="preview-badge">PREVIEW-ONLY BAR</span>
+      <span class="preview-title">Page 3: Dashboard (/) — Placeholder Data</span>
     </div>
     <div class="preview-controls">
       <div class="preview-group" role="group" aria-label="Viewport Switcher">
@@ -22,13 +37,7 @@
         <button class="preview-btn active" data-role-btn="admin" onclick="setRole('admin')">Admin</button>
         <button class="preview-btn" data-role-btn="volunteer" onclick="setRole('volunteer')">Volunteer</button>
       </div>
-      <div class="preview-group" role="group" aria-label="Theme Switcher">
-        <button class="preview-btn active" data-theme-btn="forest" onclick="setTheme('forest')">Forest</button>
-        <button class="preview-btn" data-theme-btn="teal" onclick="setTheme('teal')">Teal</button>
-        <button class="preview-btn" data-theme-btn="ocean" onclick="setTheme('ocean')">Ocean</button>
-        <button class="preview-btn" data-dark-btn onclick="toggleDarkMode()">Dark</button>
-      </div>
-      <a class="preview-page-link" href="dog-profile.html">Open Dog Profile →</a>
+      <a class="preview-page-link" href="dog-profile.html">Open Dog Profile &amp; Appearance →</a>
     </div>
   </div>
 
@@ -128,14 +137,19 @@
                 <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
               </div>
 
+              <button class="theme-toggle-btn" data-theme-toggle onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" title="Switch to Dark Mode">
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              </button>
+
               <div class="avatar-wrap" id="avatar-wrap">
                 <button class="avatar-btn" onclick="toggleAvatarMenu()" aria-label="User Menu">AK</button>
                 <div class="avatar-dropdown" id="avatar-dropdown">
                   <div class="dropdown-user-info">
-                    <div class="dropdown-user-name">Aayush Kapoor</div>
+                    <div class="dropdown-user-name">Aayush Kapoor (Sample)</div>
                     <span class="dropdown-user-role" id="user-role-chip">Admin</span>
                   </div>
-                  <button class="dropdown-item" onclick="showToast('Profile settings')">My Profile</button>
+                  <a class="dropdown-item" href="dog-profile.html#appearance-settings">My Profile &amp; Appearance</a>
                   <button class="dropdown-item danger" onclick="showToast('Signed out')">Sign Out</button>
                 </div>
               </div>
@@ -146,16 +160,20 @@
           <header class="mobile-top-bar">
             <div class="mobile-brand-left">
               <div class="brand-mark" style="width:28px;height:28px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <span class="mobile-page-title" data-i18n="nav_dashboard">Dashboard</span>
             </div>
             <div class="mobile-top-right">
+              <button class="theme-toggle-btn" data-theme-toggle onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" title="Switch to Dark Mode">
+                <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              </button>
               <div class="lang-toggle">
                 <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
                 <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
               </div>
-              <button class="avatar-btn" style="width:34px;height:34px;font-size:12px;" onclick="showToast('Aayush Kapoor (Profile)')">AK</button>
+              <button class="avatar-btn" style="width:44px;height:44px;font-size:12px;" onclick="showToast('Aayush Kapoor (Sample)')">AK</button>
             </div>
           </header>
 
@@ -164,7 +182,7 @@
             <div class="page-header-row">
               <div>
                 <h1 class="page-h1" data-i18n="greeting">Good afternoon, Aayush</h1>
-                <p class="page-subtitle" data-i18n="subtitle_dash">Here’s what needs attention today.</p>
+                <p class="page-subtitle" data-i18n="subtitle_dash">Here’s what needs attention today</p>
               </div>
               <select class="form-select" id="area-filter" style="min-width:168px;" onchange="filterDashboardArea(this.value)">
                 <option value="all">All areas</option>
@@ -204,37 +222,50 @@
               <!-- Left Column -->
               <div class="dashboard-col">
                 <div class="card">
-                  <h2 class="card-title" data-i18n="chart_title">Sterilizations — last 6 months</h2>
-                  <div class="bar-chart">
-                    <div class="bar-col">
-                      <span class="bar-val">84</span>
-                      <div class="bar-rect" style="height:56%;"></div>
-                      <span class="bar-month">Jun</span>
-                    </div>
-                    <div class="bar-col">
-                      <span class="bar-val">96</span>
-                      <div class="bar-rect" style="height:64%;"></div>
-                      <span class="bar-month">Jul</span>
-                    </div>
-                    <div class="bar-col">
-                      <span class="bar-val">112</span>
-                      <div class="bar-rect" style="height:75%;"></div>
-                      <span class="bar-month">Aug</span>
-                    </div>
-                    <div class="bar-col">
-                      <span class="bar-val">124</span>
-                      <div class="bar-rect" style="height:83%;"></div>
-                      <span class="bar-month">Sep</span>
-                    </div>
-                    <div class="bar-col">
-                      <span class="bar-val">132</span>
-                      <div class="bar-rect" style="height:89%;"></div>
-                      <span class="bar-month">Oct</span>
-                    </div>
-                    <div class="bar-col is-latest">
-                      <span class="bar-val">148</span>
-                      <div class="bar-rect" style="height:100%;"></div>
-                      <span class="bar-month">Nov</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                    <h2 class="card-title" style="margin:0;" data-i18n="chart_title">Sterilizations — last 6 months</h2>
+                    <span class="mono" style="font-size:11px;color:var(--color-text-muted);">Hover or touch chart</span>
+                  </div>
+                  <div class="bar-chart-wrap" id="sterilization-chart-wrap">
+                    <div class="bar-target-line"><span class="bar-target-label">Target: 120</span></div>
+                    <div class="chart-crosshair" id="chart-crosshair"></div>
+                    <div class="chart-dot" id="chart-dot"></div>
+                    <div class="chart-tooltip mono" id="chart-tooltip"></div>
+                    <svg class="bar-kde-svg" id="kde-svg" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="bar-kde-area" id="kde-area" d="" />
+                      <path class="bar-kde-path" id="kde-path" d="" />
+                    </svg>
+                    <div class="bar-chart" id="sterilization-bar-chart">
+                      <div class="bar-col" data-month="Jun" data-val="84" style="--bar-delay:0.05s;">
+                        <span class="bar-val">84</span>
+                        <div class="bar-rect" style="height:56%;"></div>
+                        <span class="bar-month">Jun</span>
+                      </div>
+                      <div class="bar-col" data-month="Jul" data-val="96" style="--bar-delay:0.13s;">
+                        <span class="bar-val">96</span>
+                        <div class="bar-rect" style="height:64%;"></div>
+                        <span class="bar-month">Jul</span>
+                      </div>
+                      <div class="bar-col" data-month="Aug" data-val="112" style="--bar-delay:0.21s;">
+                        <span class="bar-val">112</span>
+                        <div class="bar-rect" style="height:75%;"></div>
+                        <span class="bar-month">Aug</span>
+                      </div>
+                      <div class="bar-col" data-month="Sep" data-val="124" style="--bar-delay:0.29s;">
+                        <span class="bar-val">124</span>
+                        <div class="bar-rect" style="height:83%;"></div>
+                        <span class="bar-month">Sep</span>
+                      </div>
+                      <div class="bar-col" data-month="Oct" data-val="132" style="--bar-delay:0.37s;">
+                        <span class="bar-val">132</span>
+                        <div class="bar-rect" style="height:89%;"></div>
+                        <span class="bar-month">Oct</span>
+                      </div>
+                      <div class="bar-col is-latest" data-month="Nov" data-val="148" style="--bar-delay:0.45s;">
+                        <span class="bar-val">148</span>
+                        <div class="bar-rect" style="height:100%;"></div>
+                        <span class="bar-month">Nov</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -243,42 +274,42 @@
                   <h2 class="card-title" data-i18n="needs_attention">Needs attention</h2>
                   <div class="attention-list" id="attention-list">
                     <div class="attention-row" data-area="ankur">
-                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#E6F4F1"/><circle cx="24" cy="22" r="10" fill="#124E3F" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#124E3F" stroke-width="2" fill="none"/></svg>
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#E6F4F1"/><circle cx="24" cy="22" r="10" fill="#124E3F" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#124E3F" stroke-width="1.5" fill="none"/></svg>
                       <div class="attention-info">
                         <div class="attention-title">
                           <span class="mono">DEL-ANK-001</span>
-                          <span class="area-pill"><span class="area-dot" style="background:#0D9488;"></span>Ankur Vihar</span>
+                          <span class="area-pill"><span class="area-dot" style="background:#059669;"></span>Ankur Vihar</span>
                         </div>
                         <div style="margin-top:6px;">
-                          <span class="badge badge-danger">Vaccination overdue</span>
+                          <span class="badge badge-deceased">Vaccination overdue</span>
                         </div>
                       </div>
                       <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
                     </div>
 
                     <div class="attention-row" data-area="civil">
-                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#EFF6FF"/><circle cx="24" cy="22" r="10" fill="#2563EB" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#2563EB" stroke-width="2" fill="none"/></svg>
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#EFF6FF"/><circle cx="24" cy="22" r="10" fill="#2563EB" opacity="0.22"/><path d="M16 34c2-5 14-5 16 0" stroke="#2563EB" stroke-width="1.5" fill="none"/></svg>
                       <div class="attention-info">
                         <div class="attention-title">
                           <span class="mono">DEL-CA-014</span>
                           <span class="area-pill"><span class="area-dot" style="background:#2563EB;"></span>Civil Lines</span>
                         </div>
                         <div style="margin-top:6px;">
-                          <span class="badge badge-warning">Recovery window exceeded (4d)</span>
+                          <span class="badge badge-recovering">Recovering (4d)</span>
                         </div>
                       </div>
                       <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
                     </div>
 
                     <div class="attention-row" data-area="railway">
-                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#FEF3C7"/><circle cx="24" cy="22" r="10" fill="#D97706" opacity="0.25"/><path d="M16 34c2-5 14-5 16 0" stroke="#D97706" stroke-width="2" fill="none"/></svg>
+                      <svg class="dog-thumb" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" fill="#FEF3C7"/><circle cx="24" cy="22" r="10" fill="#D97706" opacity="0.25"/><path d="M16 34c2-5 14-5 16 0" stroke="#D97706" stroke-width="1.5" fill="none"/></svg>
                       <div class="attention-info">
                         <div class="attention-title">
                           <span class="mono">DEL-RB-027</span>
                           <span class="area-pill"><span class="area-dot" style="background:#D97706;"></span>Railway Colony</span>
                         </div>
                         <div style="margin-top:6px;">
-                          <span class="badge badge-info">Awaiting release</span>
+                          <span class="badge badge-picked-up">Picked Up</span>
                         </div>
                       </div>
                       <a class="btn btn-secondary btn-sm" href="dog-profile.html">View</a>
@@ -293,38 +324,44 @@
                   <h2 class="card-title" data-i18n="dogs_by_area">Dogs by area</h2>
                   <div class="area-bar-row">
                     <div class="area-bar-header">
-                      <span><span class="area-dot" style="display:inline-block;background:#0D9488;margin-right:6px;"></span>Ankur Vihar</span>
+                      <span><span class="area-dot" style="display:inline-block;background:#059669;margin-right:6px;"></span>Ankur Vihar</span>
                       <span class="mono">312 dogs</span>
                     </div>
-                    <div class="area-bar-track"><div class="area-bar-fill" style="width:90%;background:#0D9488;"></div></div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:90%;background:#059669;--area-delay:0.08s;"></div></div>
                   </div>
                   <div class="area-bar-row">
                     <div class="area-bar-header">
                       <span><span class="area-dot" style="display:inline-block;background:#2563EB;margin-right:6px;"></span>Civil Lines</span>
                       <span class="mono">268 dogs</span>
                     </div>
-                    <div class="area-bar-track"><div class="area-bar-fill" style="width:77%;background:#2563EB;"></div></div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:77%;background:#2563EB;--area-delay:0.18s;"></div></div>
                   </div>
                   <div class="area-bar-row">
                     <div class="area-bar-header">
                       <span><span class="area-dot" style="display:inline-block;background:#D97706;margin-right:6px;"></span>Railway Colony</span>
                       <span class="mono">214 dogs</span>
                     </div>
-                    <div class="area-bar-track"><div class="area-bar-fill" style="width:62%;background:#D97706;"></div></div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:62%;background:#D97706;--area-delay:0.28s;"></div></div>
                   </div>
                   <div class="area-bar-row">
                     <div class="area-bar-header">
                       <span><span class="area-dot" style="display:inline-block;background:#7C3AED;margin-right:6px;"></span>Bus Stand</span>
                       <span class="mono">186 dogs</span>
                     </div>
-                    <div class="area-bar-track"><div class="area-bar-fill" style="width:53%;background:#7C3AED;"></div></div>
+                    <div class="area-bar-track"><div class="area-bar-fill" style="width:53%;background:#7C3AED;--area-delay:0.38s;"></div></div>
                   </div>
                 </div>
 
                 <div class="card">
                   <h2 class="card-title" data-i18n="recent_activity">Recent activity</h2>
                   <div class="activity-item">
-                    <div class="activity-text"><span class="mono">DEL-ANK-001</span> was sterilized & released</div>
+                    <div class="activity-text" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span class="mono">DEL-BS-009</span>
+                      <span class="badge badge-in-surgery">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                        In Surgery
+                      </span>
+                    </div>
                     <div class="activity-time">Today, 11:32 AM</div>
                   </div>
                   <div class="activity-item">
@@ -426,6 +463,110 @@
         row.style.display = (val === 'all' || row.dataset.area === val) ? 'flex' : 'none';
       });
     }
+
+    // Groww-style exact KDE curve alignment + interactive hover/touch scrub
+    (function initGrowwChart() {
+      const wrap = document.getElementById('sterilization-chart-wrap');
+      const cols = Array.from(document.querySelectorAll('#sterilization-bar-chart .bar-col'));
+      const svg = document.getElementById('kde-svg');
+      const pathEl = document.getElementById('kde-path');
+      const areaEl = document.getElementById('kde-area');
+      const crosshair = document.getElementById('chart-crosshair');
+      const dot = document.getElementById('chart-dot');
+      const tooltip = document.getElementById('chart-tooltip');
+      if (!wrap || !cols.length || !svg || !pathEl || !areaEl) return;
+
+      function getPoints() {
+        const wrapRect = wrap.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        return cols.map(col => {
+          const rectEl = col.querySelector('.bar-rect');
+          const r = rectEl.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = Math.min(r.bottom - 4, (r.bottom - rectEl.offsetHeight) + 10);
+          return {
+            month: col.dataset.month,
+            val: Number(col.dataset.val),
+            pxX: cx - wrapRect.left,
+            pxY: cy - wrapRect.top,
+            svgX: ((cx - svgRect.left) / (svgRect.width || 1)) * 600,
+            svgY: ((cy - svgRect.top) / (svgRect.height || 1)) * 100,
+          };
+        });
+      }
+
+      function catmullRomPath(pts) {
+        if (pts.length < 2) return '';
+        let d = `M ${pts[0].svgX.toFixed(1)} ${pts[0].svgY.toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] || pts[i];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2] || p2;
+          const cp1x = p1.svgX + (p2.svgX - p0.svgX) / 6;
+          const cp1y = p1.svgY + (p2.svgY - p0.svgY) / 6;
+          const cp2x = p2.svgX - (p3.svgX - p1.svgX) / 6;
+          const cp2y = p2.svgY - (p3.svgY - p1.svgY) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.svgX.toFixed(1)} ${p2.svgY.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function renderCurve() {
+        const pts = getPoints();
+        const lineD = catmullRomPath(pts);
+        pathEl.setAttribute('d', lineD);
+        const first = pts[0];
+        const last = pts[pts.length - 1];
+        areaEl.setAttribute('d', `${lineD} L ${last.svgX.toFixed(1)} 100 L ${first.svgX.toFixed(1)} 100 Z`);
+      }
+
+      function updateScrub(clientX) {
+        const wrapRect = wrap.getBoundingClientRect();
+        const relX = clientX - wrapRect.left;
+        const pts = getPoints();
+        let nearest = pts[0];
+        let minDist = Math.abs(relX - pts[0].pxX);
+        for (let i = 1; i < pts.length; i++) {
+          const d = Math.abs(relX - pts[i].pxX);
+          if (d < minDist) {
+            minDist = d;
+            nearest = pts[i];
+          }
+        }
+        crosshair.style.left = `${nearest.pxX}px`;
+        dot.style.left = `${nearest.pxX}px`;
+        dot.style.top = `${nearest.pxY}px`;
+        const clampedTipX = Math.max(68, Math.min(wrapRect.width - 68, nearest.pxX));
+        tooltip.style.left = `${clampedTipX}px`;
+        tooltip.textContent = `${nearest.month} • ${nearest.val} sterilizations`;
+
+        crosshair.classList.add('active');
+        dot.classList.add('active');
+        tooltip.classList.add('active');
+      }
+
+      function hideScrub() {
+        crosshair.classList.remove('active');
+        dot.classList.remove('active');
+        tooltip.classList.remove('active');
+      }
+
+      wrap.addEventListener('mousemove', e => updateScrub(e.clientX));
+      wrap.addEventListener('mouseleave', hideScrub);
+      wrap.addEventListener('touchstart', e => {
+        if (e.touches[0]) updateScrub(e.touches[0].clientX);
+      }, { passive: true });
+      wrap.addEventListener('touchmove', e => {
+        if (e.touches[0]) updateScrub(e.touches[0].clientX);
+      }, { passive: true });
+      wrap.addEventListener('touchend', hideScrub);
+
+      window.renderDashboardCurve = renderCurve;
+      window.addEventListener('resize', renderCurve);
+      setTimeout(renderCurve, 60);
+      setTimeout(renderCurve, 360);
+    })();
   </script>
 </body>
 </html>

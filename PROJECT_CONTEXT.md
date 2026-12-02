@@ -170,3 +170,52 @@ pfa new db app/
 - [x] **D3**: Interactive production first-admin creation script (`backend/scripts/create_admin.py`).
 - [x] **D4**: End-to-end smoke and security verification script (`backend/scripts/smoke_test.py`) with `--safe` read-only mode.
 - [x] **D5**: Root deployment & operations guide (`DEPLOYMENT.md`).
+
+---
+
+## Frontend Roadmap & Checklist
+
+### Global Rules Across Every Step
+- **Write tests as you go:** Every coding step (`F0b`–`P16`) must include Vitest unit tests for its own schemas, composables, and permissions/logic; `P17` consolidates and adds Playwright E2E flows.
+- **Per-step report (`F0b`+):** (1) short diff summary, (2) 3–5 plain sentences, (3) 390px & 1280px Design Match report, (4) Data Check (API endpoints + search proving zero hardcoded sample data), (5) exact tests as BOTH admin and volunteer, (6) STOP for PASS.
+- **Tick `- [x]` on each step ONLY after explicit PASS.**
+
+### Frontend Steps
+- [ ] **F0-DESIGN**: Create `Frontend_design/design.md` (colour tokens with WCAG contrast ratios, type scale, 4px spacing, component inventory, every sample value explicitly marked as a placeholder) + 2 static HTML/CSS/JS preview pages (`Frontend_design/preview/`).
+- [ ] **F0a**: Contract check comparing spec, `design.md`, and `backend/openapi.json` (read-only; mismatch table + endpoints per page + up to 8 questions).
+- [ ] **F0b**: Scaffold `frontend/` (Vue 3, Vite, PrimeVue + Tailwind, tokens, Axios interceptors, Pinia, Vue Query, Router guards, `usePermissions()`, i18n EN+HI, base components, style guide, `.env.example`, `_headers`/`_redirects`, initial unit tests).
+  - *Note*: Set up the CSS-variable token system supporting `data-theme` (`light`/`dark`) and `data-preset` (`forest`/`teal`/`ocean`).
+- [ ] **P1**: Login (`/login`) — form, Zod validation, eye toggle, 401/403/429 countdown, redirect, language toggle + unit tests.
+- [ ] **P2**: Error & Guard Views — 404 Not Found (`*`), Access Denied, and friendly 500 / Network Error state + unit tests.
+- [ ] **P3a**: App Shell & Navigation — desktop sidebar/top bar, mobile bottom nav + More drawer, network status pill, global search shortcut (`Ctrl+K`) in top bar (no in-app QR scanner; phone's native camera opens `/dogs/:id`) + unit tests.
+  - *Note*: Dark-mode toggle in the top bar.
+- [ ] **P3b**: Dashboard (`/`) — KPIs, charts, needs-attention list from stats & due-vaccinations endpoints, volunteer vs admin view + unit tests.
+- [ ] **P4**: Dog List (`/dogs`) — search, URL-synced filters, desktop table, mobile cards, pagination, admin-only `guardian_phone` column + unit tests.
+- [ ] **P5**: Add Dog Stepper (`/dogs/new`) — 5 steps, camera/gallery + compression, 1-tap GPS, draft autosave/resume, photo retry, success screen with `dog_code` + unit tests.
+- [ ] **P5b**: Real-Phone HTTPS Field Test — deploy Cloudflare Pages preview (or HTTPS tunnel) and verify camera capture, 1-tap GPS, and draft autosave on a real phone.
+- [ ] **P6**: Dog Profile (`/dogs/:id`) — header, 5 tabs (Overview, Cases, Vaccinations, Photos, QR & Tag), Add/Edit Case, Add Vaccination & Add Photo dialogs, set primary, admin delete + unit tests.
+- [ ] **P7**: Edit Dog (`/dogs/:id/edit`) — pre-filled form, admin-only `guardian_phone` + unit tests.
+- [ ] **P8**: Printable Tag & QR (`/dogs/:id/tag`) — blob QR fetch, B&W-safe area label, print layout + unit tests.
+- [ ] **P9**: Vaccinations Due (`/vaccinations/due`) — overdue/upcoming tabs, days filter, Record Dose flow + unit tests.
+- [ ] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
+- [ ] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.
+  - *Note*: Appearance settings (3 colour presets) on My Profile.
+- [ ] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
+- [ ] **P13**: Admin — Area Setup & Colours (`/admin/areas`) — create, edit, colour picker, 409 duplicate handling, deactivate + unit tests.
+- [ ] **P14**: Admin — Audit Log (`/admin/audit`) — filters, paginated diff viewer + unit tests.
+- [ ] **P15**: Admin — Reports & Exports (`/admin/reports`) — Excel workbook + Analytics CSV/JSON (anonymized default) + unit tests.
+- [ ] **P16**: Polish — complete Hindi (`hi.json`) translations, PWA install/caching, offline drafts, WCAG AA accessibility & performance pass + unit tests.
+  - *Note*: Verify contrast for all theme and preset combinations and respect `prefers-reduced-motion`.
+- [ ] **P17**: Security & E2E Tests — frontend security audit (no `v-html`, CSP, logout cleanup), full Vitest suite, Playwright E2E tests (login, add dog, add case, vaccination, role restrictions).
+- [ ] **P18**: Deploy & Final Verification — Cloudflare Pages production deploy, Render `CORS_ORIGINS` & `PUBLIC_BASE_URL` wiring, verify `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` (480) & `ENABLE_PUBLIC_ENDPOINT=false` in Render production, and scan test of a real printed QR code.
+
+---
+
+## Frontend Watch-list
+
+1. **P5b (real-phone test)**: A phone cannot reach a local server over HTTPS. Use the deployed Render API pointed at a STAGING database (never production). Temporarily add the exact Cloudflare Pages preview origin to `CORS_ORIGINS` on Render and REMOVE it after the test. Test camera capture, gallery, GPS, compression and draft autosave on a real phone. The builder must give me the exact steps and a rollback list before I start.
+2. **QR target (F0a, P6, P8)**: The QR must open the staff-only dog profile `/dogs/<id>` behind login. F0a must confirm the backend change is in place and tested (QR content, login redirect with `?redirect=`, behaviour for a volunteer). P8 must not start until this is confirmed. `ENABLE_PUBLIC_ENDPOINT` must be `false` in production.
+3. **Token lifetime (P1, P11, P16, P18)**: `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` is `480` for field staff, so a stolen token works for up to 8 hours. Mitigations to build or verify: password change, admin password reset, role change and deactivation revoke tokens (`token_version`); logout clears token, Vue Query cache, Pinia stores and drafts; P16 adds an idle-logout timer (for example 30 minutes without activity, with a warning toast) on shared devices; no tokens in logs or URLs.
+4. **Shared roadmap**: The builder and the tester both read this roadmap and this watch-list from `PROJECT_CONTEXT.md`. A box is ticked ONLY after my PASS, and the tester's gate must be received before I give PASS.
+
+

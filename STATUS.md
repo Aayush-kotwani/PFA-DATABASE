@@ -1,13 +1,10 @@
 # Project Execution Status
 
-- **Current Branch**: `deploy-render`
-- **Current Step**: D5 - Deployment Guide (Completed; awaiting PASS before committing)
+- **Current Branch**: `frontend`
+- **Current Step**: `F0-DESIGN` — In Review (Design System + 2 Static HTML/CSS/JS Previews updated with WCAG AA contrast fixes, 7 statuses, `data-theme`/`data-preset` CSS variables, dark-mode top-bar toggle, and `Settings > Appearance` panel; awaiting PASS before ticking and starting `F0a`)
 - **Steps Completed**:
-  - Phase A (A1–A6), Phase B (B1–B10), and Security Hardening (`SEC-01`–`SEC-15`) merged into `main` (`7e4f4c6`).
-  - D1: Committed (`6036c37`) `render.yaml` and `backend/gunicorn.conf.py`.
-  - D2: Committed (`586a7d2`) `backend/scripts/check_prod_env.py`.
-  - D3: Committed (`1215c5e`) `backend/scripts/create_admin.py`.
-  - D4: Committed (`e83cbd8`) `backend/requirements-dev.txt` and modular `smoke_test.py` suite.
-  - D5: Created `DEPLOYMENT.md` covering Render Blueprint/manual setup, env table, migrations, first-admin creation, smoke checks, rollback, secret rotation, logs, Neon PITR restore, and frontend go-live updates.
-- **Next Step**: Merge `deploy-render` into `main` after D5 PASS, then proceed to Frontend (Phase C).
+  - Phase A (A1–A6), Phase B (B1–B10), Security Hardening (`SEC-01`–`SEC-15`), and Deployment (`D1`–`D5`) completed on `main` / `deploy-render`.
+  - `F0-DESIGN` (in review): Updated `Frontend_design/design.md` and `Frontend_design/preview/` (`dashboard.html`, `dog-profile.html`, `styles.css`, `app.js`).
+- **Next Step**: `F0a` (Contract check against `backend/openapi.json`) after `F0-DESIGN` PASS.
 - **Known Issues**: None
+- **Notes**: Watch-list added

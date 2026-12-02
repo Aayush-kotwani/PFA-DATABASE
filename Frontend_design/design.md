@@ -2,151 +2,181 @@
 
 > **Product**: Field-ready web & mobile application for People For Animals (PFA) staff, veterinary officers, and admins to track community dog capture, sterilization, vaccination, and release.
 > **Character**: Calm, clinical, exact, field-ready.
-> **Sources**: `Frontend_design/PFA Dog Sterilization App — Complete Frontend Page & Feature Specification.docx`, `Frontend_design/Pfa app final designs.txt` (Figma Desktop Core App & Mobile UI), `colour scheme.md`, and `unslop.md`.
+> **Sources**: `Frontend_design/PFA Dog Sterilization App — Complete Frontend Page & Feature Specification.docx`, `Frontend_design/Pfa app final designs.txt`, `colour scheme.md`, and `unslop.md`.
 
 ---
 
-## 1. Colour Tokens
+## 1. Theme & Preset Architecture (Pure CSS Variables)
 
-### Brand & Interactive
-| Token | Hex | Usage |
-| :--- | :--- | :--- |
-| `--color-primary` | `#124E3F` | Primary CTA fills, active sidebar pill, floating mobile `+` button, active tab underline/indicator |
-| `--color-primary-hover` | `#0E3F33` | Hover state for primary buttons and active nav items |
-| `--color-primary-tint` | `#E8F2EF` | Subtle primary tint for icon badges, active chips, hover backgrounds |
-| `--color-ink-dark` | `#0F2922` | Deep forest ink for primary headings, hero titles, high-contrast brand marks |
-| `--color-accent-teal` | `#0D9488` | Secondary interactive links, focus rings, chart highlights |
+Dark mode and colour presets are implemented **purely through CSS custom properties** on `<html>` (`:root`) using two root attributes:
+- `data-theme="light" | "dark"` — defaults to the device setting (`window.matchMedia('(prefers-color-scheme: dark)')`) and persists in `localStorage` (`pfa_theme`).
+- `data-preset="forest" | "teal" | "ocean"` — chosen in **My Profile (`/profile`) → Preferences / Appearance** (never in the avatar menu) and persisted in `localStorage` (`pfa_preset`).
 
-### Surfaces & Borders
-| Token | Hex | Usage |
-| :--- | :--- | :--- |
-| `--color-bg` | `#F8FAFC` | Main application canvas background |
-| `--color-surface` | `#FFFFFF` | Cards, tables, modals, drawers, sidebar, top header |
-| `--color-surface-subtle` | `#F1F5F9` | Table headers, secondary button backgrounds, input wells, segmented control tracks |
-| `--color-border` | `#E2E8F0` | Primary card borders, input borders, dividers |
-| `--color-border-subtle` | `#F1F5F9` | Inner card dividers, table row hairlines |
+**Strict Isolation Rule**: Presets change **only** the 5 brand/interactive tokens (`--color-primary`, `--color-primary-hover`, `--color-primary-tint`, `--color-primary-on-tint`, `--color-accent`, `--color-link`). They never alter status colours, area colours, or neutral surfaces.
 
-### Typography Colours
-| Token | Hex | Usage |
-| :--- | :--- | :--- |
-| `--color-text-primary` | `#0F2922` | Headings, dog codes, primary data values |
-| `--color-text-secondary` | `#334155` | Body copy, table cells, form labels |
-| `--color-text-muted` | `#64748B` | Captions, timestamps, helper text, secondary metadata |
-| `--color-text-placeholder` | `#94A3B8` | Input placeholders, disabled states |
+### Brand Presets (`data-preset`)
+| Preset | `--color-primary` | `--color-primary-hover` | `--color-primary-tint` (Light / Dark) | `--color-primary-on-tint` (Light / Dark) | `--color-link` (Light / Dark) | `--color-accent` (Non-text UI / Charts) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `forest` (Default) | `#124E3F` | `#0E3F33` | `#E8F2EF` / `#132E29` | `#124E3F` / `#5EEAD4` | `#124E3F` / `#2DD4BF` | `#0D9488` |
+| `teal` | `#0F766E` | `#115E59` | `#CCFBF1` / `#132E29` | `#0F766E` / `#5EEAD4` | `#0F766E` / `#2DD4BF` | `#0D9488` |
+| `ocean` | `#075985` | `#0369A1` | `#E0F2FE` / `#0F293A` | `#075985` / `#7DD3FC` | `#075985` / `#38BDF8` | `#0284C7` |
 
-### Semantic Colours
-| Role | Background | Foreground / Text | Border | Usage |
-| :--- | :--- | :--- | :--- | :--- |
-| **Success** | `#D1FAE5` | `#065F46` | `#A7F3D0` | Released / Sterilized, Online indicator, successful actions |
-| **Warning** | `#FEF3C7` | `#92400E` | `#FDE68A` | Registered / Intake, Due soon (<7 days), caution notices |
-| **Info** | `#DBEAFE` | `#1E40AF` | `#BFDBFE` | In Recovery / Surgery Complete, informational banners |
-| **Danger** | `#FFE4E6` | `#9F1239` | `#FECDD3` | Deceased / Critical, Overdue vaccinations, destructive actions |
-
----
-
-## 2. Fixed Status Badge Colour + Icon Pairs
-
-Status badges always pair a **semantic background**, **high-contrast text**, and a **consistent 14px line icon** (`stroke-width: 1.75`). Never use bare colour alone.
-
-| Dog / Clinical Status | Background | Text | Icon (`lucide`) | Label |
-| :--- | :--- | :--- | :--- | :--- |
-| `registered` | `#FEF3C7` | `#92400E` | `clipboard-list` | Registered |
-| `in_recovery` | `#DBEAFE` | `#1E40AF` | `activity` | In Recovery |
-| `released` | `#D1FAE5` | `#065F46` | `check-circle-2` | Released |
-| `deceased` | `#FFE4E6` | `#9F1239` | `alert-circle` | Deceased |
-
-### Vaccination & Attention Badges
-| State | Background | Text | Icon |
+### Neutral & Surface Tokens (`data-theme`)
+| Token | Light (`data-theme="light"`) | Dark (`data-theme="dark"`) | Usage |
 | :--- | :--- | :--- | :--- |
-| **Overdue** | `#FFE4E6` | `#9F1239` | `alert-triangle` |
-| **Due Soon (<7d)** | `#FEF3C7` | `#92400E` | `clock` |
-| **Upcoming** | `#D1FAE5` | `#065F46` | `calendar-check` |
+| `--color-bg` | `#F8FAFC` | `#0B1311` | Main application canvas |
+| `--color-surface` | `#FFFFFF` | `#111D1A` | Cards, tables, modals, drawers, sidebar, top header |
+| `--color-surface-subtle` | `#F1F5F9` | `#182824` | Input wells, segmented tracks, table headers |
+| `--color-border` | `#E2E8F0` | `#233832` | Decorative card hairlines and dividers |
+| `--color-border-control` | `#7C8B9E` | `#527269` | Interactive control borders (inputs, selects, secondary buttons; >= 3:1 contrast) |
+| `--color-ink-dark` | `#0F2922` | `#F1F5F9` | Headings, dog codes, primary data values |
+| `--color-text-secondary` | `#334155` | `#CBD5E1` | Body copy, table cells, form labels |
+| `--color-text-muted` | `#475569` | `#9FB0C4` | Captions, timestamps, helper text (passes 4.5:1 even on subtle surfaces) |
+| `--color-text-placeholder` | `#526275` | `#94A3B8` | Input placeholders (>= 4.5:1 contrast) |
 
 ---
 
-## 3. Area Colour Rules
+## 2. WCAG 2.1 Contrast Verification (Before & After)
 
-Each operational ward/area has a unique `area_color_hex` configured by admins (e.g., Ankur Vihar `#0D9488`, Civil Lines `#2563EB`, Railway Colony `#D97706`, Bus Stand `#7C3AED`).
+All text/background pairs must pass **>= 4.5:1** (normal text and placeholders) and all UI component borders/focus rings/icons must pass **>= 3.0:1**.
+
+### Summary of Fixes Applied
+| Pair | Before (Ratio) | Before Status | After (Ratio) | After Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Muted text on subtle (`#F1F5F9`) | `#64748B` (`4.34:1`) | FAIL | `#475569` (`6.92:1`) | PASS |
+| Light placeholder on `#FFFFFF` | `#94A3B8` (`2.56:1`) | FAIL | `#526275` (`6.24:1`) | PASS |
+| Dark placeholder on `#111D1A` | `#64748B` (`3.63:1`) | FAIL | `#94A3B8` (`6.74:1`) | PASS |
+| Light control border on `#FFFFFF` | `#E2E8F0` (`1.23:1`) | FAIL | `#7C8B9E` (`3.47:1`) | PASS |
+| Light control border on `#F8FAFC` | `#E2E8F0` (`1.18:1`) | FAIL | `#7C8B9E` (`3.32:1`) | PASS |
+| Dark control border on `#111D1A` | `#233832` (`1.39:1`) | FAIL | `#527269` (`3.27:1`) | PASS |
+| Light link text on `#FFFFFF` | `#0D9488` (`3.74:1`) | FAIL | `var(--color-primary)` (`5.47:1`–`9.60:1`) | PASS |
+
+### Full Contrast Matrix (After Fixes)
+| Element / Pair | Light Mode Ratio | Dark Mode Ratio | Requirement | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Primary text on canvas (`--color-ink-dark` on `--color-bg`) | `14.75:1` | `17.18:1` | >= 4.5:1 | PASS |
+| Secondary text on surface (`--color-text-secondary` on `--color-surface`) | `10.35:1` | `11.65:1` | >= 4.5:1 | PASS |
+| Muted text on subtle (`--color-text-muted` on `--color-surface-subtle`) | `6.92:1` | `6.93:1` | >= 4.5:1 | PASS |
+| Placeholder on surface (`--color-text-placeholder` on `--color-surface`) | `6.24:1` | `6.74:1` | >= 4.5:1 | PASS |
+| Control border on surface (`--color-border-control` on `--color-surface`) | `3.47:1` | `3.27:1` | >= 3.0:1 | PASS |
+| Focus ring on surface (`--color-link` / `--color-primary` on `--color-surface`) | `5.47:1`–`9.60:1` | `8.07:1`–`9.29:1` | >= 3.0:1 | PASS |
+| White text on `forest` primary (`#FFFFFF` on `#124E3F`) | `9.60:1` | `9.60:1` | >= 4.5:1 | PASS |
+| White text on `teal` primary (`#FFFFFF` on `#0F766E`) | `5.47:1` | `5.47:1` | >= 4.5:1 | PASS |
+| White text on `ocean` primary (`#FFFFFF` on `#075985`) | `7.56:1` | `7.56:1` | >= 4.5:1 | PASS |
+| Primary text on tint (`forest` / `teal` / `ocean`) | `8.40:1` / `4.86:1` / `6.59:1` | `9.79:1` / `9.79:1` / `9.01:1` | >= 4.5:1 | PASS |
+| Link text on surface (`forest` / `teal` / `ocean`) | `9.60:1` / `5.47:1` / `7.56:1` | `9.29:1` / `9.29:1` / `8.07:1` | >= 4.5:1 | PASS |
+
+---
+
+## 3. All 7 Backend Statuses (Badge Colour + Icon Pairs)
+
+> **Note**: *Values to be confirmed in `F0a` against `backend/openapi.json`.*
+
+Every status badge pairs a distinct semantic background, a high-contrast foreground text/icon colour (>= 4.5:1 in both Light and Dark modes), and a `14px` Lucide line icon (`stroke-width: 1.5`).
+
+| Backend Status | Human Label | Lucide Icon | Light Mode (Bg / Text) | Light Ratio | Dark Mode (Bg / Text) | Dark Ratio |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `registered` | Registered | `clipboard-list` | `#FEF3C7` / `#78350F` | `8.15:1` PASS | `#451A03` / `#FDE68A` | `12.03:1` PASS |
+| `picked_up` | Picked Up | `truck` | `#E0E7FF` / `#312E81` | `9.27:1` PASS | `#1E1B4B` / `#C7D2FE` | `10.72:1` PASS |
+| `in_surgery` | In Surgery | `scissors` | `#CFFAFE` / `#155E75` | `6.49:1` PASS | `#083344` / `#A5F3FC` | `10.74:1` PASS |
+| `recovering` | Recovering | `activity` | `#DBEAFE` / `#1E3A8A` | `8.49:1` PASS | `#172554` / `#BFDBFE` | `10.34:1` PASS |
+| `released` | Released | `check-circle-2` | `#D1FAE5` / `#064E3B` | `8.57:1` PASS | `#022C22` / `#A7F3D0` | `11.81:1` PASS |
+| `deceased` | Deceased | `alert-circle` | `#FFE4E6` / `#881337` | `7.97:1` PASS | `#4C0519` / `#FECDD3` | `11.08:1` PASS |
+| `lost` | Lost | `help-circle` | `#F3E8FF` / `#581C87` | `9.22:1` PASS | `#3B0764` / `#E9D5FF` | `11.02:1` PASS |
+
+> **Why Cyan for `in_surgery`:** Cyan (`185.1°`) sits `170.5°` opposite `deceased` (`355.6°`), `35.8°` from `released` (`149.3°`), and `29.2°` from `recovering` (`214.3°`), whereas Orange (`~33°`) would crowd `registered` (`48.0°`) at only `15°` apart.
+> **Icon Verification Note:** Icon names are indicative. F0b must verify every icon name against the installed `lucide-vue-next` version and use the current name or the nearest equivalent.
+
+### Status Hue-Distinctness Check
+| Status (Ordered by Hue) | Light Background | Hue Angle | Gap to Next Status |
+| :--- | :--- | :--- | :--- |
+| `registered` | `#FEF3C7` | `48.0°` | `101.3°` (to `released`) |
+| `released` | `#D1FAE5` | `149.3°` | `35.8°` (to `in_surgery`) |
+| `in_surgery` | `#CFFAFE` | `185.1°` | `29.2°` (to `recovering`) |
+| `recovering` | `#DBEAFE` | `214.3°` | `12.2°` (to `picked_up`) * |
+| `picked_up` | `#E0E7FF` | `226.5°` | `42.2°` (to `lost`) |
+| `lost` | `#F3E8FF` | `268.7°` | `86.9°` (to `deceased`) |
+| `deceased` | `#FFE4E6` | `355.6°` | `52.4°` (wraps to `registered`) |
+
+*\*Exception (`recovering` `214.3°` vs `picked_up` `226.5°`, `12.2°` gap): Blue vs Indigo share cool undertones; distinct Lucide icons (`activity` vs `truck`) and explicit labels (`Recovering` vs `Picked Up`) compensate so they are never confused.*
+
+---
+
+## 4. Area Colour Rules
+
+**PLACEHOLDER SAMPLE DATA** (used in static previews only — real area names and hex colours always come from `area.color_hex` in the backend):
+- `Ankur Vihar` (Ward 14): `#059669` *(changed from `#0D9488` so no sample area colour collides with `--color-accent`)*
+- `Civil Lines` (Ward 12): `#2563EB`
+- `Railway Colony` (Ward 8): `#D97706`
+- `Bus Stand` (Ward 3): `#7C3AED`
 
 **Strict Rules:**
 1. **Never** theme the app shell, buttons, or full card backgrounds with an area's colour.
-2. Area colours appear **only** as contextual indicators:
-   - `4px` left-edge accent border on mobile dog cards and area cards.
-   - `8px` circular colour dot paired with the area name (`• Ankur Vihar`).
-   - Area breakdown chart bars / donut segments.
-   - Printable QR collar tag top header band.
-3. **Always** pair the colour dot/bar with the readable area name (and ward number where space permits) for colour-blind accessibility.
+2. Area colours appear **only** as contextual indicators: `4px` left-edge accent borders on cards, `8px` circular dots, chart bars/segments, and printable QR tag top bands.
+3. **Thin Neutral Outline**: Every area dot must include a thin neutral outline (`1px solid rgba(15, 41, 34, 0.25)` in Light mode; `1px solid rgba(241, 245, 249, 0.35)` in Dark mode) so the dot remains clearly visible on light, dark, and tinted backgrounds.
+4. **Always Paired**: Area colours are always paired with the readable area name.
+
+Area sample colours are placeholders and may resemble status colours, so area dots are always paired with the area name and carry a neutral outline.
 
 ---
 
-## 4. Typography Scale & Font Stack
+## 5. Typography, 4px Spacing Grid, Radii, Shadows & Touch Targets
 
-- **Primary UI Font**: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
-- **Hindi UI Font**: `'IBM Plex Sans Devanagari', 'Inter', sans-serif`
-- **Monospace (Dog Codes, Dates, Numeric Counters)**: `'JetBrains Mono', ui-monospace, SFMono-Regular, monospace` with `font-variant-numeric: tabular-nums`
-- **Weights**: `400` (Regular), `500` (Medium), `600` (SemiBold), `700` (Bold — reserved for KPI numbers and dog codes).
+### Fonts (Self-Hosted / Preloaded, `font-display: swap`, Subsetted)
+- **Primary UI Font**: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` (weights **`400`**, **`500`**, **`600`** only; self-hosted/preloaded Latin subset with `font-display: swap`).
+- **Hindi UI Font**: `'IBM Plex Sans Devanagari'` (weights **`400`**, **`500`**, **`600`**; Devanagari subset with `font-display: swap`).
+- **Tabular Numbers & Dog Codes**: Monospace font dropped — `Inter` with `font-variant-numeric: tabular-nums` is used for dog codes (`DEL-ANK-001`), dates, and KPI counters to keep bundle size small and character shapes uniform.
 
 | Token | Size / Line-Height | Weight | Usage |
 | :--- | :--- | :--- | :--- |
-| `--text-kpi` | `30px` / `36px` | `700` | Dashboard KPI counters (`1,284`) |
-| `--text-h1` | `24px` / `32px` | `600` | Page greeting, Dog Profile hero code (`DEL-ANK-001`) |
+| `--text-kpi` | `30px` / `36px` | `600` | Dashboard KPI counters (`tabular-nums`) |
+| `--text-h1` | `24px` / `32px` | `600` | Page greeting, Dog Profile hero code |
 | `--text-h2` | `18px` / `24px` | `600` | Card titles, section headers |
 | `--text-h3` | `15px` / `22px` | `600` | Sub-section headers, dialog titles |
 | `--text-body` | `14px` / `20px` | `400` | Standard body text, table cells, form inputs |
 | `--text-label` | `13px` / `18px` | `500` | Form labels, nav items, buttons, tabs |
 | `--text-caption` | `12px` / `16px` | `500` | Badges, timestamps, helper text, sidebar group labels |
 
----
-
-## 5. Spacing Grid, Radii, Shadows & Touch Targets
-
-### 4px Spacing Grid
-All margins, paddings, and gaps use multiples of `4px`:
-- `4px` (`--sp-1`), `8px` (`--sp-2`), `12px` (`--sp-3`), `16px` (`--sp-4`), `20px` (`--sp-5`), `24px` (`--sp-6`), `32px` (`--sp-8`).
-
-### Border Radii
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--radius-sm` | `6px` | Keyboard shortcut pills (`Ctrl K`), small tags |
-| `--radius-md` | `8px` | Buttons, inputs, sidebar nav items, dropdowns |
-| `--radius-lg` | `12px` | Cards, modals, drawers, photo thumbnails |
-| `--radius-full` | `9999px` | Status badges, area chips, avatars, floating `+` CTA |
-
-### Shadows
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--shadow-xs` | `0 1px 2px rgba(15, 41, 34, 0.04)` | Subtle card elevation |
-| `--shadow-sm` | `0 1px 3px rgba(15, 41, 34, 0.08), 0 1px 2px rgba(15, 41, 34, 0.04)` | Interactive hover cards, top bar |
-| `--shadow-lg` | `0 10px 25px -5px rgba(15, 41, 34, 0.12), 0 4px 10px -2px rgba(15, 41, 34, 0.05)` | Modals, slide-over drawers, floating mobile `+` button |
-
-### Touch Targets (`>= 44px`)
-- All interactive controls (buttons, nav items, tabs, dropdown triggers, checkboxes/toggles, icon buttons) must have a minimum `44px × 44px` hit area on mobile and desktop.
-- Critical field actions (e.g., `Record Vaccination`, `Add New Dog`, camera capture) use `44px–48px` height.
+### 4px Spacing Grid & Radii
+- **Spacing**: `4px`, `8px`, `12px`, `16px`, `20px`, `24px`, `32px`.
+- **Radii**: `6px` (`--radius-sm`), `8px` (`--radius-md`), `12px` (`--radius-lg`), `9999px` (`--radius-full`).
+- **Touch Targets (`>= 44px`)**: All interactive controls (buttons, nav items, tabs, dropdown triggers, toggles, icon buttons) have a minimum `44px × 44px` hit area. Focusable elements display a visible `2px` focus-visible ring (`>= 3:1` contrast).
 
 ---
 
-## 6. Responsive App Shells
+## 6. Component Inventory & Responsive App Shells
+
+### Component Inventory
+- **Shell**: `DesktopSidebar` (`256px` / `72px` collapsible), `DesktopTopBar` (`64px`), `MobileTopBar` (`56px`), `MobileBottomNav` (`64px` + `56×56px` `+` FAB), `MobileMoreDrawer`.
+- **Feedback & Overlays**: `AppLoader`, `ToastStack`, `ConfirmDialog`, `ModalDialog`, `LightboxModal`, `EmptyState`, `SkeletonLoader`.
+- **Domain Components**: `StatCard`, `SterilizationTrendChart`, `AreaBreakdownBars`, `AttentionRow`, `DogStatusBadge` (7 statuses), `AreaChip` (outlined dot + name), `CaseTimeline`, `VaccinationRow`, `PhotoGalleryGrid`, `QrTagPreview`, `AppearanceSettingsPanel` (`/profile`).
 
 ### Desktop Shell (`>= 1024px`)
-- **Full-Bleed Viewport**: Spans 100% of the browser width and height edge-to-edge (no boxed card frame around the app).
+- **Full-Bleed Viewport**: Spans 100% of browser width and height edge-to-edge.
 - **Left Sidebar (`256px` expanded / `72px` collapsed)**:
-  - Collapsible via the sidebar toggle button in the top header left (persisted across pages). In collapsed mode, displays centered `18px` icons with tooltips and a compact `Online` dot.
-  - Brand Header: PFA crest mark + `PFA Sterilization` + `v1.0` pill.
-  - `OPERATIONAL` group: `Dashboard`, `Dog Directory`, `Add New Dog`, `Vaccinations Due`, `Area Directory`.
-  - `ADMIN` group (hidden for `volunteer` role): `User Management`, `Area Setup & Colors`, `System Audit Log`, `Reports & Exports`.
-  - Active nav item: `var(--color-primary)` (`#124E3F`) solid fill, white text & icon, `8px` radius.
-  - Footer: `Online` status pill with `#16A34A` dot.
+  - Collapsible via the toggle button in the top header left (persisted in `localStorage`).
+  - `Operational` group: `Dashboard`, `Dog Directory`, `Add New Dog`, `Vaccinations Due`, `Area Directory`.
+  - `Admin` group (hidden for `volunteer`): `User Management`, `Area Setup & Colors`, `System Audit Log`, `Reports & Exports`.
+  - Footer: `Online` status pill.
 - **Top Header Bar (`64px` sticky)**:
-  - Left: Sidebar collapse toggle button + Active route title / breadcrumb (`Dog Directory / DEL-ANK-001`).
-  - Right: Global Search button (`Search` + `Ctrl K` badge), `EN / HI` segmented language toggle, User Avatar (`AK`) dropdown menu (shows name, role chip, Profile link, Logout).
-- **Content Area**: `28px 32px` padding, fluid width within main column (no footer bar).
-
-### Built-in Theme & Dark Mode Switcher (Production App)
-- Note: The dark `F0-DESIGN PREVIEW` bar is for static prototype testing only and will **not** appear in the production app.
-- In the production app, users can switch between the **3 colour presets** (`Forest #124E3F`, `Teal #0F766E`, `Ocean #075985`) and toggle **Dark Mode** (`#0B1311` canvas, `#111D1A` card surface, `#233832` borders, `#F1F5F9` primary text) from the **User Avatar Menu / Profile Settings**, persisted in `localStorage`.
+  - Left: Sidebar collapse toggle + Active route title / breadcrumb.
+  - Right: Global Search button (`Search` + `Ctrl K`), `EN / HI` language toggle, **Dark Mode one-tap Sun/Moon toggle** (persisted in `localStorage`, defaults to `prefers-color-scheme`), and **User Avatar (`AK`) dropdown menu** (displays user name, role chip, `My Profile` link, and `Sign Out` — **no** colour presets inside the avatar menu).
 
 ### Mobile Shell (`< 1024px`, previewed at `390px`)
-- **Top Bar (`56px` sticky)**: Compact PFA logo mark, active page title, compact `EN/HI` toggle, quick profile avatar (`AK`).
-- **Fixed Bottom Navigation Bar (`64px` height, `z-index: 50`)**:
-  - 5 slots: `Home`, `Dogs`, **Center Elevated `+` Button (`56×56px`, `#124E3F` circle, `-16px` top offset)**, `Due`, `More`.
-  - `More` opens a **slide-up bottom drawer** containing `Area Directory`, `My Profile`, `Admin` links (role-filtered), and `Sign Out`.
+- **Top Bar (`56px` sticky)**: Compact PFA logo mark, active page title, **Dark Mode one-tap Sun/Moon toggle**, compact `EN / HI` toggle, quick profile avatar (`AK`).
+- **Fixed Bottom Navigation Bar (`64px`, `z-index: 50`)**: `Home`, `Dogs`, **Center Elevated `+` Button (`56×56px`)**, `Due`, `More` (opens slide-up drawer with `Area Directory`, `My Profile`, role-filtered `Admin` links, and `Sign Out`).
+- **Zero Horizontal Overflow Rule**: Mobile grids use `minmax(0, 1fr)`, cards/columns use `min-width: 0`, and scrollable content uses `overflow-x: hidden`.
+
+---
+
+## 7. Motion, Data-Driven Charts & Unified Real-Time Loader
+
+### Unified Branded Loader (`AppLoader`)
+- **Real-Time Backend Sync**: `AppLoader` binds directly to real **TanStack Vue Query** loading states (`isPending` / active API fetches). If a fetch takes 5 seconds, the loader displays for 5 seconds; if 10 seconds, 10 seconds.
+- **Anti-Flicker Minimum Only (~300ms)**: No forced 3-second login delay. A small `~300ms` minimum display prevents visual flash on fast responses.
+- **Reduced Motion**: Respects `@media (prefers-reduced-motion: reduce)` by disabling loader spinner rotation, progress bar animation, and chart entrance animations.
+
+### Data-Driven Charts
+- All bar charts, area breakdowns, and Groww-style interactive KDE/trend curves are computed dynamically from live backend API responses via **TanStack Vue Query**.
+- **Interactive Scrub**: Hovering or touching anywhere on the Sterilizations chart shows a vertical crosshair, curve dot, and floating tooltip (`Month • N sterilizations`).
+- **Reduced Motion**: When `prefers-reduced-motion: reduce` is active, bars and curves render immediately at full scale with no motion.

@@ -7,11 +7,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Preview Control Toolbar -->
+  <!-- 3-Second Professional Loader -->
+  <div class="app-loader" id="app-loader" aria-live="polite" aria-label="Loading Dog Profile">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <div class="loader-crest">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+    </div>
+    <div class="loader-title">PFA Sterilization</div>
+    <div class="loader-sub">Loading dog record DEL-ANK-001</div>
+    <div class="loader-progress-track">
+      <div class="loader-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Preview-Only Control Bar (Not in production app) -->
   <div class="preview-bar">
     <div class="preview-bar-left">
-      <span class="preview-badge">F0-DESIGN PREVIEW</span>
-      <span class="preview-title">Page 6: Dog Profile (/dogs/DEL-ANK-001)</span>
+      <span class="preview-badge">PREVIEW-ONLY BAR</span>
+      <span class="preview-title">Page 6: Dog Profile (DEL-ANK-001) + Appearance Settings</span>
     </div>
     <div class="preview-controls">
       <div class="preview-group" role="group" aria-label="Viewport Switcher">
@@ -21,12 +36,6 @@
       <div class="preview-group" role="group" aria-label="Role Switcher">
         <button class="preview-btn active" data-role-btn="admin" onclick="setRole('admin')">Admin</button>
         <button class="preview-btn" data-role-btn="volunteer" onclick="setRole('volunteer')">Volunteer</button>
-      </div>
-      <div class="preview-group" role="group" aria-label="Theme Switcher">
-        <button class="preview-btn active" data-theme-btn="forest" onclick="setTheme('forest')">Forest</button>
-        <button class="preview-btn" data-theme-btn="teal" onclick="setTheme('teal')">Teal</button>
-        <button class="preview-btn" data-theme-btn="ocean" onclick="setTheme('ocean')">Ocean</button>
-        <button class="preview-btn" data-dark-btn onclick="toggleDarkMode()">Dark</button>
       </div>
       <a class="preview-page-link" href="dashboard.html">← Back to Dashboard</a>
     </div>
@@ -132,14 +141,19 @@
                 <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
               </div>
 
+              <button class="theme-toggle-btn" data-theme-toggle onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" title="Switch to Dark Mode">
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              </button>
+
               <div class="avatar-wrap" id="avatar-wrap">
                 <button class="avatar-btn" onclick="toggleAvatarMenu()" aria-label="User Menu">AK</button>
                 <div class="avatar-dropdown" id="avatar-dropdown">
                   <div class="dropdown-user-info">
-                    <div class="dropdown-user-name">Aayush Kapoor</div>
+                    <div class="dropdown-user-name">Aayush Kapoor (Sample)</div>
                     <span class="dropdown-user-role" id="user-role-chip">Admin</span>
                   </div>
-                  <button class="dropdown-item" onclick="showToast('Profile settings')">My Profile</button>
+                  <a class="dropdown-item" href="#appearance-settings" onclick="toggleAvatarMenu()">My Profile &amp; Appearance</a>
                   <button class="dropdown-item danger" onclick="showToast('Signed out')">Sign Out</button>
                 </div>
               </div>
@@ -149,24 +163,28 @@
           <!-- Mobile Top Bar -->
           <header class="mobile-top-bar">
             <div class="mobile-brand-left">
-              <a href="dashboard.html" style="display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--color-surface-subtle);" aria-label="Back">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              <a href="dashboard.html" style="display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--color-surface-subtle);" aria-label="Back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="15 18 9 12 15 6"/></svg>
               </a>
               <span class="mobile-page-title mono">DEL-ANK-001</span>
             </div>
             <div class="mobile-top-right">
+              <button class="theme-toggle-btn" data-theme-toggle onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" title="Switch to Dark Mode">
+                <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              </button>
               <div class="lang-toggle">
                 <button class="lang-btn active" data-lang-btn="en" onclick="setLang('en')">EN</button>
                 <button class="lang-btn" data-lang-btn="hi" onclick="setLang('hi')">HI</button>
               </div>
-              <button class="avatar-btn" style="width:34px;height:34px;font-size:12px;" onclick="showToast('Aayush Kapoor')">AK</button>
+              <button class="avatar-btn" style="width:44px;height:44px;font-size:12px;" onclick="showToast('Aayush Kapoor (Sample)')">AK</button>
             </div>
           </header>
 
           <!-- Content Area -->
           <div class="content-area">
             <!-- Profile Hero Card (4px area-color left-edge bar) -->
-            <section class="card profile-hero">
+            <section class="card profile-hero" style="border-left-color:#059669;">
               <div class="profile-hero-left">
                 <button class="profile-photo-btn" onclick="openModal('lightbox-modal')" title="Click to enlarge photo">
                   <svg class="profile-photo" viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg">
@@ -182,12 +200,12 @@
                 <div>
                   <h1 class="profile-code">DEL-ANK-001</h1>
                   <div class="profile-pills">
-                    <span class="badge badge-success">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span class="badge badge-released">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                       Released
                     </span>
                     <span class="area-pill">
-                      <span class="area-dot" style="background:#0D9488;"></span>
+                      <span class="area-dot" style="background:#059669;"></span>
                       Ankur Vihar • Ward 14
                     </span>
                     <span class="badge badge-neutral">Ear notch: Yes</span>
@@ -417,6 +435,40 @@
                 </div>
               </div>
             </div>
+
+            <!-- Settings > Appearance Panel (Preview of /profile Preferences) -->
+            <section class="card" id="appearance-settings" style="margin-top:24px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+                <div>
+                  <h2 class="card-title" style="margin:0;">Settings &gt; Appearance</h2>
+                  <p class="page-subtitle" style="margin-top:2px;">Lives in My Profile (/profile) in the production app. Presets change brand/interactive colours only.</p>
+                </div>
+                <span class="badge badge-neutral">Saved to localStorage</span>
+              </div>
+              <div class="preset-grid" role="group" aria-label="Colour Presets">
+                <button class="preset-card active" data-preset-btn="forest" onclick="applyPreset('forest'); showToast('Preset: Forest (#124E3F)')">
+                  <span class="preset-swatch" style="background:#124E3F;"></span>
+                  <div>
+                    <div style="font-weight:600;font-size:13px;">Forest (Default)</div>
+                    <div style="font-size:12px;color:var(--color-text-muted);">#124E3F</div>
+                  </div>
+                </button>
+                <button class="preset-card" data-preset-btn="teal" onclick="applyPreset('teal'); showToast('Preset: Teal (#0F766E)')">
+                  <span class="preset-swatch" style="background:#0F766E;"></span>
+                  <div>
+                    <div style="font-weight:600;font-size:13px;">Teal</div>
+                    <div style="font-size:12px;color:var(--color-text-muted);">#0F766E</div>
+                  </div>
+                </button>
+                <button class="preset-card" data-preset-btn="ocean" onclick="applyPreset('ocean'); showToast('Preset: Ocean (#075985)')">
+                  <span class="preset-swatch" style="background:#075985;"></span>
+                  <div>
+                    <div style="font-weight:600;font-size:13px;">Ocean</div>
+                    <div style="font-size:12px;color:var(--color-text-muted);">#075985</div>
+                  </div>
+                </button>
+              </div>
+            </section>
           </div>
 
           <!-- Mobile Bottom Nav -->
