@@ -1059,6 +1059,22 @@
             },
             "type": "object"
           },
+          "monthly_sterilizations": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlySterilizationSchema"
+            },
+            "type": "array"
+          },
+          "recovery_attention": {
+            "items": {
+              "$ref": "#/components/schemas/RecoveryAttentionItemSchema"
+            },
+            "type": "array"
+          },
+          "sterilized_last_month": {
+            "example": 10,
+            "type": "integer"
+          },
           "sterilized_this_month": {
             "example": 14,
             "type": "integer"
@@ -1074,6 +1090,9 @@
         "required": [
           "by_area",
           "by_status",
+          "monthly_sterilizations",
+          "recovery_attention",
+          "sterilized_last_month",
           "sterilized_this_month",
           "total_dogs",
           "vaccinations_due"
@@ -1976,6 +1995,29 @@
         ],
         "type": "object"
       },
+      "MonthlySterilizationSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "example": 12,
+            "type": "integer"
+          },
+          "label": {
+            "example": "Nov",
+            "type": "string"
+          },
+          "month": {
+            "example": "2026-11",
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "label",
+          "month"
+        ],
+        "type": "object"
+      },
       "PhotoListOutSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2254,6 +2296,49 @@
         "required": [
           "date_given",
           "vaccine_name"
+        ],
+        "type": "object"
+      },
+      "RecoveryAttentionItemSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "area_color_hex": {
+            "example": "#0D9488",
+            "type": "string"
+          },
+          "area_id": {
+            "example": 1,
+            "type": "integer"
+          },
+          "area_name": {
+            "example": "Central Zone - Ward 1",
+            "type": "string"
+          },
+          "days_in_recovery": {
+            "example": 5,
+            "type": "integer"
+          },
+          "dog_code": {
+            "example": "CTR-001",
+            "type": "string"
+          },
+          "dog_id": {
+            "example": 10,
+            "type": "integer"
+          },
+          "surgery_date": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "area_color_hex",
+          "area_id",
+          "area_name",
+          "days_in_recovery",
+          "dog_code",
+          "dog_id",
+          "surgery_date"
         ],
         "type": "object"
       },
@@ -5569,11 +5654,6 @@
       }
     }
   },
-  "servers": [
-    {
-      "url": "http://localhost/"
-    }
-  ],
   "tags": [
     {
       "name": "Health"
