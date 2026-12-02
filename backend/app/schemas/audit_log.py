@@ -13,8 +13,8 @@ class AuditLogQuerySchema(PaginationQuerySchema):
     user_id = Integer(required=False, metadata={"description": "Filter by actor user ID"})
     action = String(
         required=False,
-        validate=OneOf(["create", "update", "delete"]),
-        metadata={"description": "Filter by mutation action"},
+        validate=OneOf(["create", "update", "delete", "export"]),
+        metadata={"description": "Filter by audit action"},
     )
     table_name = String(
         required=False,

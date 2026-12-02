@@ -105,7 +105,7 @@ Key environment variables in `backend/.env` (see [`backend/.env.example`](.env.e
 - **Core & Secrets**: `FLASK_ENV` (`development`/`production`), `FLASK_DEBUG` (`0`), `SECRET_KEY`, `JWT_SECRET_KEY` (≥ 32 chars in production), `JWT_ACCESS_TOKEN_EXPIRES_MINUTES`, `ENABLE_SWAGGER` (`true` in dev; disabled in prod unless `true`).
 - **Database & CORS**: `DATABASE_URL` (`?sslmode=require` for Neon), `CORS_ORIGINS`, `PROXY_FIX_COUNT`.
 - **Storage**: `STORAGE_BACKEND` (`local` or `r2`), `UPLOAD_DIR`, `R2_ENDPOINT_URL`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PRESIGNED_URL_EXPIRY`.
-- **Public QR & Limits**: `PUBLIC_BASE_URL`, `NGO_CONTACT_TEXT`, `MAX_IMAGE_PIXELS`, `MAX_PHOTOS_PER_DOG`, and `RATELIMIT_*` variables.
+- **Public QR & Limits**: `PUBLIC_BASE_URL`, `ENABLE_PUBLIC_ENDPOINT` (`false` by default — QR encodes staff-only `/dogs/<id>` and `/api/public/*` returns 404), `NGO_CONTACT_TEXT`, `MAX_IMAGE_PIXELS`, `MAX_PHOTOS_PER_DOG`, and `RATELIMIT_*` variables.
 - **Seeding (dev/initial only)**: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `VOLUNTEER_EMAIL`, `VOLUNTEER_PASSWORD`.
 
 ---
@@ -141,7 +141,7 @@ pytest -v
 ---
 
 ## 7. Render Production Deployment Checklist
-1. Set `FLASK_ENV=production`, `FLASK_DEBUG=0`, `ENABLE_SWAGGER=false`, and `PROXY_FIX_COUNT=1`.
+1. Set `FLASK_ENV=production`, `FLASK_DEBUG=0`, `ENABLE_SWAGGER=false`, `ENABLE_PUBLIC_ENDPOINT=false`, and `PROXY_FIX_COUNT=1`.
 2. Generate unique 64-char random values for `SECRET_KEY` and `JWT_SECRET_KEY`.
 3. Configure production Neon `DATABASE_URL`, production `CORS_ORIGINS`, `PUBLIC_BASE_URL`, and `STORAGE_BACKEND=r2` with production R2 credentials.
 4. Run `flask --app run db upgrade` against the production database before starting `gunicorn -w 2 -b 0.0.0.0:$PORT run:app`.
