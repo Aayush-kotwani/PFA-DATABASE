@@ -108,8 +108,16 @@ def create_app(config_class: type[Config] = Config) -> APIFlask:
     # Register database models with SQLAlchemy metadata
     from app import models  # noqa: F401
 
-    # Enable CORS for API routes
-    cors.init_app(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
+    # Enable CORS for API routes (expose Retry-After so 429 countdowns work cross-origin)
+    cors.init_app(
+        app,
+        resources={
+            r"/api/*": {
+                "origins": app.config["CORS_ORIGINS"],
+                "expose_headers": ["Retry-After"],
+            }
+        },
+    )
 
     # Register blueprints
     app.register_blueprint(health_bp)

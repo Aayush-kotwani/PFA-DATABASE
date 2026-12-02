@@ -203,3 +203,19 @@ def test_dashboard_audit_excel_and_analytics_exports(app, client):
             if area_obj:
                 area_obj.last_dog_number = orig_counter
             db.session.commit()
+
+
+def test_audit_log_export_action_filter_and_cors_expose_headers(client, admin_headers):
+    """Verify audit-logs accepts action=export and CORS exposes Retry-After."""
+    exp_res = client.get("/api/export/excel", headers=admin_headers)
+    assert exp_res.status_code == 200
+
+    audit_res = client.get(
+        "/api/audit-logs?action=export",
+        headers={**admin_headers, "Origin": "http://localhost:5173"},
+    )
+    assert audit_res.status_code == 200
+    data = audit_res.get_json()
+    assert any(item["action"] == "export" for item in data["items"])
+    expose = audit_res.headers.get("Access-Control-Expose-Headers", "")
+    assert "Retry-After" in expose

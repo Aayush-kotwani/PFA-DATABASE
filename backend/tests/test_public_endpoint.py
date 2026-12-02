@@ -1,12 +1,25 @@
-"""Public unauthenticated dog endpoint allow-list & soft-delete tests (Step B10)."""
+"""Public dog endpoint & staff-only QR mode tests."""
 
 from datetime import date
 
+import qrcode
 
-def test_public_endpoint_allowlist_and_soft_delete(
-    client, admin_headers, volunteer_headers, sample_area
+from app.services import public_service
+
+
+def test_public_endpoint_disabled_and_enabled_modes(
+    app, client, admin_headers, volunteer_headers, sample_area, monkeypatch
 ):
-    """Public endpoint returns strictly allow-listed fields and 404 after soft delete."""
+    """Verify ENABLE_PUBLIC_ENDPOINT=false (staff QR + 404) and true (8-field allow-list + /d/<token>)."""
+    captured_urls: list[str] = []
+    real_make = qrcode.make
+
+    def _spy_make(data, **kwargs):
+        captured_urls.append(str(data))
+        return real_make(data, **kwargs)
+
+    monkeypatch.setattr(public_service.qrcode, "make", _spy_make)
+
     dog_res = client.post(
         "/api/dogs",
         json={
@@ -47,7 +60,22 @@ def test_public_endpoint_allowlist_and_soft_delete(
         == 201
     )
 
-    # Unauthenticated request -> 200 with ONLY the 8 allow-listed keys
+    # 1. Default / staff-only mode: ENABLE_PUBLIC_ENDPOINT=False
+    app.config["ENABLE_PUBLIC_ENDPOINT"] = False
+    disabled_res = client.get(f"/api/public/dogs/{token}")
+    assert disabled_res.status_code == 404
+    assert disabled_res.get_json()["error"]["code"] == "NOT_FOUND"
+
+    qr_staff_res = client.get(f"/api/dogs/{dog_id}/qr.png", headers=volunteer_headers)
+    assert qr_staff_res.status_code == 200
+    assert captured_urls[-1].endswith(f"/dogs/{dog_id}")
+
+    # 2. Public mode: ENABLE_PUBLIC_ENDPOINT=True
+    app.config["ENABLE_PUBLIC_ENDPOINT"] = True
+    qr_pub_res = client.get(f"/api/dogs/{dog_id}/qr.png", headers=volunteer_headers)
+    assert qr_pub_res.status_code == 200
+    assert captured_urls[-1].endswith(f"/d/{token}")
+
     pub_res = client.get(f"/api/public/dogs/{token}")
     assert pub_res.status_code == 200
     data = pub_res.get_json()

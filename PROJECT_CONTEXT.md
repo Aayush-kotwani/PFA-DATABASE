@@ -170,6 +170,11 @@ pfa new db app/
 - [x] **D3**: Interactive production first-admin creation script (`backend/scripts/create_admin.py`).
 - [x] **D4**: End-to-end smoke and security verification script (`backend/scripts/smoke_test.py`) with `--safe` read-only mode.
 - [x] **D5**: Root deployment & operations guide (`DEPLOYMENT.md`).
+- **Backend Pre-Frontend Tweaks (`backend-tweaks`, merged)**:
+  - `ENABLE_PUBLIC_ENDPOINT` (default `false`): when `false`, `GET /api/public/dogs/<public_token>` returns `404` and QR PNGs encode `<PUBLIC_BASE_URL>/dogs/<id>` (staff-only route).
+  - `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` default updated to `480` (8 hours).
+  - CORS `expose_headers=["Retry-After"]` and audit log `action=export` filter enabled.
+  - Dev-only fake data seeder (`backend/scripts/seed_dev_data.py`) populated 12 `TEST-` dogs, 10 cases, 12 vaccinations, and 4 WebP photos into `pfa-dog-sterilization-db`.
 
 ---
 
@@ -218,5 +223,3 @@ pfa new db app/
 2. **QR target (F0a, P6, P8)**: The QR must open the staff-only dog profile `/dogs/<id>` behind login. F0a must confirm the backend change is in place and tested (QR content, login redirect with `?redirect=`, behaviour for a volunteer). P8 must not start until this is confirmed. `ENABLE_PUBLIC_ENDPOINT` must be `false` in production.
 3. **Token lifetime (P1, P11, P16, P18)**: `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` is `480` for field staff, so a stolen token works for up to 8 hours. Mitigations to build or verify: password change, admin password reset, role change and deactivation revoke tokens (`token_version`); logout clears token, Vue Query cache, Pinia stores and drafts; P16 adds an idle-logout timer (for example 30 minutes without activity, with a warning toast) on shared devices; no tokens in logs or URLs.
 4. **Shared roadmap**: The builder and the tester both read this roadmap and this watch-list from `PROJECT_CONTEXT.md`. A box is ticked ONLY after my PASS, and the tester's gate must be received before I give PASS.
-
-

@@ -21,7 +21,11 @@ def generate_dog_qr_png(dog_id: int) -> tuple[bytes, str]:
     if not dog:
         raise APIError(404, "NOT_FOUND", "Dog not found")
 
-    qr_url = f"{current_app.config['PUBLIC_BASE_URL']}/d/{dog.public_token}"
+    base_url = current_app.config["PUBLIC_BASE_URL"].rstrip("/")
+    if current_app.config.get("ENABLE_PUBLIC_ENDPOINT", False):
+        qr_url = f"{base_url}/d/{dog.public_token}"
+    else:
+        qr_url = f"{base_url}/dogs/{dog.id}"
     qr_img = qrcode.make(qr_url)
 
     buf = BytesIO()
@@ -31,6 +35,9 @@ def generate_dog_qr_png(dog_id: int) -> tuple[bytes, str]:
 
 def get_public_dog_info(public_token: str) -> dict[str, Any]:
     """Return strictly allow-listed public info for a non-deleted dog by public_token."""
+    if not current_app.config.get("ENABLE_PUBLIC_ENDPOINT", False):
+        raise APIError(404, "NOT_FOUND", "Public endpoint is disabled")
+
     dog = (
         Dog.query.options(joinedload(Dog.area))
         .filter(Dog.public_token == public_token, Dog.is_deleted.is_(False))
