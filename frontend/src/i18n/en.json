@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "PFA Sterilization",
+    "loading": "Loading field records...",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "close": "Close",
+    "search": "Search",
+    "online": "Online",
+    "offline": "Offline",
+    "noData": "No records found",
+    "retry": "Retry"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "accessDenied": "Access Denied",
+    "accessDeniedDesc": "Administrative privileges are required to view this page.",
+    "rateLimited": "Rate limited. Retrying in {seconds}s"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "dogs": "Dog Directory",
+    "addDog": "Add New Dog",
+    "vaccinationsDue": "Vaccinations Due",
+    "areas": "Area Directory",
+    "users": "User Management",
+    "areaSetup": "Area Setup & Colors",
+    "auditLog": "System Audit Log",
+    "reports": "Reports & Exports",
+    "profile": "My Profile",
+    "styleGuide": "Style Guide (Dev)"
+  },
+  "status": {
+    "registered": "Registered",
+    "picked_up": "Picked Up",
+    "in_surgery": "In Surgery",
+    "recovering": "Recovering",
+    "released": "Released",
+    "deceased": "Deceased",
+    "lost": "Lost"
+  }
+}

@@ -1,0 +1,10 @@
+# Cloudflare Pages Security Headers
+# DEPLOYMENT NOTE: Replace YOUR-RENDER-API.onrender.com with your Render backend origin
+# and YOUR-R2-DOMAIN.r2.dev with your Cloudflare R2 bucket/custom media domain before P18 deploy.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://YOUR-R2-DOMAIN.r2.dev; connect-src 'self' https://YOUR-RENDER-API.onrender.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

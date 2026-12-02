@@ -1,0 +1,44 @@
+{
+  "name": "pfa-sterilization-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write src tests",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-devanagari": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@primeuix/themes": "3.1.1",
+    "@tanstack/vue-query": "5.108.4",
+    "@vee-validate/zod": "4.15.1",
+    "axios": "1.21.1",
+    "lucide-vue-next": "1.0.0",
+    "pinia": "4.1.0",
+    "primevue": "5.0.6",
+    "tailwindcss": "4.3.5",
+    "tailwindcss-primeui": "0.6.1",
+    "vee-validate": "4.15.1",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.25",
+    "vue-router": "4.6.5",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/test-utils": "2.6.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-vue": "10.13.0",
+    "happy-dom": "21.0.4",
+    "prettier": "3.10.1",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,85 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createPinia, setActivePinia } from 'pinia';
+import { createApiClient } from '@/api/client';
+import { useAuthStore } from '@/stores/auth';
+import { useUiStore } from '@/stores/ui';
+
+describe('Axios API client interceptors', () => {
+  let routerMock;
+  let client;
+
+  beforeEach(() => {
+    setActivePinia(createPinia());
+    localStorage.clear();
+    routerMock = {
+      currentRoute: { value: { fullPath: '/dogs/12?tab=cases' } },
+      replace: vi.fn(),
+    };
+    client = createApiClient({ routerRef: routerMock });
+  });
+
+  it('attaches Authorization Bearer header when token is present', async () => {
+    const auth = useAuthStore();
+    auth.setAuth('secret-jwt-token', { id: 1, role: 'admin' });
+
+    const reqHandler = client.interceptors.request.handlers[0].fulfilled;
+    const cfg = await reqHandler({ headers: {} });
+    expect(cfg.headers.Authorization).toBe('Bearer secret-jwt-token');
+  });
+
+  it('handles 401 by clearing auth, adding toast, and redirecting with ?redirect=', async () => {
+    const auth = useAuthStore();
+    const ui = useUiStore();
+    auth.setAuth('expired-token', { id: 1, role: 'volunteer' });
+    const logoutSpy = vi.spyOn(auth, 'logout');
+
+    const errHandler = client.interceptors.response.handlers[0].rejected;
+    await expect(
+      errHandler({
+        response: {
+          status: 401,
+          data: { error: { code: 'UNAUTHORIZED', message: 'Token has expired' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 401, code: 'UNAUTHORIZED' });
+
+    expect(logoutSpy).toHaveBeenCalledTimes(1);
+    expect(auth.token).toBeNull();
+    expect(ui.toasts.some((t) => t.severity === 'error')).toBe(true);
+    expect(routerMock.replace).toHaveBeenCalledWith({
+      path: '/login',
+      query: { redirect: '/dogs/12?tab=cases' },
+    });
+  });
+
+  it('handles 403, 429 (with Retry-After), 500, and network failure', async () => {
+    const ui = useUiStore();
+    const errHandler = client.interceptors.response.handlers[0].rejected;
+
+    await expect(
+      errHandler({ response: { status: 403, data: { error: { code: 'FORBIDDEN', message: 'Admins only' } } } })
+    ).rejects.toMatchObject({ status: 403 });
+
+    await expect(
+      errHandler({
+        response: {
+          status: 429,
+          headers: { 'retry-after': '45' },
+          data: { error: { code: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 429, retryAfter: 45 });
+
+    await expect(
+      errHandler({ response: { status: 500, data: { error: { code: 'INTERNAL_ERROR', message: 'Boom' } } } })
+    ).rejects.toMatchObject({ status: 500 });
+
+    await expect(errHandler({ message: 'Network Error' })).rejects.toMatchObject({
+      status: 0,
+      code: 'NETWORK_ERROR',
+    });
+
+    expect(ui.toasts).toHaveLength(4);
+    expect(ui.toasts[1].retryAfter).toBe(45);
+  });
+});

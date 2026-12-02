@@ -186,9 +186,9 @@ pfa new db app/
 - **Tick `- [x]` on each step ONLY after explicit PASS.**
 
 ### Frontend Steps
-- [ ] **F0-DESIGN**: Create `Frontend_design/design.md` (colour tokens with WCAG contrast ratios, type scale, 4px spacing, component inventory, every sample value explicitly marked as a placeholder) + 2 static HTML/CSS/JS preview pages (`Frontend_design/preview/`).
-- [ ] **F0a**: Contract check comparing spec, `design.md`, and `backend/openapi.json` (read-only; mismatch table + endpoints per page + up to 8 questions).
-- [ ] **F0b**: Scaffold `frontend/` (Vue 3, Vite, PrimeVue + Tailwind, tokens, Axios interceptors, Pinia, Vue Query, Router guards, `usePermissions()`, i18n EN+HI, base components, style guide, `.env.example`, `_headers`/`_redirects`, initial unit tests).
+- [x] **F0-DESIGN**: Create `Frontend_design/design.md` (colour tokens with WCAG contrast ratios, type scale, 4px spacing, component inventory, every sample value explicitly marked as a placeholder) + 2 static HTML/CSS/JS preview pages (`Frontend_design/preview/`).
+- [x] **F0a**: Contract check comparing spec, `design.md`, and `backend/openapi.json` (read-only; mismatch table + endpoints per page + up to 8 questions).
+- [x] **F0b**: Scaffold `frontend/` (Vue 3, Vite, PrimeVue + Tailwind, tokens, Axios interceptors, Pinia, Vue Query, Router guards, `usePermissions()`, i18n EN+HI, base components, style guide, `.env.example`, `_headers`/`_redirects`, initial unit tests).
   - *Note*: Set up the CSS-variable token system supporting `data-theme` (`light`/`dark`) and `data-preset` (`forest`/`teal`/`ocean`).
 - [ ] **P1**: Login (`/login`) — form, Zod validation, eye toggle, 401/403/429 countdown, redirect, language toggle + unit tests.
 - [ ] **P2**: Error & Guard Views — 404 Not Found (`*`), Access Denied, and friendly 500 / Network Error state + unit tests.
