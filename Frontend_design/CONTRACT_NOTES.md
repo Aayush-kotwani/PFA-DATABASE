@@ -43,10 +43,13 @@
 
 | Check | Status | File Reference & Details |
 | :--- | :--- | :--- |
-| **a) QR opens staff-only `/dogs/<id>` behind login** | **NOT FOUND** | `backend/app/services/public_service.py:24` currently builds `qr_url = f"{current_app.config['PUBLIC_BASE_URL']}/d/{dog.public_token}"`. Needs backend change to `/dogs/{dog.id}`. Frontend router guard (`?redirect=`) will handle redirecting unauthenticated staff to `/login?redirect=/dogs/<id>`. |
-| **b) `ENABLE_PUBLIC_ENDPOINT` exists & defaults to `false`** | **NOT FOUND** | `backend/app/config.py` has no `ENABLE_PUBLIC_ENDPOINT` flag, and `backend/app/__init__.py:125` unconditionally calls `app.register_blueprint(public_bp)`. Needs backend change so `/api/public/*` returns 404 unless `ENABLE_PUBLIC_ENDPOINT=true`. |
-| **c) `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` read from env** | **CONFIRMED** | `backend/app/config.py:77-79`: `JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=int(os.getenv("JWT_ACCESS_TOKEN_EXPIRES_MINUTES", "60")))`. Production Render env should set `480`. |
+| **a) QR opens staff-only `/dogs/<id>` behind login** | **CONFIRMED** | `backend/app/services/public_service.py:24-28` encodes `{PUBLIC_BASE_URL}/dogs/{dog.id}` when `ENABLE_PUBLIC_ENDPOINT=false`. Frontend router guard (`?redirect=`) handles redirecting unauthenticated staff to `/login?redirect=/dogs/<id>`. |
+| **b) `ENABLE_PUBLIC_ENDPOINT` exists & defaults to `false`** | **CONFIRMED** | `backend/app/config.py:129-131` reads `ENABLE_PUBLIC_ENDPOINT` (default `false`); `backend/app/services/public_service.py:38-39` returns `404 NOT_FOUND` (`"Public endpoint is disabled"`) unless `true`. |
+| **c) `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` read from env** | **CONFIRMED** | `backend/app/config.py:77-80`: reads `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` from env (default `480`). |
 | **d) Password change, admin reset, role change & deactivation bump `token_version`** | **CONFIRMED** | Password change: `backend/app/services/auth_service.py:69`; Admin password reset: `backend/app/services/user_service.py:123`; Role change & `is_active=False` deactivation: `backend/app/services/user_service.py:90-91`. |
+
+> **Production values to set on Render**: `ENABLE_PUBLIC_ENDPOINT=false` and `JWT_ACCESS_TOKEN_EXPIRES_MINUTES=480`.
+> **QR Printing Rule**: Do not print QR tags until the frontend is deployed and `PUBLIC_BASE_URL` points to it.
 
 ---
 
@@ -56,6 +59,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Shell (`Ctrl+K` Search)** | `GET /api/dogs` | `?search=&per_page=8` | `DogListOutSchema` `{items, page, per_page, total}` | Any staff | 401, 422 |
 | **Shell (Auth Me)** | `GET /api/auth/me` | — | `UserMeOutSchema` `{id, name, email, role, is_active, created_at}` | Any staff | 401 |
+| **Media (Dev LocalStorage only)** | `GET /media/{key}` | Path `key` | File stream (**development only**; prod uses R2 presigned URLs) | Public (dev local) | 404 |
 | **P1: Login** | `POST /api/auth/login` | `{email, password}` | `{access_token, token_type, user}` | Public | 401, 403, 422, 429 |
 | **P3b: Dashboard** | `GET /api/dashboard/stats` | — | `{total_dogs, by_status, by_area, sterilized_this_month, vaccinations_due}` | Any staff | 401 |
 | **P3b: Dashboard (Due)** | `GET /api/vaccinations/due` | `?days=30` | `{days, as_of, overdue[], upcoming[]}` | Any staff | 401, 422 |
@@ -65,13 +69,16 @@
 | **P6: Dog Profile** | `GET /api/dogs/{dog_id}` | — | `DogOutSchema` | Any staff | 401, 404 |
 | **P6: Delete Dog** | `DELETE /api/dogs/{dog_id}` | — | `{message}` | Admin | 401, 403, 404 |
 | **P6: Rotate QR Token** | `POST /api/dogs/{dog_id}/rotate-token` | — | `DogOutSchema` | Admin | 401, 403, 404, 429 |
-| **P6: Cases Tab** | `GET / POST / PATCH / DELETE /api/dogs/{dog_id}/cases` (+ `/{case_id}`) | `CaseCreateInSchema` / `CaseUpdateInSchema` | `CaseListOutSchema` / `CaseOutSchema` | Any staff (Delete: check if admin-only in `cases.py`) | 400, 401, 404, 422 |
-| **P6: Vaccinations Tab** | `GET / POST / PATCH / DELETE /api/dogs/{dog_id}/vaccinations` (+ `/{vaccination_id}`) | `VaccinationCreateInSchema` / `VaccinationUpdateInSchema` | `VaccinationListOutSchema` / `VaccinationOutSchema` | Any staff | 400, 401, 404, 422 |
-| **P6: Photos Tab** | `GET / POST / PATCH / DELETE /api/dogs/{dog_id}/photos` (+ `/{photo_id}`) | `PhotoUpdateInSchema` `{photo_type, is_primary, case_id}` | `PhotoListOutSchema` / `PhotoOutSchema` | Any staff | 400, 401, 404, 409, 422 |
+| **P6: Cases Tab (Read/Write)** | `GET / POST / PATCH /api/dogs/{dog_id}/cases` (+ `/{case_id}`) | `CaseCreateInSchema` / `CaseUpdateInSchema` | `CaseListOutSchema` / `CaseOutSchema` | Any staff | 400, 401, 404, 422 |
+| **P6: Cases Tab (Delete)** | `DELETE /api/dogs/{dog_id}/cases/{case_id}` | — | `{message}` | **Admin only** | 401, 403, 404 |
+| **P6: Vaccinations Tab (Read/Write)** | `GET / POST / PATCH /api/dogs/{dog_id}/vaccinations` (+ `/{vaccination_id}`) | `VaccinationCreateInSchema` / `VaccinationUpdateInSchema` | `VaccinationListOutSchema` / `VaccinationOutSchema` | Any staff | 400, 401, 404, 422 |
+| **P6: Vaccinations Tab (Delete)** | `DELETE /api/dogs/{dog_id}/vaccinations/{vaccination_id}` | — | `{message}` | **Admin only** | 401, 403, 404 |
+| **P6: Photos Tab (Read/Update)** | `GET / PATCH /api/dogs/{dog_id}/photos` (+ `/{photo_id}`) | `PhotoUpdateInSchema` `{photo_type, is_primary, case_id}` | `PhotoListOutSchema` / `PhotoOutSchema` | Any staff | 400, 401, 404, 409, 422 |
+| **P6: Photos Tab (Delete)** | `DELETE /api/dogs/{dog_id}/photos/{photo_id}` | — | `{message}` | **Admin only** | 401, 403, 404 |
 | **P7: Edit Dog** | `PATCH /api/dogs/{dog_id}` | `DogUpdateInSchema` (no `area_id`) | `DogOutSchema` | Any staff | 401, 404, 422 |
 | **P8: Printable Tag & QR** | `GET /api/dogs/{dog_id}/qr.png` | — | Binary `image/png` | Any staff | 401, 404, 429 |
 | **P9: Vaccinations Due** | `GET /api/vaccinations/due` | `?days=30` | `DueVaccinationsOutSchema` | Any staff | 401, 422 |
-| **P10: Area Directory** | `GET /api/areas` | `?page=&per_page=&is_active=` | `AreaListOutSchema` | Any staff | 401, 422 |
+| **P10: Area Directory** | `GET /api/areas`, `GET /api/areas/{area_id}` | `?page=&per_page=&is_active=` / `area_id` | `AreaListOutSchema` / `AreaOutSchema` | Any staff | 401, 404, 422 |
 | **P11: My Profile** | `POST /api/auth/change-password` | `{current_password, new_password}` | `{message}` | Any staff | 400, 401, 422, 429 |
 | **P12: User Management** | `GET / POST /api/users`, `PATCH /api/users/{id}`, `POST /api/users/{id}/reset-password` | `UserCreateInSchema`, `UserUpdateInSchema`, `{new_password}` | `UserListOutSchema`, `UserOutSchema`, `{message}` | Admin | 400, 401, 403, 404, 409, 422 |
 | **P13: Area Setup** | `POST /api/areas`, `PATCH /api/areas/{id}`, `POST /api/areas/{id}/deactivate` | `AreaCreateInSchema`, `AreaUpdateInSchema` | `AreaOutSchema` | Admin | 400, 401, 403, 404, 409, 422 |
@@ -91,7 +98,7 @@
 | `photo_type` | `intake`, `post_surgery`, `release`, `other` |
 | `surgery_outcome` | `success`, `complication`, `death` |
 | `user.role` | `admin`, `volunteer` |
-| `audit_log.action` | Query filter: `create`, `update`, `delete` *(DB also stores `export` from export routes)* |
+| `audit_log.action` | `create`, `update`, `delete`, `export` |
 | `analytics.format` | `csv`, `json` |
 
 ---
