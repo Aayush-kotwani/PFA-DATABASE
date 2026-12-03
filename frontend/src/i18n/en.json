@@ -122,5 +122,50 @@
     "recentActivityTitle": "Recent Activity",
     "recentActivityEmpty": "No recent activity",
     "systemUser": "System"
+  },
+  "dogs": {
+    "title": "Dog Directory",
+    "subtitle": "Search, filter, and browse registered dogs.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search dog code, guardian, or landmark...",
+    "areaLabel": "Area",
+    "allAreas": "All areas",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "sexLabel": "Sex",
+    "allSexes": "All sexes",
+    "dateFrom": "Registered from",
+    "dateTo": "Registered to",
+    "dateRangeInvalid": "Start date cannot be after end date.",
+    "clearFilters": "Clear Filters",
+    "colCode": "Dog Code",
+    "colArea": "Area",
+    "colStatus": "Status",
+    "colSexAge": "Sex / Age",
+    "colEarNotch": "Ear Notch",
+    "colMaps": "Maps",
+    "colGuardianPhone": "Guardian Phone",
+    "colActions": "Actions",
+    "earNotchYes": "Notched",
+    "earNotchNo": "No",
+    "openMaps": "Open Maps",
+    "viewDog": "View",
+    "emptyTitle": "No dogs found",
+    "emptyFilteredDesc": "Try adjusting or clearing your active filters.",
+    "emptyUnfilteredDesc": "Register the first dog to get started.",
+    "showingRange": "Showing {start}–{end} of {total}",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "sex": {
+      "male": "Male",
+      "female": "Female",
+      "unknown": "Unknown"
+    },
+    "ageGroup": {
+      "puppy": "Puppy",
+      "young": "Young",
+      "adult": "Adult",
+      "senior": "Senior"
+    }
   }
 }

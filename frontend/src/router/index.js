@@ -5,6 +5,7 @@ import LoginView from '@/views/auth/LoginView.vue';
 import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
 import DashboardView from '@/views/dashboard/DashboardView.vue';
+import DogsListView from '@/views/dogs/DogsListView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -29,8 +30,8 @@ const routes = [
       {
         path: 'dogs',
         name: 'dogs',
-        component: TempRoutePlaceholderView,
-        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P4' },
+        component: DogsListView,
+        meta: { requiresAuth: true, titleKey: 'nav.dogs' },
       },
       {
         path: 'dogs/new',

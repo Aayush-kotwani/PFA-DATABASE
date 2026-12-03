@@ -1,18 +1,52 @@
 import { apiClient } from '@/api/client';
 
 /**
- * Search non-deleted dogs via GET /api/dogs.
- * Matches backend DogListQuerySchema: { search, per_page }.
- *
+ * Strip empty, null, or undefined values from query params before sending to GET /api/dogs.
+ * Prevents 422 validation errors from empty strings on enum/int/date params.
+ * @param {Record<string, unknown>} [params]
+ * @returns {Record<string, unknown>}
+ */
+export function cleanDogQueryParams(params = {}) {
+  const cleaned = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null) continue;
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      if (trimmed !== '') {
+        cleaned[key] = trimmed;
+      }
+    } else {
+      cleaned[key] = value;
+    }
+  }
+  return cleaned;
+}
+
+/**
+ * Fetch paginated dogs list via GET /api/dogs.
+ * @param {{
+ *   page?: number,
+ *   per_page?: number,
+ *   search?: string,
+ *   area_id?: number|string,
+ *   status?: string,
+ *   sex?: string,
+ *   created_from?: string,
+ *   created_to?: string,
+ * }} [params]
+ * @returns {Promise<{ items: Array, page: number, per_page: number, total: number }>}
+ */
+export async function getDogs(params = {}) {
+  const { data } = await apiClient.get('/api/dogs', {
+    params: cleanDogQueryParams(params),
+  });
+  return data;
+}
+
+/**
+ * Search non-deleted dogs via GET /api/dogs (used by GlobalSearchModal).
  * @param {{ search?: string, per_page?: number }} [params]
  */
 export async function searchDogs({ search = '', per_page = 8 } = {}) {
-  const trimmed = search.trim();
-  const { data } = await apiClient.get('/api/dogs', {
-    params: {
-      search: trimmed || undefined,
-      per_page,
-    },
-  });
-  return data;
+  return getDogs({ search, per_page });
 }

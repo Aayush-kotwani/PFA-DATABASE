@@ -122,5 +122,50 @@
     "recentActivityTitle": "हालिया गतिविधि",
     "recentActivityEmpty": "कोई हालिया गतिविधि नहीं",
     "systemUser": "सिस्टम"
+  },
+  "dogs": {
+    "title": "डॉग निर्देशिका",
+    "subtitle": "पंजीकृत डॉग्स खोजें, फ़िल्टर करें और देखें।",
+    "searchLabel": "खोजें",
+    "searchPlaceholder": "डॉग कोड, अभिभावक या लैंडमार्क खोजें...",
+    "areaLabel": "क्षेत्र",
+    "allAreas": "सभी क्षेत्र",
+    "statusLabel": "स्थिति",
+    "allStatuses": "सभी स्थितियां",
+    "sexLabel": "लिंग",
+    "allSexes": "सभी लिंग",
+    "dateFrom": "पंजीकरण प्रारंभ",
+    "dateTo": "पंजीकरण समाप्ति",
+    "dateRangeInvalid": "प्रारंभ तिथि समाप्ति तिथि के बाद नहीं हो सकती।",
+    "clearFilters": "फ़िल्टर साफ़ करें",
+    "colCode": "डॉग कोड",
+    "colArea": "क्षेत्र",
+    "colStatus": "स्थिति",
+    "colSexAge": "लिंग / आयु",
+    "colEarNotch": "ईयर नॉच",
+    "colMaps": "मानचित्र",
+    "colGuardianPhone": "अभिभावक फ़ोन",
+    "colActions": "कार्रवाई",
+    "earNotchYes": "नॉच किया गया",
+    "earNotchNo": "नहीं",
+    "openMaps": "मैप्स खोलें",
+    "viewDog": "देखें",
+    "emptyTitle": "कोई डॉग नहीं मिला",
+    "emptyFilteredDesc": "कृपया सक्रिय फ़िल्टर बदलें या साफ़ करें।",
+    "emptyUnfilteredDesc": "शुरू करने के लिए पहला डॉग पंजीकृत करें।",
+    "showingRange": "{total} में से {start}–{end}",
+    "prevPage": "पिछला",
+    "nextPage": "अगला",
+    "sex": {
+      "male": "नर",
+      "female": "मादा",
+      "unknown": "अज्ञात"
+    },
+    "ageGroup": {
+      "puppy": "पिल्ला",
+      "young": "युवा",
+      "adult": "वयस्क",
+      "senior": "वरिष्ठ"
+    }
   }
 }
