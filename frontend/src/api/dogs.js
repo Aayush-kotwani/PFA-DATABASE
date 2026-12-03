@@ -50,3 +50,13 @@ export async function getDogs(params = {}) {
 export async function searchDogs({ search = '', per_page = 8 } = {}) {
   return getDogs({ search, per_page });
 }
+
+/**
+ * Create a new dog record via POST /api/dogs.
+ * @param {Record<string, unknown>} payload
+ * @returns {Promise<Record<string, unknown>>}
+ */
+export async function createDog(payload) {
+  const { data } = await apiClient.post('/api/dogs', payload);
+  return data;
+}

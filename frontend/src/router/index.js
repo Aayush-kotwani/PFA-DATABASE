@@ -6,6 +6,7 @@ import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
 import DashboardView from '@/views/dashboard/DashboardView.vue';
 import DogsListView from '@/views/dogs/DogsListView.vue';
+import AddDogView from '@/views/dogs/AddDogView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -36,14 +37,20 @@ const routes = [
       {
         path: 'dogs/new',
         name: 'dog-create',
-        component: TempRoutePlaceholderView,
-        meta: { requiresAuth: true, titleKey: 'nav.addDog', readyInStep: 'P5' },
+        component: AddDogView,
+        meta: { requiresAuth: true, titleKey: 'nav.addDog' },
       },
       {
         path: 'dogs/:id',
         name: 'dog-detail',
         component: TempRoutePlaceholderView,
         meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P6' },
+      },
+      {
+        path: 'dogs/:id/tag',
+        name: 'dog-tag',
+        component: TempRoutePlaceholderView,
+        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P8' },
       },
       {
         path: 'vaccinations/due',
