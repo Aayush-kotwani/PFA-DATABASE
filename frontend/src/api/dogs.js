@@ -60,3 +60,42 @@ export async function createDog(payload) {
   const { data } = await apiClient.post('/api/dogs', payload);
   return data;
 }
+
+/**
+ * Fetch a single dog by ID via GET /api/dogs/{dog_id}.
+ * @param {number|string} dogId
+ */
+export async function getDog(dogId) {
+  const { data } = await apiClient.get(`/api/dogs/${dogId}`);
+  return data;
+}
+
+/**
+ * Soft-delete (archive) a dog via DELETE /api/dogs/{dog_id} (Admin only).
+ * @param {number|string} dogId
+ */
+export async function deleteDog(dogId) {
+  const { data } = await apiClient.delete(`/api/dogs/${dogId}`);
+  return data;
+}
+
+/**
+ * Rotate a dog's QR/public token via POST /api/dogs/{dog_id}/rotate-token (Admin only).
+ * @param {number|string} dogId
+ */
+export async function rotateDogToken(dogId) {
+  const { data } = await apiClient.post(`/api/dogs/${dogId}/rotate-token`);
+  return data;
+}
+
+/**
+ * Fetch authenticated QR PNG blob via GET /api/dogs/{dog_id}/qr.png.
+ * @param {number|string} dogId
+ * @returns {Promise<Blob>}
+ */
+export async function getDogQrBlob(dogId) {
+  const { data } = await apiClient.get(`/api/dogs/${dogId}/qr.png`, {
+    responseType: 'blob',
+  });
+  return data;
+}

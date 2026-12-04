@@ -7,6 +7,7 @@ import NotFoundView from '@/views/errors/NotFoundView.vue';
 import DashboardView from '@/views/dashboard/DashboardView.vue';
 import DogsListView from '@/views/dogs/DogsListView.vue';
 import AddDogView from '@/views/dogs/AddDogView.vue';
+import DogProfileView from '@/views/dogs/DogProfileView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -43,8 +44,14 @@ const routes = [
       {
         path: 'dogs/:id',
         name: 'dog-detail',
+        component: DogProfileView,
+        meta: { requiresAuth: true, titleKey: 'nav.dogs' },
+      },
+      {
+        path: 'dogs/:id/edit',
+        name: 'dog-edit',
         component: TempRoutePlaceholderView,
-        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P6' },
+        meta: { requiresAuth: true, titleKey: 'dogProfile.editDog', readyInStep: 'P7' },
       },
       {
         path: 'dogs/:id/tag',
