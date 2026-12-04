@@ -71,6 +71,16 @@ export async function getDog(dogId) {
 }
 
 /**
+ * Update a dog record via PATCH /api/dogs/{dog_id}.
+ * @param {number|string} dogId
+ * @param {Record<string, unknown>} payload
+ */
+export async function updateDog(dogId, payload) {
+  const { data } = await apiClient.patch(`/api/dogs/${dogId}`, payload);
+  return data;
+}
+
+/**
  * Soft-delete (archive) a dog via DELETE /api/dogs/{dog_id} (Admin only).
  * @param {number|string} dogId
  */

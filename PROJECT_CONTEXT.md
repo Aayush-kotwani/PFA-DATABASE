@@ -200,7 +200,7 @@ pfa new db app/
 - [x] **P5**: Add Dog Stepper (`/dogs/new`) — 5 steps, camera/gallery + compression, 1-tap GPS, draft autosave/resume, photo retry, success screen with `dog_code` + unit tests.
 - [x] **P5b**: Real-Phone HTTPS Field Test — deploy Cloudflare Pages preview (or HTTPS tunnel) and verify camera capture, 1-tap GPS, and draft autosave on a real phone.
 - [x] **P6**: Dog Profile (`/dogs/:id`) — header, 5 tabs (Overview, Cases, Vaccinations, Photos, QR & Tag), Add/Edit Case, Add Vaccination & Add Photo dialogs, set primary, admin delete + unit tests.
-- [ ] **P7**: Edit Dog (`/dogs/:id/edit`) — pre-filled form, admin-only `guardian_phone` + unit tests.
+- [x] **P7**: Edit Dog (`/dogs/:id/edit`) — pre-filled form, admin-only `guardian_phone` + unit tests.
 - [ ] **P8**: Printable Tag & QR (`/dogs/:id/tag`) — blob QR fetch, B&W-safe area label, print layout + unit tests.
 - [ ] **P9**: Vaccinations Due (`/vaccinations/due`) — overdue/upcoming tabs, days filter, Record Dose flow + unit tests.
 - [ ] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.

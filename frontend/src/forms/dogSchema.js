@@ -110,3 +110,53 @@ export function buildDogPayload(parsed) {
     is_pregnant: parsed.sex === 'female' ? Boolean(parsed.is_pregnant) : null,
   };
 }
+
+export const dogUpdateSchema = z
+  .object({
+    latitude: optionalNumberInRange(-90, 90),
+    longitude: optionalNumberInRange(-180, 180),
+    capture_address: optionalTrimmedString(null),
+    landmark: optionalTrimmedString(200),
+  })
+  .merge(step3Schema)
+  .merge(step4Schema)
+  .merge(step5Schema);
+
+/**
+ * Validate dog update form values against dogUpdateSchema.
+ * @param {Record<string, unknown>} values
+ */
+export function validateDogUpdate(values) {
+  const parsed = dogUpdateSchema.safeParse(values);
+  if (parsed.success) {
+    return { success: true, errors: {}, data: parsed.data };
+  }
+  const errors = {};
+  for (const issue of parsed.error.issues) {
+    const key = String(issue.path[0] || 'form');
+    if (!errors[key]) {
+      errors[key] = issue.message;
+    }
+  }
+  return { success: false, errors };
+}
+
+/**
+ * Build clean DogUpdateInSchema payload.
+ * Never includes area_id, dog_code, or public_token; omits guardian_phone when not allowed.
+ * @param {Record<string, unknown>} parsed
+ * @param {boolean} includeGuardianPhone
+ */
+export function buildDogUpdatePayload(parsed, includeGuardianPhone) {
+  const payload = {
+    ...parsed,
+    is_pregnant: parsed.sex === 'female' ? Boolean(parsed.is_pregnant) : null,
+  };
+  delete payload.area_id;
+  delete payload.dog_code;
+  delete payload.public_token;
+  if (!includeGuardianPhone) {
+    delete payload.guardian_phone;
+  }
+  return payload;
+}

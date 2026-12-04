@@ -318,5 +318,18 @@
     "archiveConfirm": "हटाएं / संग्रहित करें",
     "deleteAction": "हटाएं",
     "editAction": "संपादित करें"
+  },
+  "editDog": {
+    "title": "डॉग संपादित करें",
+    "areaImmutableNote": "पंजीकरण के बाद परिचालन क्षेत्र बदला नहीं जा सकता।",
+    "locationSection": "स्थान और GPS",
+    "detailsSection": "शारीरिक विवरण और स्थिति",
+    "guardianSection": "अभिभावक",
+    "medicalSection": "चिकित्सा",
+    "saveChanges": "परिवर्तन सहेजें",
+    "savingChanges": "सहेजा जा रहा है...",
+    "savedToast": "डॉग विवरण अपडेट हो गया।",
+    "notFoundTitle": "डॉग रिकॉर्ड नहीं मिला",
+    "notFoundDesc": "यह डॉग रिकॉर्ड संग्रहित हो सकता है या मौजूद नहीं है।"
   }
 }

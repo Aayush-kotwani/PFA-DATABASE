@@ -318,5 +318,18 @@
     "archiveConfirm": "Remove / Archive",
     "deleteAction": "Delete",
     "editAction": "Edit"
+  },
+  "editDog": {
+    "title": "Edit Dog",
+    "areaImmutableNote": "Operational area cannot be changed after registration.",
+    "locationSection": "Location & GPS",
+    "detailsSection": "Physical & Status",
+    "guardianSection": "Guardian",
+    "medicalSection": "Medical",
+    "saveChanges": "Save Changes",
+    "savingChanges": "Saving...",
+    "savedToast": "Dog details updated.",
+    "notFoundTitle": "Dog record not found",
+    "notFoundDesc": "This dog record may have been archived or does not exist."
   }
 }
