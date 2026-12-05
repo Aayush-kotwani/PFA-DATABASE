@@ -8,6 +8,7 @@ import AppButton from '@/components/base/AppButton.vue';
 const props = defineProps({
   open: { type: Boolean, default: false },
   initialItem: { type: Object, default: null },
+  title: { type: String, default: '' },
   saving: { type: Boolean, default: false },
   serverError: { type: String, default: '' },
 });
@@ -95,12 +96,12 @@ function handleSubmit() {
         ref="dialogRef"
         role="dialog"
         aria-modal="true"
-        :aria-label="initialItem ? t('dogProfile.editVaccination') : t('dogProfile.addVaccination')"
+        :aria-label="title || (initialItem ? t('dogProfile.editVaccination') : t('dogProfile.addVaccination'))"
         class="relative z-10 w-full max-w-lg md:max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 md:p-7 shadow-2xl space-y-4 md:space-y-5"
       >
         <div class="flex items-center justify-between">
           <h3 class="m-0 text-base md:text-xl font-bold text-[var(--color-text-primary)]">
-            {{ initialItem ? t('dogProfile.editVaccination') : t('dogProfile.addVaccination') }}
+            {{ title || (initialItem ? t('dogProfile.editVaccination') : t('dogProfile.addVaccination')) }}
           </h3>
           <button
             type="button"

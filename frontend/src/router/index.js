@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import { registerRouterGuards } from '@/router/guards';
 import AppShell from '@/layouts/AppShell.vue';
 import LoginView from '@/views/auth/LoginView.vue';
+import PublicDogView from '@/views/public/PublicDogView.vue';
 import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
 import DashboardView from '@/views/dashboard/DashboardView.vue';
@@ -10,6 +11,7 @@ import AddDogView from '@/views/dogs/AddDogView.vue';
 import DogProfileView from '@/views/dogs/DogProfileView.vue';
 import EditDogView from '@/views/dogs/EditDogView.vue';
 import DogTagPrintView from '@/views/dogs/DogTagPrintView.vue';
+import VaccinationsDueView from '@/views/vaccinations/VaccinationsDueView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -19,6 +21,12 @@ const routes = [
     name: 'login',
     component: LoginView,
     meta: { requiresAuth: false, guestOnly: true },
+  },
+  {
+    path: '/d/:token',
+    name: 'public-dog',
+    component: PublicDogView,
+    meta: { requiresAuth: false },
   },
   {
     path: '/',
@@ -64,8 +72,8 @@ const routes = [
       {
         path: 'vaccinations/due',
         name: 'vaccinations-due',
-        component: TempRoutePlaceholderView,
-        meta: { requiresAuth: true, titleKey: 'nav.vaccinationsDue', readyInStep: 'P9' },
+        component: VaccinationsDueView,
+        meta: { requiresAuth: true, titleKey: 'nav.vaccinationsDue' },
       },
       {
         path: 'areas',

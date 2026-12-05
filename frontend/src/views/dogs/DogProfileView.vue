@@ -42,7 +42,10 @@ const {
 } = useDogProfile(dogId);
 
 const TABS = ['overview', 'cases', 'vaccinations', 'photos', 'qr'];
-const activeTab = ref('overview');
+function resolveQueryTab(tab) {
+  return typeof tab === 'string' && TABS.includes(tab) ? tab : 'overview';
+}
+const activeTab = ref(resolveQueryTab(route.query.tab));
 const tabRefs = ref([]);
 
 const lightboxPhoto = ref(null);
@@ -69,11 +72,26 @@ const primaryPhoto = computed(
   () => photos.value.find((p) => p.is_primary) || photos.value[0] || null,
 );
 
-watch(activeTab, (tab) => {
-  if (tab === 'qr' && !qrBlobUrl.value && !qrLoading.value) {
-    loadQrBlob();
-  }
-});
+watch(
+  () => route.query.tab,
+  (tab) => {
+    if (typeof tab === 'string' && TABS.includes(tab)) {
+      activeTab.value = tab;
+    } else if (tab === undefined) {
+      activeTab.value = 'overview';
+    }
+  },
+);
+
+watch(
+  activeTab,
+  (tab) => {
+    if (tab === 'qr' && !qrBlobUrl.value && !qrLoading.value) {
+      loadQrBlob();
+    }
+  },
+  { immediate: true },
+);
 
 function onTabKeydown(event, idx) {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;

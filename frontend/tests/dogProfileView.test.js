@@ -26,12 +26,12 @@ function buildRouter() {
   });
 }
 
-async function mountProfile(id = '11') {
+async function mountProfile(id = '11', query = '') {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
   const router = buildRouter();
-  await router.push(`/dogs/${id}`);
+  await router.push(query ? `/dogs/${id}?${query}` : `/dogs/${id}`);
   await router.isReady();
   const wrapper = mount(DogProfileView, {
     global: {
@@ -303,5 +303,26 @@ describe('P6 DogProfileView, Schemas & RBAC', () => {
     await img.trigger('error');
     await flushPromises();
     expect(photosSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('activates vaccinations tab when mounted with ?tab=vaccinations and reacts to query changes', async () => {
+    const auth = useAuthStore();
+    auth.setAuth('tok-vol', { id: 2, name: 'Field Staff', role: 'volunteer' });
+
+    vi.spyOn(dogsApi, 'getDog').mockResolvedValue(SAMPLE_DOG);
+    vi.spyOn(photosApi, 'getDogPhotos').mockResolvedValue(SAMPLE_PHOTOS);
+    vi.spyOn(casesApi, 'getDogCases').mockResolvedValue(SAMPLE_CASES);
+    vi.spyOn(vaxApi, 'getDogVaccinations').mockResolvedValue(SAMPLE_VAX);
+
+    const { wrapper, router } = await mountProfile('1', 'tab=vaccinations');
+    await flushPromises();
+
+    expect(wrapper.find('[data-testid="tab-vaccinations"]').attributes('aria-selected')).toBe('true');
+    expect(wrapper.find('[data-testid="dog-vaccinations-tab"]').exists()).toBe(true);
+
+    await router.push('/dogs/1?tab=cases');
+    await flushPromises();
+    expect(wrapper.find('[data-testid="tab-cases"]').attributes('aria-selected')).toBe('true');
+    expect(wrapper.find('[data-testid="dog-cases-tab"]').exists()).toBe(true);
   });
 });
