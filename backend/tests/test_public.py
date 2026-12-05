@@ -133,46 +133,33 @@ def test_qr_png_and_public_dog_endpoint(app, client):
         assert vax2.status_code == 201
         vax_ids.append(vax2.get_json()["id"])
 
-        # 5. Success: Unauthenticated public endpoint returns ONLY allow-listed fields
+        # 5. Success: Unauthenticated public endpoint returns full collar-QR dossier (without internal pre_op_notes)
         pub_res = client.get(f"/api/public/dogs/{public_token}")
         assert pub_res.status_code == 200
         pub_data = pub_res.get_json()
 
-        expected_keys = {
-            "dog_code",
-            "area_name",
-            "area_color_name",
-            "area_color_hex",
-            "primary_photo_url",
-            "sterilized",
-            "latest_vaccination",
-            "ngo_contact",
-        }
-        assert set(pub_data.keys()) == expected_keys
         assert pub_data["dog_code"] == dog_code
         assert pub_data["area_name"] == "Central Zone - Ward 1"
         assert pub_data["area_color_hex"] == "#0D9488"
         assert f"/media/{storage_key}" in pub_data["primary_photo_url"]
         assert pub_data["sterilized"] is True
+        assert pub_data["guardian_name"] == "Secret Guardian"
+        assert pub_data["guardian_phone"] == "+91-99999-88888"
+        assert pub_data["capture_address"] == "Secret Street 42"
+        assert pub_data["landmark"] == "Secret Landmark"
+        assert pub_data["medical_conditions"] == "Sensitive Medical Condition"
+        assert pub_data["medical_history"] == "Sensitive Medical History"
+        assert pub_data["maps_url"] == "https://www.google.com/maps?q=19.076000,72.877700"
+        assert len(pub_data["cases"]) == 1
+        assert len(pub_data["vaccinations"]) == 2
         assert pub_data["latest_vaccination"] == {
             "vaccine_name": "Anti-Rabies",
             "date_given": today.isoformat(),
         }
         assert pub_data["ngo_contact"]
 
-        # Verify zero sensitive info leaked anywhere in JSON
-        serialized = str(pub_data)
-        for secret in (
-            "Secret Guardian",
-            "99999",
-            "Secret Street",
-            "Secret Landmark",
-            "19.076",
-            "72.8777",
-            "Sensitive Medical",
-            "Secret pre-op",
-        ):
-            assert secret not in serialized
+        # Verify internal pre_op_notes is not exposed
+        assert "Secret pre-op" not in str(pub_data)
 
         # 6. Failure: Unknown token -> 404
         bad_pub = client.get("/api/public/dogs/non-existent-token-xyz")

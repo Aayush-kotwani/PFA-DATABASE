@@ -80,32 +80,17 @@ def test_public_endpoint_disabled_and_enabled_modes(
     assert pub_res.status_code == 200
     data = pub_res.get_json()
 
-    allowed_keys = {
-        "dog_code",
-        "area_name",
-        "area_color_name",
-        "area_color_hex",
-        "primary_photo_url",
-        "sterilized",
-        "latest_vaccination",
-        "ngo_contact",
-    }
-    assert set(data.keys()) == allowed_keys
     assert data["sterilized"] is True
     assert data["latest_vaccination"] == {"vaccine_name": "Anti-Rabies", "date_given": today}
-
-    for forbidden in (
-        "guardian_name",
-        "guardian_phone",
-        "capture_address",
-        "landmark",
-        "latitude",
-        "longitude",
-        "maps_url",
-        "medical_conditions",
-        "medical_history",
-    ):
-        assert forbidden not in data
+    assert data["guardian_name"] == "Private Guardian"
+    assert data["guardian_phone"] == "+91-99887-76655"
+    assert data["capture_address"] == "Private Address 101"
+    assert data["landmark"] == "Private Landmark"
+    assert data["medical_conditions"] == "Private Medical Condition"
+    assert data["medical_history"] == "Private Medical History"
+    assert data["maps_url"] == "https://www.google.com/maps?q=19.123456,72.654321"
+    assert len(data["cases"]) == 1
+    assert len(data["vaccinations"]) == 1
 
     # Soft-delete the dog -> public endpoint must return 404
     assert client.delete(f"/api/dogs/{dog_id}", headers=admin_headers).status_code == 200

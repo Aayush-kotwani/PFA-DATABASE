@@ -16,7 +16,7 @@ from app.utils.errors import APIError
 
 
 def generate_dog_qr_png(dog_id: int) -> tuple[bytes, str]:
-    """Generate a QR code PNG encoding the public verification URL for a dog."""
+    """Generate a QR code PNG encoding the public or staff dog URL."""
     dog = Dog.query.filter(Dog.id == dog_id, Dog.is_deleted.is_(False)).first()
     if not dog:
         raise APIError(404, "NOT_FOUND", "Dog not found")
@@ -34,7 +34,7 @@ def generate_dog_qr_png(dog_id: int) -> tuple[bytes, str]:
 
 
 def get_public_dog_info(public_token: str) -> dict[str, Any]:
-    """Return strictly allow-listed public info for a non-deleted dog by public_token."""
+    """Return full collar-QR dog dossier for a non-deleted dog when enabled."""
     if not current_app.config.get("ENABLE_PUBLIC_ENDPOINT", False):
         raise APIError(404, "NOT_FOUND", "Public endpoint is disabled")
 
@@ -55,39 +55,82 @@ def get_public_dog_info(public_token: str) -> dict[str, Any]:
         get_storage().get_url(primary_photo.storage_key) if primary_photo else None
     )
 
-    sterilized = (
-        Case.query.filter(
-            Case.dog_id == dog.id,
-            Case.is_deleted.is_(False),
-            Case.surgery_date.isnot(None),
-        ).first()
-        is not None
+    case_rows = (
+        Case.query.filter(Case.dog_id == dog.id, Case.is_deleted.is_(False))
+        .order_by(Case.pickup_date.desc(), Case.id.desc())
+        .all()
     )
+    sterilized = any(c.surgery_date is not None for c in case_rows)
+    cases = [
+        {
+            "pickup_date": c.pickup_date,
+            "surgery_date": c.surgery_date,
+            "drop_date": c.drop_date,
+            "procedure": c.procedure,
+            "surgery_outcome": c.surgery_outcome,
+        }
+        for c in case_rows
+    ]
 
-    latest_vax = (
+    vax_rows = (
         Vaccination.query.filter(
             Vaccination.dog_id == dog.id,
             Vaccination.is_deleted.is_(False),
         )
         .order_by(Vaccination.date_given.desc(), Vaccination.id.desc())
-        .first()
+        .all()
     )
     latest_vaccination = (
         {
-            "vaccine_name": latest_vax.vaccine_name,
-            "date_given": latest_vax.date_given,
+            "vaccine_name": vax_rows[0].vaccine_name,
+            "date_given": vax_rows[0].date_given,
         }
-        if latest_vax
+        if vax_rows
+        else None
+    )
+    vaccinations = [
+        {
+            "vaccine_name": v.vaccine_name,
+            "date_given": v.date_given,
+            "next_due_date": v.next_due_date,
+        }
+        for v in vax_rows
+    ]
+
+    maps_url = (
+        f"https://www.google.com/maps?q={dog.latitude},{dog.longitude}"
+        if dog.latitude is not None and dog.longitude is not None
         else None
     )
 
     return {
         "dog_code": dog.dog_code,
+        "status": dog.status,
         "area_name": dog.area.name,
         "area_color_name": dog.area.color_name,
         "area_color_hex": dog.area.color_hex,
         "primary_photo_url": primary_photo_url,
         "sterilized": sterilized,
+        "sex": dog.sex,
+        "age_group": dog.age_group,
+        "approx_age": dog.approx_age,
+        "weight_kg": dog.weight_kg,
+        "body_condition": dog.body_condition,
+        "ear_notch_done": bool(dog.ear_notch_done),
+        "is_pregnant": dog.is_pregnant,
+        "coat_description": dog.coat_description,
+        "temperament": dog.temperament,
+        "capture_address": dog.capture_address,
+        "landmark": dog.landmark,
+        "latitude": dog.latitude,
+        "longitude": dog.longitude,
+        "maps_url": maps_url,
+        "guardian_name": dog.guardian_name,
+        "guardian_phone": dog.guardian_phone,
+        "medical_conditions": dog.medical_conditions,
+        "medical_history": dog.medical_history,
         "latest_vaccination": latest_vaccination,
+        "vaccinations": vaccinations,
+        "cases": cases,
         "ngo_contact": current_app.config["NGO_CONTACT_TEXT"],
     }
