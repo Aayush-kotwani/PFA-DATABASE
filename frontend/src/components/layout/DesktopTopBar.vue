@@ -75,7 +75,7 @@ onUnmounted(() => {
 <template>
   <header
     data-testid="desktop-top-bar"
-    class="hidden md:flex items-center justify-between h-16 px-4 lg:px-6 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0"
+    class="hidden md:flex items-center justify-between h-16 px-4 lg:px-6 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0 print:hidden"
   >
     <div class="flex items-center gap-3 min-w-0">
       <button

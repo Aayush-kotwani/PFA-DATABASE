@@ -32,7 +32,7 @@ function toggleLocale() {
 <template>
   <header
     data-testid="mobile-top-bar"
-    class="flex md:hidden items-center justify-between h-14 px-3 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0"
+    class="flex md:hidden items-center justify-between h-14 px-3 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0 print:hidden"
   >
     <div class="flex items-center gap-2.5 min-w-0">
       <div

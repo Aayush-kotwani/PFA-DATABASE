@@ -331,5 +331,14 @@
     "savedToast": "Dog details updated.",
     "notFoundTitle": "Dog record not found",
     "notFoundDesc": "This dog record may have been archived or does not exist."
+  },
+  "dogTag": {
+    "title": "Printable Tag & QR",
+    "backToProfile": "Back to Profile",
+    "printTag": "Print Tag",
+    "downloadQr": "Download QR PNG",
+    "staffTagLabel": "STAFF TAG IDENTIFICATION",
+    "qrAlt": "Staff QR code for dog {code}",
+    "p18Notice": "Scanning this QR opens /dogs/{id} for logged-in staff. Wait until PUBLIC_BASE_URL points to the live frontend in P18 before printing final physical tags."
   }
 }

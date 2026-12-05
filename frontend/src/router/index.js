@@ -9,6 +9,7 @@ import DogsListView from '@/views/dogs/DogsListView.vue';
 import AddDogView from '@/views/dogs/AddDogView.vue';
 import DogProfileView from '@/views/dogs/DogProfileView.vue';
 import EditDogView from '@/views/dogs/EditDogView.vue';
+import DogTagPrintView from '@/views/dogs/DogTagPrintView.vue';
 import TempProfileView from '@/views/TempProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
@@ -57,8 +58,8 @@ const routes = [
       {
         path: 'dogs/:id/tag',
         name: 'dog-tag',
-        component: TempRoutePlaceholderView,
-        meta: { requiresAuth: true, titleKey: 'nav.dogs', readyInStep: 'P8' },
+        component: DogTagPrintView,
+        meta: { requiresAuth: true, titleKey: 'dogTag.title' },
       },
       {
         path: 'vaccinations/due',

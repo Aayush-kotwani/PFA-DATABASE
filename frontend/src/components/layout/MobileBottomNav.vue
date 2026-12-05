@@ -24,7 +24,7 @@ function isActive(path) {
   <nav
     data-testid="mobile-bottom-nav"
     aria-label="Mobile bottom navigation"
-    class="flex md:hidden fixed bottom-0 inset-x-0 z-20 h-16 border-t border-[var(--color-border)] bg-[var(--color-surface)] items-center justify-around px-1"
+    class="flex md:hidden fixed bottom-0 inset-x-0 z-20 h-16 border-t border-[var(--color-border)] bg-[var(--color-surface)] items-center justify-around px-1 print:hidden"
   >
     <RouterLink
       to="/"

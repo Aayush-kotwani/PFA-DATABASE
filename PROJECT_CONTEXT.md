@@ -201,7 +201,8 @@ pfa new db app/
 - [x] **P5b**: Real-Phone HTTPS Field Test — deploy Cloudflare Pages preview (or HTTPS tunnel) and verify camera capture, 1-tap GPS, and draft autosave on a real phone.
 - [x] **P6**: Dog Profile (`/dogs/:id`) — header, 5 tabs (Overview, Cases, Vaccinations, Photos, QR & Tag), Add/Edit Case, Add Vaccination & Add Photo dialogs, set primary, admin delete + unit tests.
 - [x] **P7**: Edit Dog (`/dogs/:id/edit`) — pre-filled form, admin-only `guardian_phone` + unit tests.
-- [ ] **P8**: Printable Tag & QR (`/dogs/:id/tag`) — blob QR fetch, B&W-safe area label, print layout + unit tests.
+- [x] **P8**: Printable Tag & QR (`/dogs/:id/tag`) — blob QR fetch, B&W-safe area label, print layout + unit tests.
+- [ ] **P8b**: Public Dog Summary & PDF Page (`/d/:token`) — no-login aesthetic dog dossier card with NGO header, generated date, photo, sterilization/vaccination summary, playful paw/dog accents, and Save as PDF (`window.print()`) + unit tests.
 - [ ] **P9**: Vaccinations Due (`/vaccinations/due`) — overdue/upcoming tabs, days filter, Record Dose flow + unit tests.
 - [ ] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
 - [ ] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.

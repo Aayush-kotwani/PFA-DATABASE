@@ -54,7 +54,7 @@ function isActive(to) {
   <aside
     data-testid="desktop-sidebar"
     aria-label="Primary navigation"
-    class="hidden md:flex md:flex-col md:shrink-0 border-r border-[var(--color-border)] bg-[var(--color-surface)] transition-[width] duration-200 select-none"
+    class="hidden md:flex md:flex-col md:shrink-0 border-r border-[var(--color-border)] bg-[var(--color-surface)] transition-[width] duration-200 select-none print:hidden"
     :class="uiStore.sidebarCollapsed ? 'w-[72px]' : 'w-[256px]'"
   >
     <!-- Brand -->
