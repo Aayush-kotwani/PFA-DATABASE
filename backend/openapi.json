@@ -2226,9 +2226,60 @@
         ],
         "type": "object"
       },
+      "PublicCaseSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "drop_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pickup_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "procedure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surgery_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surgery_outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pickup_date"
+        ],
+        "type": "object"
+      },
       "PublicDogOutSchema": {
         "additionalProperties": false,
         "properties": {
+          "age_group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approx_age": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "area_color_hex": {
             "example": "#0D9488",
             "type": "string"
@@ -2241,18 +2292,99 @@
             "example": "Central Zone - Ward 1",
             "type": "string"
           },
+          "body_condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capture_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/PublicCaseSchema"
+            },
+            "type": "array"
+          },
+          "coat_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "dog_code": {
             "example": "CTR-0001",
             "type": "string"
           },
+          "ear_notch_done": {
+            "type": "boolean"
+          },
+          "guardian_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guardian_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_pregnant": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "landmark": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "latest_vaccination": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/PublicVaccinationSchema"
+                "$ref": "#/components/schemas/PublicLatestVaccinationSchema"
               },
               {
                 "type": "null"
               }
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maps_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "medical_conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "medical_history": {
+            "type": [
+              "string",
+              "null"
             ]
           },
           "ngo_contact": {
@@ -2265,18 +2397,67 @@
               "null"
             ]
           },
+          "sex": {
+            "type": "string"
+          },
+          "status": {
+            "example": "released",
+            "type": "string"
+          },
           "sterilized": {
             "example": true,
             "type": "boolean"
+          },
+          "temperament": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vaccinations": {
+            "items": {
+              "$ref": "#/components/schemas/PublicVaccinationSchema"
+            },
+            "type": "array"
+          },
+          "weight_kg": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
           "area_color_hex",
           "area_color_name",
           "area_name",
+          "cases",
           "dog_code",
+          "ear_notch_done",
           "ngo_contact",
-          "sterilized"
+          "sex",
+          "status",
+          "sterilized",
+          "vaccinations"
+        ],
+        "type": "object"
+      },
+      "PublicLatestVaccinationSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "date_given": {
+            "example": "2026-11-20",
+            "format": "date",
+            "type": "string"
+          },
+          "vaccine_name": {
+            "example": "Anti-Rabies",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_given",
+          "vaccine_name"
         ],
         "type": "object"
       },
@@ -2287,6 +2468,13 @@
             "example": "2026-11-20",
             "format": "date",
             "type": "string"
+          },
+          "next_due_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "vaccine_name": {
             "example": "Anti-Rabies",
