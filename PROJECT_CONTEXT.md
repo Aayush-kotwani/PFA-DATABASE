@@ -202,10 +202,10 @@ pfa new db app/
 - [x] **P6**: Dog Profile (`/dogs/:id`) — header, 5 tabs (Overview, Cases, Vaccinations, Photos, QR & Tag), Add/Edit Case, Add Vaccination & Add Photo dialogs, set primary, admin delete + unit tests.
 - [x] **P7**: Edit Dog (`/dogs/:id/edit`) — pre-filled form, admin-only `guardian_phone` + unit tests.
 - [x] **P8**: Printable Tag & QR (`/dogs/:id/tag`) — blob QR fetch, B&W-safe area label, print layout + unit tests.
-- [ ] **P8b**: Public Dog Summary & PDF Page (`/d/:token`) — no-login aesthetic collar-QR dog dossier with NGO header, generated date, photo, physical traits, location/GPS, guardian name & phone, medical notes, cases/vaccinations, playful paw/dog SVG stickers, and Save as PDF (`window.print()`) + unit tests.
-- [ ] **BT3** *(with P8b)*: Expand `GET /api/public/dogs/{public_token}` (`PublicDogOutSchema`) with full collar-QR dossier fields (physical traits, location/GPS/`maps_url`, guardian name/phone, medical notes, cases, vaccinations) when `ENABLE_PUBLIC_ENDPOINT=true`.
+- [x] **P8b**: Public Dog Summary & PDF Page (`/d/:token`) — no-login aesthetic collar-QR dog dossier with NGO header, generated date, photo, physical traits, location/GPS, guardian name & phone, medical notes, cases/vaccinations, playful paw/dog SVG stickers, and Save as PDF (`window.print()`) + unit tests.
+- [x] **BT3** *(with P8b)*: Expand `GET /api/public/dogs/{public_token}` (`PublicDogOutSchema`) with full collar-QR dossier fields (physical traits, location/GPS/`maps_url`, guardian name/phone, medical notes, cases, vaccinations) when `ENABLE_PUBLIC_ENDPOINT=true`.
 - [x] **P9**: Vaccinations Due (`/vaccinations/due`) — overdue/upcoming tabs, days filter, Record Dose flow + unit tests.
-- [ ] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
+- [x] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
 - [ ] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.
   - *Note*: Appearance settings (3 colour presets) on My Profile.
 - [ ] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
