@@ -17,6 +17,8 @@ export async function fetchMe() {
   return data;
 }
 
+export const getMe = fetchMe;
+
 /**
  * Change own password (bumps token_version on backend).
  * @param {{ current_password: string, new_password: string }} payload

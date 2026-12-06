@@ -206,7 +206,7 @@ pfa new db app/
 - [x] **BT3** *(with P8b)*: Expand `GET /api/public/dogs/{public_token}` (`PublicDogOutSchema`) with full collar-QR dossier fields (physical traits, location/GPS/`maps_url`, guardian name/phone, medical notes, cases, vaccinations) when `ENABLE_PUBLIC_ENDPOINT=true`.
 - [x] **P9**: Vaccinations Due (`/vaccinations/due`) — overdue/upcoming tabs, days filter, Record Dose flow + unit tests.
 - [x] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
-- [ ] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.
+- [x] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.
   - *Note*: Appearance settings (3 colour presets) on My Profile.
 - [ ] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
 - [ ] **P13**: Admin — Area Setup & Colours (`/admin/areas`) — create, edit, colour picker, 409 duplicate handling, deactivate + unit tests.

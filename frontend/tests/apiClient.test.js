@@ -117,4 +117,54 @@ describe('Axios API client interceptors', () => {
     expect(routerMock.replace).not.toHaveBeenCalled();
     expect(ui.toasts).toHaveLength(0);
   });
+
+  it('does NOT logout or redirect on 401/429 from /api/auth/change-password, but DOES on /api/auth/me 401', async () => {
+    const auth = useAuthStore();
+    const ui = useUiStore();
+    auth.setAuth('existing-token', { id: 2, role: 'volunteer' });
+    const logoutSpy = vi.spyOn(auth, 'logout');
+
+    const errHandler = client.interceptors.response.handlers[0].rejected;
+
+    await expect(
+      errHandler({
+        config: { url: '/api/auth/change-password' },
+        response: {
+          status: 401,
+          data: { error: { code: 'INVALID_CREDENTIALS', message: 'Current password is incorrect' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 401, code: 'INVALID_CREDENTIALS' });
+
+    await expect(
+      errHandler({
+        config: { url: '/api/auth/change-password' },
+        response: {
+          status: 429,
+          headers: { 'retry-after': '30' },
+          data: { error: { code: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 429, retryAfter: 30 });
+
+    expect(logoutSpy).not.toHaveBeenCalled();
+    expect(routerMock.replace).not.toHaveBeenCalled();
+    expect(ui.toasts).toHaveLength(0);
+
+    await expect(
+      errHandler({
+        config: { url: '/api/auth/me' },
+        response: {
+          status: 401,
+          data: { error: { code: 'UNAUTHORIZED', message: 'Token revoked' } },
+        },
+      })
+    ).rejects.toMatchObject({ status: 401, code: 'UNAUTHORIZED' });
+
+    expect(logoutSpy).toHaveBeenCalledTimes(1);
+    expect(routerMock.replace).toHaveBeenCalledWith({
+      path: '/login',
+      query: { redirect: '/dogs/12?tab=cases' },
+    });
+  });
 });

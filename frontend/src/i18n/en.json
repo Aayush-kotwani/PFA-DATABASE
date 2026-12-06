@@ -416,5 +416,32 @@
     "emptyTitle": "No operational areas found",
     "emptyFilteredDesc": "No areas match your current search or status filter.",
     "emptyDesc": "No operational areas have been configured yet."
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Account details, password security, and display preferences.",
+    "memberSince": "Member since {date}",
+    "changePasswordTitle": "Change Password",
+    "changePasswordSubtitle": "Use at least 8 characters for your new password.",
+    "revocationNotice": "Updating your password revokes all active session tokens on other mobile devices or browsers. You will be signed out to log in again.",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "updatePassword": "Update Password",
+    "currentPasswordRequired": "Current password is required",
+    "newPasswordMin": "New password must be at least 8 characters",
+    "newPasswordMax": "New password cannot exceed 128 characters",
+    "confirmPasswordRequired": "Please confirm your new password",
+    "passwordMismatch": "New password and confirmation do not match",
+    "passwordChangedSuccess": "Password updated. Please sign in with your new password.",
+    "appearanceTitle": "Appearance",
+    "appearanceSubtitle": "Switch theme mode or brand colour preset. Status and area colours stay unchanged.",
+    "themeLabel": "Theme Mode",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "presetLabel": "Colour Preset",
+    "presetForest": "Forest",
+    "presetTeal": "Teal",
+    "presetOcean": "Ocean"
   }
 }

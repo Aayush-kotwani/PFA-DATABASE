@@ -33,10 +33,14 @@ export function createApiClient({ routerRef = null } = {}) {
       const auth = useAuthStore();
       const ui = useUiStore();
       const requestUrl = String(error?.config?.url || '');
-      const isLoginRequest = requestUrl === '/api/auth/login' || requestUrl.endsWith('/api/auth/login');
+      const isSelfAuthRequest =
+        requestUrl === '/api/auth/login' ||
+        requestUrl.endsWith('/api/auth/login') ||
+        requestUrl === '/api/auth/change-password' ||
+        requestUrl.endsWith('/api/auth/change-password');
 
-      // Login endpoint handles its own 401/403/422/429 inline banners without clearing existing state or global toasts
-      if (isLoginRequest) {
+      // Login and change-password handle their own 401/403/422/429 inline banners without clearing existing state or global toasts
+      if (isSelfAuthRequest) {
         return Promise.reject(normalized);
       }
 

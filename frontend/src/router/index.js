@@ -13,7 +13,7 @@ import EditDogView from '@/views/dogs/EditDogView.vue';
 import DogTagPrintView from '@/views/dogs/DogTagPrintView.vue';
 import VaccinationsDueView from '@/views/vaccinations/VaccinationsDueView.vue';
 import AreasDirectoryView from '@/views/areas/AreasDirectoryView.vue';
-import TempProfileView from '@/views/TempProfileView.vue';
+import ProfileView from '@/views/profile/ProfileView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
 const routes = [
@@ -85,8 +85,8 @@ const routes = [
       {
         path: 'profile',
         name: 'profile',
-        component: TempProfileView,
-        meta: { requiresAuth: true, titleKey: 'nav.profile', readyInStep: 'P11' },
+        component: ProfileView,
+        meta: { requiresAuth: true, titleKey: 'nav.profile' },
       },
       {
         path: 'admin/users',

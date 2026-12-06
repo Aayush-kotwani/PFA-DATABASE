@@ -12,23 +12,24 @@ Dark mode and colour presets are implemented **purely through CSS custom propert
 - `data-theme="light" | "dark"` — defaults to the device setting (`window.matchMedia('(prefers-color-scheme: dark)')`) and persists in `localStorage` (`pfa_theme`).
 - `data-preset="forest" | "teal" | "ocean"` — chosen in **My Profile (`/profile`) → Preferences / Appearance** (never in the avatar menu) and persisted in `localStorage` (`pfa_preset`).
 
-**Strict Isolation Rule**: Presets change **only** the 6 brand/interactive tokens (`--color-primary`, `--color-primary-hover`, `--color-primary-tint`, `--color-primary-on-tint`, `--color-link`, `--color-accent`). They never alter status colours, area colours, or neutral surfaces.
+**Strict Isolation Rule**: Presets never alter status colours or area colours. In light mode, presets change only the 6 brand/interactive tokens (`--color-primary`, `--color-primary-hover`, `--color-primary-tint`, `--color-primary-on-tint`, `--color-link`, `--color-accent`). In dark mode, `teal` and `ocean` also override dark surfaces and borders (`--color-bg`, `--color-surface`, `--color-surface-subtle`, `--color-border`, `--color-border-subtle`, `--color-border-control`) for cohesive dark-mode palettes while preserving text contrast (`>= 4.5:1`).
 
 ### Brand Presets (`data-preset`)
 | Preset | `--color-primary` | `--color-primary-hover` | `--color-primary-tint` (Light / Dark) | `--color-primary-on-tint` (Light / Dark) | `--color-link` (Light / Dark) | `--color-accent` (Non-text UI / Charts) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `forest` (Default) | `#124E3F` | `#0E3F33` | `#E8F2EF` / `#132E29` | `#124E3F` / `#5EEAD4` | `#124E3F` / `#2DD4BF` | `#0D9488` |
-| `teal` | `#0F766E` | `#115E59` | `#CCFBF1` / `#132E29` | `#0F766E` / `#5EEAD4` | `#0F766E` / `#2DD4BF` | `#0D9488` |
-| `ocean` | `#075985` | `#0369A1` | `#E0F2FE` / `#0F293A` | `#075985` / `#7DD3FC` | `#075985` / `#38BDF8` | `#0284C7` |
+| `teal` | `#0F766E` | `#115E59` | `#CCFBF1` / `#113538` | `#0F766E` / `#5EEAD4` | `#0F766E` / `#2DD4BF` | `#0D9488` |
+| `ocean` | `#075985` | `#0369A1` | `#E0F2FE` / `#0F2942` | `#075985` / `#7DD3FC` | `#075985` / `#38BDF8` | `#0284C7` |
 
 ### Neutral & Surface Tokens (`data-theme`)
-| Token | Light (`data-theme="light"`) | Dark (`data-theme="dark"`) | Usage |
-| :--- | :--- | :--- | :--- |
-| `--color-bg` | `#F8FAFC` | `#0B1311` | Main application canvas |
-| `--color-surface` | `#FFFFFF` | `#111D1A` | Cards, tables, modals, drawers, sidebar, top header |
-| `--color-surface-subtle` | `#F1F5F9` | `#182824` | Input wells, segmented tracks, table headers |
-| `--color-border` | `#E2E8F0` | `#233832` | Decorative card hairlines and dividers |
-| `--color-border-control` | `#7C8B9E` | `#527269` | Interactive control borders (inputs, selects, secondary buttons; >= 3:1 contrast) |
+| Token | Light (`data-theme="light"`) | Dark Forest (`data-theme="dark"`) | Dark Teal (`data-preset="teal"`) | Dark Ocean (`data-preset="ocean"`) | Usage |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `--color-bg` | `#F8FAFC` | `#0B1311` | `#081416` | `#08111D` | Main application canvas |
+| `--color-surface` | `#FFFFFF` | `#111D1A` | `#0D1E22` | `#0E1B2D` | Cards, tables, modals, drawers, sidebar, top header |
+| `--color-surface-subtle` | `#F1F5F9` | `#182824` | `#132A2F` | `#15263D` | Input wells, segmented tracks, table headers |
+| `--color-border` | `#E2E8F0` | `#233832` | `#1E3E44` | `#203754` | Decorative card hairlines and dividers |
+| `--color-border-subtle` | `#F1F5F9` | `#1B2D28` | `#163136` | `#182C45` | Subtle internal row/section dividers |
+| `--color-border-control` | `#7C8B9E` | `#527269` | `#4A7880` | `#4C6F96` | Interactive control borders (inputs, selects, secondary buttons; >= 3:1 contrast) |
 | `--color-ink-dark` | `#0F2922` | `#F1F5F9` | Headings, dog codes, primary data values |
 | `--color-text-secondary` | `#334155` | `#CBD5E1` | Body copy, table cells, form labels |
 | `--color-text-muted` | `#475569` | `#9FB0C4` | Captions, timestamps, helper text (passes 4.5:1 even on subtle surfaces) |
