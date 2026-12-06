@@ -19,3 +19,34 @@ export async function getArea(areaId) {
   const { data } = await apiClient.get(`/api/areas/${areaId}`);
   return data;
 }
+
+/**
+ * Create a new operational area via POST /api/areas (Admin only).
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
+export async function createArea(payload) {
+  const { data } = await apiClient.post('/api/areas', payload);
+  return data;
+}
+
+/**
+ * Update an operational area via PATCH /api/areas/{area_id} (Admin only).
+ * @param {number|string} areaId
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
+export async function updateArea(areaId, payload) {
+  const { data } = await apiClient.patch(`/api/areas/${areaId}`, payload);
+  return data;
+}
+
+/**
+ * Deactivate an operational area via POST /api/areas/{area_id}/deactivate (Admin only).
+ * @param {number|string} areaId
+ * @returns {Promise<object>}
+ */
+export async function deactivateArea(areaId) {
+  const { data } = await apiClient.post(`/api/areas/${areaId}/deactivate`);
+  return data;
+}

@@ -15,6 +15,7 @@ import VaccinationsDueView from '@/views/vaccinations/VaccinationsDueView.vue';
 import AreasDirectoryView from '@/views/areas/AreasDirectoryView.vue';
 import ProfileView from '@/views/profile/ProfileView.vue';
 import AdminUsersView from '@/views/admin/AdminUsersView.vue';
+import AdminAreasView from '@/views/admin/AdminAreasView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
 const routes = [
@@ -102,12 +103,11 @@ const routes = [
       {
         path: 'admin/areas',
         name: 'admin-areas',
-        component: TempRoutePlaceholderView,
+        component: AdminAreasView,
         meta: {
           requiresAuth: true,
           requiresAdmin: true,
           titleKey: 'nav.areaSetup',
-          readyInStep: 'P13',
         },
       },
       {

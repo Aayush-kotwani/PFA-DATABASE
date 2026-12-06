@@ -481,5 +481,32 @@
     "resetSuccess": "{name} का पासवर्ड रीसेट हो गया। सक्रिय सत्र रद्द कर दिए गए।",
     "emptyTitle": "कोई उपयोगकर्ता नहीं मिला",
     "emptyDesc": "अभी तक कोई स्टाफ खाता पंजीकृत नहीं है।"
+  },
+  "adminAreas": {
+    "title": "क्षेत्र सेटअप और रंग",
+    "subtitle": "परिचालन क्षेत्र, शॉर्ट कोड, अद्वितीय रंग टैग और फीडर संपर्क कॉन्फ़िगर करें।",
+    "addArea": "क्षेत्र जोड़ें",
+    "editArea": "क्षेत्र संपादित करें",
+    "deactivate": "निष्क्रिय करें",
+    "deactivateTitle": "क्षेत्र निष्क्रिय करें",
+    "deactivateMessage": "{name} ({code}) को निष्क्रिय करें? यह नए डॉग पंजीकरण में दिखाई नहीं देगा, जबकि मौजूदा डॉग रिकॉर्ड सुरक्षित रहेंगे।",
+    "nameLabel": "क्षेत्र का नाम",
+    "shortCodeLabel": "शॉर्ट कोड",
+    "wardNoLabel": "वार्ड नंबर",
+    "colorNameLabel": "रंग का नाम",
+    "colorPickerLabel": "रंग चुनें",
+    "colorHexLabel": "रंग हेक्स (#RRGGBB)",
+    "previewLabel": "चिप पूर्वावलोकन",
+    "previewPlaceholder": "क्षेत्र का नाम",
+    "landmarkLabel": "मुख्य लैंडमार्क (वैकल्पिक)",
+    "feederNameLabel": "फीडर / संपर्क नाम (वैकल्पिक)",
+    "feederPhoneLabel": "फीडर फ़ोन (वैकल्पिक)",
+    "activeLabel": "क्षेत्र सक्रिय है",
+    "shortCodeLockedNote": "शॉर्ट कोड लॉक है क्योंकि इस क्षेत्र में {count} डॉग पहले ही कोड किए जा चुके हैं।",
+    "createSubmit": "क्षेत्र बनाएं",
+    "saveChanges": "परिवर्तन सहेजें",
+    "createSuccess": "क्षेत्र {name} बनाया गया।",
+    "updateSuccess": "क्षेत्र {name} अपडेट किया गया।",
+    "deactivateSuccess": "क्षेत्र {name} निष्क्रिय किया गया।"
   }
 }

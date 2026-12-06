@@ -481,5 +481,32 @@
     "resetSuccess": "Password reset for {name}. Active sessions revoked.",
     "emptyTitle": "No users found",
     "emptyDesc": "No staff accounts are registered yet."
+  },
+  "adminAreas": {
+    "title": "Area Setup & Colours",
+    "subtitle": "Configure operational zones, short codes, unique colour tags, and feeder contacts.",
+    "addArea": "Add Area",
+    "editArea": "Edit Area",
+    "deactivate": "Deactivate",
+    "deactivateTitle": "Deactivate Area",
+    "deactivateMessage": "Deactivate {name} ({code})? It will no longer appear for new dog registrations, while existing dog records stay intact.",
+    "nameLabel": "Area Name",
+    "shortCodeLabel": "Short Code",
+    "wardNoLabel": "Ward Number",
+    "colorNameLabel": "Colour Name",
+    "colorPickerLabel": "Pick Colour",
+    "colorHexLabel": "Colour Hex (#RRGGBB)",
+    "previewLabel": "Chip Preview",
+    "previewPlaceholder": "Area Name",
+    "landmarkLabel": "Key Landmark (optional)",
+    "feederNameLabel": "Feeder / Contact Name (optional)",
+    "feederPhoneLabel": "Feeder Phone (optional)",
+    "activeLabel": "Area is active",
+    "shortCodeLockedNote": "Short code is locked because {count} dog(s) have already been coded in this area.",
+    "createSubmit": "Create Area",
+    "saveChanges": "Save Changes",
+    "createSuccess": "Area {name} created.",
+    "updateSuccess": "Area {name} updated.",
+    "deactivateSuccess": "Area {name} deactivated."
   }
 }
