@@ -208,7 +208,7 @@ pfa new db app/
 - [x] **P10**: Area Directory (`/areas`) — read-only cards/table with area colour + name + unit tests.
 - [x] **P11**: My Profile (`/profile`) — user info + change password (`token_version` revocation notice) + unit tests.
   - *Note*: Appearance settings (3 colour presets) on My Profile.
-- [ ] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
+- [x] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
 - [ ] **P13**: Admin — Area Setup & Colours (`/admin/areas`) — create, edit, colour picker, 409 duplicate handling, deactivate + unit tests.
 - [ ] **P14**: Admin — Audit Log (`/admin/audit`) — filters, paginated diff viewer + unit tests.
 - [ ] **P15**: Admin — Reports & Exports (`/admin/reports`) — Excel workbook + Analytics CSV/JSON (anonymized default) + unit tests.

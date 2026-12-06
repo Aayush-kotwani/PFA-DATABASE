@@ -14,6 +14,7 @@ import DogTagPrintView from '@/views/dogs/DogTagPrintView.vue';
 import VaccinationsDueView from '@/views/vaccinations/VaccinationsDueView.vue';
 import AreasDirectoryView from '@/views/areas/AreasDirectoryView.vue';
 import ProfileView from '@/views/profile/ProfileView.vue';
+import AdminUsersView from '@/views/admin/AdminUsersView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
 const routes = [
@@ -91,12 +92,11 @@ const routes = [
       {
         path: 'admin/users',
         name: 'admin-users',
-        component: TempRoutePlaceholderView,
+        component: AdminUsersView,
         meta: {
           requiresAuth: true,
           requiresAdmin: true,
           titleKey: 'nav.users',
-          readyInStep: 'P12',
         },
       },
       {
