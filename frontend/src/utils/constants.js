@@ -27,6 +27,17 @@ export const USER_ROLES = ['admin', 'volunteer'];
 
 export const AUDIT_ACTIONS = ['create', 'update', 'delete', 'export'];
 
+export const AUDIT_TABLE_NAMES = [
+  'dogs',
+  'cases',
+  'vaccinations',
+  'dog_photos',
+  'areas',
+  'users',
+  'export_excel',
+  'analytics_export',
+];
+
 export const ANALYTICS_FORMATS = ['csv', 'json'];
 
 export const THEME_PRESETS = [

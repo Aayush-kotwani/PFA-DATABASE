@@ -16,6 +16,7 @@ import AreasDirectoryView from '@/views/areas/AreasDirectoryView.vue';
 import ProfileView from '@/views/profile/ProfileView.vue';
 import AdminUsersView from '@/views/admin/AdminUsersView.vue';
 import AdminAreasView from '@/views/admin/AdminAreasView.vue';
+import AdminAuditView from '@/views/admin/AdminAuditView.vue';
 import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
 
 const routes = [
@@ -113,12 +114,11 @@ const routes = [
       {
         path: 'admin/audit',
         name: 'admin-audit',
-        component: TempRoutePlaceholderView,
+        component: AdminAuditView,
         meta: {
           requiresAuth: true,
           requiresAdmin: true,
           titleKey: 'nav.auditLog',
-          readyInStep: 'P14',
         },
       },
       {
