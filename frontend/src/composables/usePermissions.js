@@ -30,6 +30,7 @@ export function usePermissions() {
     canManageUsers,
     canManageAreas,
     canViewAuditLogs,
+    canExport: canExportData,
     canExportData,
   };
 }

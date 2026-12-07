@@ -17,7 +17,7 @@ import ProfileView from '@/views/profile/ProfileView.vue';
 import AdminUsersView from '@/views/admin/AdminUsersView.vue';
 import AdminAreasView from '@/views/admin/AdminAreasView.vue';
 import AdminAuditView from '@/views/admin/AdminAuditView.vue';
-import TempRoutePlaceholderView from '@/views/TempRoutePlaceholderView.vue';
+import AdminReportsView from '@/views/admin/AdminReportsView.vue';
 
 const routes = [
   {
@@ -124,12 +124,11 @@ const routes = [
       {
         path: 'admin/reports',
         name: 'admin-reports',
-        component: TempRoutePlaceholderView,
+        component: AdminReportsView,
         meta: {
           requiresAuth: true,
           requiresAdmin: true,
           titleKey: 'nav.reports',
-          readyInStep: 'P15',
         },
       },
     ],

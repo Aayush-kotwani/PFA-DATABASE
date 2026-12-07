@@ -28,7 +28,15 @@ export function createApiClient({ routerRef = null } = {}) {
 
   client.interceptors.response.use(
     (response) => response,
-    (error) => {
+    async (error) => {
+      if (error?.response?.data && typeof error.response.data.text === 'function') {
+        try {
+          const text = await error.response.data.text();
+          error.response.data = JSON.parse(text);
+        } catch {
+          // Keep original data when non-JSON blob fails
+        }
+      }
       const normalized = normalizeApiError(error);
       const auth = useAuthStore();
       const ui = useUiStore();

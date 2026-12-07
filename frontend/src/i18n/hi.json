@@ -540,5 +540,28 @@
     "flagFalse": "नहीं",
     "emptyTitle": "कोई ऑडिट घटना नहीं मिली",
     "emptyDesc": "वर्तमान फ़िल्टर से कोई ऑडिट प्रविष्टि मेल नहीं खाती।"
+  },
+  "adminReports": {
+    "title": "रिपोर्ट और एक्सपोर्ट",
+    "subtitle": "रिपोर्टिंग और शोध के लिए आधिकारिक Excel कार्यपुस्तिकाएँ और एनालिटिक्स डेटासेट डाउनलोड करें।",
+    "liveTotalDogs": "डेटाबेस में {count} सक्रिय डॉग",
+    "excelTitle": "पूर्ण डेटाबेस Excel कार्यपुस्तिका (.xlsx)",
+    "excelDesc": "तीन कार्यपत्रक (Dogs, Cases, Vaccinations) फ़ॉर्मूला-इंजेक्शन सुरक्षा के साथ एक्सपोर्ट करता है।",
+    "excelPiiNotice": "आधिकारिक NGO रिकॉर्ड के लिए guardian_phone शामिल है।",
+    "downloadExcel": "Excel कार्यपुस्तिका डाउनलोड करें",
+    "downloadingExcel": "Excel कार्यपुस्तिका तैयार की जा रही है...",
+    "excelSuccess": "{filename} डाउनलोड हो गया।",
+    "analyticsTitle": "एनालिटिक्स और शोध फ्लैट एक्सपोर्ट",
+    "analyticsDesc": "प्रत्येक सक्रिय डॉग के लिए क्षेत्र, नवीनतम केस और टीकाकरण संख्या सहित एक फ्लैट पंक्ति एक्सपोर्ट करता है।",
+    "formatLabel": "एक्सपोर्ट फ़ॉर्मेट",
+    "formatCsv": "CSV (स्ट्रीम किया गया)",
+    "formatJson": "JSON",
+    "includePersonalLabel": "व्यक्तिगत डेटा (PII) शामिल करें",
+    "personalOffNote": "गोपनीयता डिफ़ॉल्ट (बंद): guardian_name, guardian_phone, capture_address, latitude, longitude और maps_url पूरी तरह से बाहर रखे गए हैं।",
+    "personalOnNote": "व्यक्तिगत डेटा शामिल है: अभिभावक संपर्क विवरण और सटीक GPS निर्देशांक एक्सपोर्ट किए जाएंगे।",
+    "downloadAnalytics": "एनालिटिक्स एक्सपोर्ट डाउनलोड करें",
+    "downloadingAnalytics": "एनालिटिक्स एक्सपोर्ट तैयार किया जा रहा है...",
+    "analyticsSuccess": "{filename} डाउनलोड हो गया।",
+    "rateLimitWait": "एक्सपोर्ट दर सीमा समाप्त हो गई। {seconds} सेकंड में पुनः प्रयास करें।"
   }
 }

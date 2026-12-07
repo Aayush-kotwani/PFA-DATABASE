@@ -540,5 +540,28 @@
     "flagFalse": "No",
     "emptyTitle": "No audit events found",
     "emptyDesc": "No audit trail entries match the current filters."
+  },
+  "adminReports": {
+    "title": "Reports & Exports",
+    "subtitle": "Download official Excel workbooks and flat analytics datasets for reporting and research.",
+    "liveTotalDogs": "{count} active dogs in database",
+    "excelTitle": "Full Database Excel Workbook (.xlsx)",
+    "excelDesc": "Exports three worksheets (Dogs, Cases, Vaccinations) with formula-injection protection.",
+    "excelPiiNotice": "Includes guardian_phone for official NGO record-keeping.",
+    "downloadExcel": "Download Excel Workbook",
+    "downloadingExcel": "Preparing Excel workbook...",
+    "excelSuccess": "Downloaded {filename}.",
+    "analyticsTitle": "Analytics & Research Flat Export",
+    "analyticsDesc": "Exports one flat row per active dog joined with area, latest case, and vaccination count.",
+    "formatLabel": "Export Format",
+    "formatCsv": "CSV (Streamed)",
+    "formatJson": "JSON",
+    "includePersonalLabel": "Include Personal Data (PII)",
+    "personalOffNote": "Privacy default (OFF): guardian_name, guardian_phone, capture_address, latitude, longitude, and maps_url are completely omitted.",
+    "personalOnNote": "Personal data included: guardian contact details and exact GPS coordinates will be exported.",
+    "downloadAnalytics": "Download Analytics Export",
+    "downloadingAnalytics": "Generating analytics export...",
+    "analyticsSuccess": "Downloaded {filename}.",
+    "rateLimitWait": "Export rate limit reached. Try again in {seconds}s."
   }
 }

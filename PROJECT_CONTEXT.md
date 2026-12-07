@@ -211,7 +211,7 @@ pfa new db app/
 - [x] **P12**: Admin — User Management (`/admin/users`) — list, create, edit, deactivate, reset password + unit tests.
 - [x] **P13**: Admin — Area Setup & Colours (`/admin/areas`) — create, edit, colour picker (with auto-generated `short_code` from area name and HSL intensity-aware `color_name` from picked `#RRGGBB`), `short_code` lock when `last_dog_number > 0`, 409 duplicate handling, deactivate + unit tests.
 - [x] **P14**: Admin — Audit Log (`/admin/audit`) — filters, paginated diff viewer + unit tests.
-- [ ] **P15**: Admin — Reports & Exports (`/admin/reports`) — Excel workbook + Analytics CSV/JSON (anonymized default) + unit tests.
+- [x] **P15**: Admin — Reports & Exports (`/admin/reports`) — Excel workbook + Analytics CSV/JSON (anonymized default) + unit tests.
 - [ ] **P16**: Polish — complete Hindi (`hi.json`) translations, PWA install/caching, offline drafts, WCAG AA accessibility & performance pass + unit tests.
   - *Note*: Verify contrast for all theme and preset combinations and respect `prefers-reduced-motion`.
 - [ ] **P17**: Security & E2E Tests — frontend security audit (no `v-html`, CSP, logout cleanup), full Vitest suite, Playwright E2E tests (login, add dog, add case, vaccination, role restrictions).
