@@ -68,6 +68,7 @@ def get_public_dog_info(public_token: str) -> dict[str, Any]:
             "drop_date": c.drop_date,
             "procedure": c.procedure,
             "surgery_outcome": c.surgery_outcome,
+            "case_issue": c.case_issue,
         }
         for c in case_rows
     ]
@@ -105,6 +106,7 @@ def get_public_dog_info(public_token: str) -> dict[str, Any]:
 
     return {
         "dog_code": dog.dog_code,
+        "dog_name": dog.dog_name,
         "status": dog.status,
         "area_name": dog.area.name,
         "area_color_name": dog.area.color_name,

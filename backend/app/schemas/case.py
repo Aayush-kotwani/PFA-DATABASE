@@ -24,6 +24,7 @@ class CaseOutSchema(Schema):
     pickup_date = Date(required=True, metadata={"example": "2026-11-20"})
     pickup_location = String(allow_none=True, metadata={"example": "Clock Tower Gate"})
     picked_by = String(allow_none=True, metadata={"example": "NGO Volunteer"})
+    case_issue = String(allow_none=True)
 
     surgery_date = Date(allow_none=True, metadata={"example": "2026-11-21"})
     procedure = String(allow_none=True, metadata={"example": "Ovariohysterectomy (Spay)"})
@@ -62,6 +63,7 @@ class CaseCreateInSchema(Schema):
     pickup_date = Date(required=True, metadata={"example": "2026-11-20"})
     pickup_location = String(required=False, allow_none=True, validate=Length(max=200))
     picked_by = String(required=False, allow_none=True, validate=Length(max=100))
+    case_issue = String(required=False, allow_none=True)
 
     surgery_date = Date(required=False, allow_none=True)
     procedure = String(required=False, allow_none=True, validate=Length(max=100))
@@ -86,6 +88,7 @@ class CaseUpdateInSchema(Schema):
     pickup_date = Date(required=False)
     pickup_location = String(required=False, allow_none=True, validate=Length(max=200))
     picked_by = String(required=False, allow_none=True, validate=Length(max=100))
+    case_issue = String(required=False, allow_none=True)
 
     surgery_date = Date(required=False, allow_none=True)
     procedure = String(required=False, allow_none=True, validate=Length(max=100))

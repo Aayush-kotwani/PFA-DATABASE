@@ -21,6 +21,7 @@ class Dog(db.Model, TimestampMixin, SoftDeleteMixin):
 
     id = db.Column(Integer, primary_key=True)
     dog_code = db.Column(String(30), nullable=False, unique=True, index=True)
+    dog_name = db.Column(String(100), nullable=True)
     public_token = db.Column(String(64), nullable=False, unique=True, index=True)
     area_id = db.Column(Integer, ForeignKey("areas.id"), nullable=False, index=True)
 

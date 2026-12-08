@@ -27,12 +27,14 @@ class PublicCaseSchema(Schema):
     drop_date = Date(allow_none=True)
     procedure = String(allow_none=True)
     surgery_outcome = String(allow_none=True)
+    case_issue = String(allow_none=True)
 
 
 class PublicDogOutSchema(Schema):
     """Full collar-QR dog dossier returned when ENABLE_PUBLIC_ENDPOINT is enabled."""
 
     dog_code = String(required=True, metadata={"example": "CTR-0001"})
+    dog_name = String(allow_none=True, metadata={"example": "Sheru"})
     status = String(required=True, metadata={"example": "released"})
     area_name = String(required=True, metadata={"example": "Central Zone - Ward 1"})
     area_color_name = String(required=True, metadata={"example": "Teal"})

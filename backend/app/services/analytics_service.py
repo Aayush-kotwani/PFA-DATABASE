@@ -16,12 +16,13 @@ from app.models.vaccination import Vaccination
 from app.utils.export_sanitize import sanitize_export_cell
 
 BASE_COLUMNS = [
-    "dog_id", "dog_code", "area_name", "area_short_code", "ward_no",
+    "dog_id", "dog_code", "dog_name", "area_name", "area_short_code", "ward_no",
     "area_color_name", "sex", "approx_age", "age_group", "weight_kg",
     "body_condition", "is_pregnant", "ear_notch_done", "status", "landmark",
     "created_at", "latest_pickup_date", "latest_surgery_date",
-    "latest_procedure", "latest_surgery_outcome", "latest_complication_type",
-    "latest_recovery_days", "latest_drop_date", "sterilized", "vaccination_count",
+    "latest_procedure", "latest_case_issue", "latest_surgery_outcome",
+    "latest_complication_type", "latest_recovery_days", "latest_drop_date",
+    "sterilized", "vaccination_count",
 ]
 
 PERSONAL_COLUMNS = [
@@ -79,6 +80,7 @@ def build_analytics_rows(
         row: dict[str, Any] = {
             "dog_id": dog.id,
             "dog_code": dog.dog_code,
+            "dog_name": dog.dog_name,
             "area_name": dog.area.name,
             "area_short_code": dog.area.short_code,
             "ward_no": dog.area.ward_no,
@@ -96,6 +98,7 @@ def build_analytics_rows(
             "latest_pickup_date": _serialize_val(latest.pickup_date) if latest else None,
             "latest_surgery_date": _serialize_val(latest.surgery_date) if latest else None,
             "latest_procedure": latest.procedure if latest else None,
+            "latest_case_issue": latest.case_issue if latest else None,
             "latest_surgery_outcome": latest.surgery_outcome if latest else None,
             "latest_complication_type": latest.complication_type if latest else None,
             "latest_recovery_days": latest.recovery_days if latest else None,

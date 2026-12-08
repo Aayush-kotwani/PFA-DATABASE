@@ -110,6 +110,7 @@ def create_case(dog_id: int, data: dict[str, Any], actor: User) -> Case:
         pickup_date=data["pickup_date"],
         pickup_location=data.get("pickup_location"),
         picked_by=data.get("picked_by"),
+        case_issue=data.get("case_issue"),
         surgery_date=data.get("surgery_date"),
         procedure=data.get("procedure"),
         surgeon_name=data.get("surgeon_name"),
@@ -174,7 +175,7 @@ def update_case(
             payload["recovery_days"] = (effective_drop - effective_surgery).days
 
     editable_fields = [
-        "pickup_date", "pickup_location", "picked_by",
+        "pickup_date", "pickup_location", "picked_by", "case_issue",
         "surgery_date", "procedure", "surgeon_name",
         "surgery_outcome", "complication_type", "recovery_days",
         "pre_op_notes", "post_op_notes", "prescription_details", "complications",
