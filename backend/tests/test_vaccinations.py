@@ -46,7 +46,11 @@ def test_vaccination_lifecycle_and_due_endpoint(app, client):
 
     try:
         # Create test dog and linked case
-        dog_res = client.post("/api/dogs", json={"area_id": area_id, "sex": "male"}, headers=vol_headers)
+        dog_res = client.post(
+            "/api/dogs",
+            json={"area_id": area_id, "sex": "male", "landmark": "Vax Test Gate"},
+            headers=vol_headers,
+        )
         assert dog_res.status_code == 201
         dog_data = dog_res.get_json()
         dog_id = dog_data["id"]

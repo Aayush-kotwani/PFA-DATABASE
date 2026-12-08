@@ -456,6 +456,12 @@
       "CaseCreateInSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "maxLength": 100,
             "type": [
@@ -619,6 +625,12 @@
       "CaseOutSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "type": [
               "string",
@@ -765,6 +777,12 @@
       "CaseOutSchema1": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "type": [
               "string",
@@ -911,6 +929,12 @@
       "CaseUpdateInSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "maxLength": 100,
             "type": [
@@ -1184,6 +1208,13 @@
               "null"
             ]
           },
+          "dog_name": {
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "default": false,
             "type": "boolean"
@@ -1210,10 +1241,8 @@
           },
           "landmark": {
             "maxLength": 200,
-            "type": [
-              "string",
-              "null"
-            ]
+            "minLength": 1,
+            "type": "string"
           },
           "latitude": {
             "maximum": 90.0,
@@ -1244,7 +1273,6 @@
             ]
           },
           "sex": {
-            "default": "unknown",
             "enum": [
               "male",
               "female",
@@ -1281,7 +1309,9 @@
           }
         },
         "required": [
-          "area_id"
+          "area_id",
+          "landmark",
+          "sex"
         ],
         "type": "object"
       },
@@ -1383,6 +1413,13 @@
           "dog_code": {
             "example": "CTR-0001",
             "type": "string"
+          },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ear_notch_done": {
             "example": false,
@@ -1560,6 +1597,13 @@
             "example": "CTR-0001",
             "type": "string"
           },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "example": false,
             "type": "boolean"
@@ -1728,6 +1772,13 @@
               "null"
             ]
           },
+          "dog_name": {
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "type": "boolean"
           },
@@ -1753,10 +1804,8 @@
           },
           "landmark": {
             "maxLength": 200,
-            "type": [
-              "string",
-              "null"
-            ]
+            "minLength": 1,
+            "type": "string"
           },
           "latitude": {
             "maximum": 90.0,
@@ -2229,6 +2278,12 @@
       "PublicCaseSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "drop_date": {
             "format": "date",
             "type": [
@@ -2319,6 +2374,13 @@
           "dog_code": {
             "example": "CTR-0001",
             "type": "string"
+          },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ear_notch_done": {
             "type": "boolean"
@@ -3879,7 +3941,7 @@
             }
           },
           {
-            "description": "Search dog_code, guardian_name, or landmark",
+            "description": "Search dog_code, dog_name, guardian_name, or landmark",
             "in": "query",
             "name": "search",
             "required": false,

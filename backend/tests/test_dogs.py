@@ -46,6 +46,7 @@ def test_dog_lifecycle_and_phone_hiding(app, client):
         # 1. Volunteer creates a dog with ALL fields including guardian_phone
         payload = {
             "area_id": area_id,
+            "dog_name": "Sheru",
             "sex": "female",
             "approx_age": "2 years",
             "age_group": "adult",
@@ -70,8 +71,9 @@ def test_dog_lifecycle_and_phone_hiding(app, client):
         dog_data = create_res.get_json()
         dog_id = dog_data["id"]
 
-        # Verify dog_code, area summary, maps_url, rounded GPS, and phone stripped for volunteer
+        # Verify dog_code, dog_name, area summary, maps_url, rounded GPS, and phone stripped for volunteer
         assert dog_data["dog_code"] == f"CTR-{orig_counter + 1:04d}"
+        assert dog_data["dog_name"] == "Sheru"
         assert dog_data["area"]["name"] == "Central Zone - Ward 1"
         assert dog_data["area"]["color_hex"] == "#0D9488"
         assert dog_data["latitude"] == 19.076
@@ -180,10 +182,15 @@ def test_dog_validation_and_area_errors(app, client):
     """Invalid GPS ranges return 422; inactive or missing area returns 400/404."""
     headers = _admin_headers(client)
 
+    # Missing landmark or sex returns 422
+    res_missing_fields = client.post("/api/dogs", json={"area_id": 1}, headers=headers)
+    assert res_missing_fields.status_code == 422
+    assert res_missing_fields.get_json()["error"]["code"] == "VALIDATION_ERROR"
+
     # Invalid latitude (>90)
     res_lat = client.post(
         "/api/dogs",
-        json={"area_id": 1, "latitude": 95.0, "longitude": 72.0},
+        json={"area_id": 1, "sex": "unknown", "landmark": "Test Gate", "latitude": 95.0, "longitude": 72.0},
         headers=headers,
     )
     assert res_lat.status_code == 422
@@ -192,14 +199,18 @@ def test_dog_validation_and_area_errors(app, client):
     # Invalid longitude (<-180)
     res_lng = client.post(
         "/api/dogs",
-        json={"area_id": 1, "latitude": 19.0, "longitude": -190.0},
+        json={"area_id": 1, "sex": "unknown", "landmark": "Test Gate", "latitude": 19.0, "longitude": -190.0},
         headers=headers,
     )
     assert res_lng.status_code == 422
     assert res_lng.get_json()["error"]["code"] == "VALIDATION_ERROR"
 
     # Non-existent area
-    res_missing = client.post("/api/dogs", json={"area_id": 99999}, headers=headers)
+    res_missing = client.post(
+        "/api/dogs",
+        json={"area_id": 99999, "sex": "unknown", "landmark": "Test Gate"},
+        headers=headers,
+    )
     assert res_missing.status_code == 404
     assert res_missing.get_json()["error"]["code"] == "NOT_FOUND"
 
@@ -219,7 +230,11 @@ def test_dog_validation_and_area_errors(app, client):
         inactive_id = inactive_area.id
 
     try:
-        res_inactive = client.post("/api/dogs", json={"area_id": inactive_id}, headers=headers)
+        res_inactive = client.post(
+            "/api/dogs",
+            json={"area_id": inactive_id, "sex": "unknown", "landmark": "Test Gate"},
+            headers=headers,
+        )
         assert res_inactive.status_code == 400
         assert res_inactive.get_json()["error"]["code"] == "BAD_REQUEST"
     finally:

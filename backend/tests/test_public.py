@@ -58,6 +58,7 @@ def test_qr_png_and_public_dog_endpoint(app, client):
             "/api/dogs",
             json={
                 "area_id": area_id,
+                "dog_name": "Sheru",
                 "sex": "female",
                 "guardian_name": "Secret Guardian",
                 "guardian_phone": "+91-99999-88888",
@@ -110,6 +111,7 @@ def test_qr_png_and_public_dog_endpoint(app, client):
             json={
                 "pickup_date": (today - timedelta(days=2)).isoformat(),
                 "surgery_date": (today - timedelta(days=1)).isoformat(),
+                "case_issue": "Limping on right hind leg",
                 "pre_op_notes": "Secret pre-op notes",
             },
             headers=vol_headers,
@@ -139,6 +141,8 @@ def test_qr_png_and_public_dog_endpoint(app, client):
         pub_data = pub_res.get_json()
 
         assert pub_data["dog_code"] == dog_code
+        assert pub_data["dog_name"] == "Sheru"
+        assert pub_data["cases"][0]["case_issue"] == "Limping on right hind leg"
         assert pub_data["area_name"] == "Central Zone - Ward 1"
         assert pub_data["area_color_hex"] == "#0D9488"
         assert f"/media/{storage_key}" in pub_data["primary_photo_url"]
