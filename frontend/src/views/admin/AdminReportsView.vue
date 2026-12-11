@@ -103,10 +103,10 @@ async function onDownloadAnalytics() {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <header class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <div class="space-y-1">
-        <h1 class="m-0 text-2xl font-bold text-[var(--color-text-primary)]">
+  <div class="space-y-6">
+    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-2">
+        <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
           {{ t('adminReports.title') }}
         </h1>
         <p class="m-0 text-sm text-[var(--color-text-muted)]">

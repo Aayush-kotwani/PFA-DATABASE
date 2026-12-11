@@ -219,4 +219,33 @@ describe('P12 userSchema & AdminUsersView (/admin/users)', () => {
     expect(errSpy).toHaveBeenCalledTimes(2);
     expect(errWrapper.find('[data-testid="users-empty"]').exists()).toBe(true);
   });
+
+  it('filters users client-side by name, email, or role and clears search from empty state', async () => {
+    const auth = useAuthStore();
+    auth.setAuth('tok-adm', { id: 1, name: 'Chief Admin', role: 'admin' });
+
+    vi.spyOn(usersApi, 'getUsers').mockResolvedValue(SAMPLE_USERS);
+
+    const { wrapper } = await mountAdminUsers();
+    await flushPromises();
+
+    const searchInput = wrapper.find('[data-testid="users-search-input"]');
+    expect(searchInput.exists()).toBe(true);
+
+    // Filter by email
+    await searchInput.setValue('field@example.org');
+    expect(wrapper.find('[data-testid="user-row-1"]').exists()).toBe(false);
+    expect(wrapper.find('[data-testid="user-row-2"]').exists()).toBe(true);
+
+    // Clear via X button
+    await wrapper.find('[data-testid="users-clear-search-btn"]').trigger('click');
+    expect(wrapper.find('[data-testid="user-row-1"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="user-row-2"]').exists()).toBe(true);
+
+    // No matches -> EmptyState with Clear search button
+    await searchInput.setValue('nonexistent-user');
+    expect(wrapper.find('[data-testid="users-search-empty"]').exists()).toBe(true);
+    await wrapper.find('[data-testid="users-empty-clear-btn"]').trigger('click');
+    expect(wrapper.find('[data-testid="user-row-1"]').exists()).toBe(true);
+  });
 });

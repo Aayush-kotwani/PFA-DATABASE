@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
+import { Camera, ClipboardList, QrCode, Stethoscope, Syringe } from 'lucide-vue-next';
 import { deleteDog } from '@/api/dogs';
 import { createCase, updateCase, deleteCase } from '@/api/cases';
 import { createVaccination, updateVaccination, deleteVaccination } from '@/api/vaccinations';
@@ -257,7 +258,7 @@ function promptRotateQr() {
           :data-testid="`tab-${tab}`"
           :aria-selected="activeTab === tab"
           :tabindex="activeTab === tab ? 0 : -1"
-          class="min-h-[44px] px-4 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors"
+          class="inline-flex items-center gap-2 min-h-[48px] px-4 text-sm lg:text-base font-semibold whitespace-nowrap border-b-2 transition-colors"
           :class="
             activeTab === tab
               ? 'border-[var(--color-primary)] text-[var(--color-primary)]'
@@ -266,11 +267,22 @@ function promptRotateQr() {
           @click="activeTab = tab"
           @keydown="onTabKeydown($event, idx)"
         >
-          {{ t(`dogProfile.tabs.${tab}`) }}
+          <ClipboardList v-if="tab === 'overview'" class="w-5 h-5" aria-hidden="true" />
+          <Stethoscope v-else-if="tab === 'cases'" class="w-5 h-5" aria-hidden="true" />
+          <Syringe v-else-if="tab === 'vaccinations'" class="w-5 h-5" aria-hidden="true" />
+          <Camera v-else-if="tab === 'photos'" class="w-5 h-5" aria-hidden="true" />
+          <QrCode v-else class="w-5 h-5" aria-hidden="true" />
+          <span>{{ t(`dogProfile.tabs.${tab}`) }}</span>
         </button>
       </div>
 
-      <DogOverviewTab v-if="activeTab === 'overview'" :dog="dog" />
+      <DogOverviewTab
+        v-if="activeTab === 'overview'"
+        :dog="dog"
+        :cases="casesList"
+        :vaccinations="vaccinations"
+        @open-tab="activeTab = $event"
+      />
 
       <DogCasesTab
         v-else-if="activeTab === 'cases'"

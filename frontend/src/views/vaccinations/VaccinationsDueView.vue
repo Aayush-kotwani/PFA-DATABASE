@@ -89,24 +89,24 @@ async function handleRecordSubmit(payload) {
 </script>
 
 <template>
-  <div class="space-y-5 min-w-0">
+  <div class="space-y-6 min-w-0">
     <!-- Header & Lookahead Window -->
     <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h1 class="m-0 text-xl sm:text-2xl font-bold text-[var(--color-ink-dark)]">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-ink-dark)]">
             {{ t('vaccinationsDue.title') }}
           </h1>
           <span
             v-if="asOf"
             data-testid="due-as-of"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)] tabular-nums"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-4 py-2 text-sm sm:text-base font-medium text-[var(--color-text-secondary)] tabular-nums"
           >
-            <Calendar class="w-3.5 h-3.5" aria-hidden="true" />
+            <Calendar class="w-5 h-5" aria-hidden="true" />
             <span>{{ t('vaccinationsDue.asOf', { date: asOf }) }}</span>
           </span>
         </div>
-        <p class="m-0 text-sm text-[var(--color-text-muted)]">
+        <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
           {{ t('vaccinationsDue.subtitle') }}
         </p>
       </div>
@@ -115,7 +115,7 @@ async function handleRecordSubmit(payload) {
       <div
         role="group"
         :aria-label="t('vaccinationsDue.windowLabel')"
-        class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1"
+        class="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1.5"
       >
         <button
           v-for="d in DUE_DAY_WINDOWS"
@@ -123,7 +123,7 @@ async function handleRecordSubmit(payload) {
           type="button"
           :data-testid="`days-btn-${d}`"
           :aria-pressed="days === d"
-          class="min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold transition-colors"
+          class="min-h-[50px] min-w-[50px] px-5 rounded-xl text-sm sm:text-base font-semibold transition-colors"
           :class="
             days === d
               ? 'bg-[var(--color-primary)] text-white shadow-[var(--shadow-xs)]'

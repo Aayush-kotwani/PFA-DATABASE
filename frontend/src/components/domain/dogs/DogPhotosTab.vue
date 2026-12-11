@@ -29,17 +29,18 @@ function onImageError(photoId) {
 <template>
   <div data-testid="dog-photos-tab" class="space-y-4">
     <div class="flex items-center justify-between gap-3 flex-wrap">
-      <span data-testid="photo-count-badge" class="text-xs font-semibold text-[var(--color-text-muted)]">
+      <span data-testid="photo-count-badge" class="text-sm font-semibold text-[var(--color-text-muted)]">
         {{ photos.length }} / {{ MAX_PHOTOS_PER_DOG }}
       </span>
 
       <AppButton
         data-testid="add-photo-btn"
         variant="primary"
+        class="min-h-[48px] px-4 text-sm lg:text-base"
         :disabled="photos.length >= MAX_PHOTOS_PER_DOG"
         @click="emit('add')"
       >
-        <Plus class="w-4 h-4" aria-hidden="true" />
+        <Plus class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('dogProfile.addPhoto') }}</span>
       </AppButton>
     </div>

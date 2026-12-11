@@ -24,6 +24,7 @@ const emptyForm = () => ({
   pickup_date: new Date().toISOString().slice(0, 10),
   pickup_location: '',
   picked_by: '',
+  case_issue: '',
   surgery_date: '',
   procedure: '',
   surgeon_name: '',
@@ -163,6 +164,20 @@ function handleSubmit() {
               </label>
               <input id="case-surgeon" v-model="form.surgeon_name" type="text" maxlength="100" class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" />
             </div>
+          </div>
+
+          <div>
+            <label for="case-issue" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
+              {{ t('dogProfile.caseIssue') }}
+            </label>
+            <textarea
+              id="case-issue"
+              v-model="form.case_issue"
+              data-testid="case-issue-input"
+              rows="2"
+              :placeholder="t('dogProfile.caseIssuePlaceholder')"
+              class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
+            />
           </div>
 
           <div>

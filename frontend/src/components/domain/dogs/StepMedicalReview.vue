@@ -22,7 +22,7 @@ const areaName = computed(() => {
     <div>
       <label
         for="dog-medical-cond"
-        class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+        class="block text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] mb-1"
       >
         {{ t('addDog.medicalConditions') }}
       </label>
@@ -30,7 +30,7 @@ const areaName = computed(() => {
         id="dog-medical-cond"
         rows="2"
         :value="form.medical_conditions"
-        class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+        class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
         @input="emit('update-field', 'medical_conditions', $event.target.value)"
       />
     </div>
@@ -38,7 +38,7 @@ const areaName = computed(() => {
     <div>
       <label
         for="dog-medical-hist"
-        class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+        class="block text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] mb-1"
       >
         {{ t('addDog.medicalHistory') }}
       </label>
@@ -46,16 +46,16 @@ const areaName = computed(() => {
         id="dog-medical-hist"
         rows="2"
         :value="form.medical_history"
-        class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+        class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
         @input="emit('update-field', 'medical_history', $event.target.value)"
       />
     </div>
 
-    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-4 space-y-2">
-      <h3 class="m-0 text-sm font-semibold text-[var(--color-text-primary)]">
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-4 space-y-2.5">
+      <h3 class="m-0 text-base lg:text-lg font-bold text-[var(--color-text-primary)]">
         {{ t('addDog.reviewTitle') }}
       </h3>
-      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs m-0">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-sm m-0">
         <div>
           <dt class="text-[var(--color-text-muted)]">{{ t('dogs.areaLabel') }}</dt>
           <dd class="m-0 font-medium text-[var(--color-text-primary)]">{{ areaName }}</dd>
@@ -66,10 +66,14 @@ const areaName = computed(() => {
             {{ t(`status.${form.status}`) }}
           </dd>
         </div>
+        <div v-if="form.dog_name">
+          <dt class="text-[var(--color-text-muted)]">{{ t('addDog.dogName') }}</dt>
+          <dd class="m-0 font-medium text-[var(--color-text-primary)]">{{ form.dog_name }}</dd>
+        </div>
         <div>
           <dt class="text-[var(--color-text-muted)]">{{ t('dogs.sexLabel') }}</dt>
           <dd class="m-0 font-medium text-[var(--color-text-primary)]">
-            {{ t(`dogs.sex.${form.sex}`) }}
+            {{ form.sex ? t(`dogs.sex.${form.sex}`) : t('addDog.none') }}
           </dd>
         </div>
         <div>

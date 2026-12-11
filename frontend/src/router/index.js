@@ -1,23 +1,25 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { registerRouterGuards } from '@/router/guards';
+import { useUiStore } from '@/stores/ui';
 import AppShell from '@/layouts/AppShell.vue';
 import LoginView from '@/views/auth/LoginView.vue';
-import PublicDogView from '@/views/public/PublicDogView.vue';
 import AccessDeniedView from '@/views/errors/AccessDeniedView.vue';
 import NotFoundView from '@/views/errors/NotFoundView.vue';
-import DashboardView from '@/views/dashboard/DashboardView.vue';
-import DogsListView from '@/views/dogs/DogsListView.vue';
-import AddDogView from '@/views/dogs/AddDogView.vue';
-import DogProfileView from '@/views/dogs/DogProfileView.vue';
-import EditDogView from '@/views/dogs/EditDogView.vue';
-import DogTagPrintView from '@/views/dogs/DogTagPrintView.vue';
-import VaccinationsDueView from '@/views/vaccinations/VaccinationsDueView.vue';
-import AreasDirectoryView from '@/views/areas/AreasDirectoryView.vue';
-import ProfileView from '@/views/profile/ProfileView.vue';
-import AdminUsersView from '@/views/admin/AdminUsersView.vue';
-import AdminAreasView from '@/views/admin/AdminAreasView.vue';
-import AdminAuditView from '@/views/admin/AdminAuditView.vue';
-import AdminReportsView from '@/views/admin/AdminReportsView.vue';
+
+const PublicDogView = () => import('@/views/public/PublicDogView.vue');
+const DashboardView = () => import('@/views/dashboard/DashboardView.vue');
+const DogsListView = () => import('@/views/dogs/DogsListView.vue');
+const AddDogView = () => import('@/views/dogs/AddDogView.vue');
+const DogProfileView = () => import('@/views/dogs/DogProfileView.vue');
+const EditDogView = () => import('@/views/dogs/EditDogView.vue');
+const DogTagPrintView = () => import('@/views/dogs/DogTagPrintView.vue');
+const VaccinationsDueView = () => import('@/views/vaccinations/VaccinationsDueView.vue');
+const AreasDirectoryView = () => import('@/views/areas/AreasDirectoryView.vue');
+const ProfileView = () => import('@/views/profile/ProfileView.vue');
+const AdminUsersView = () => import('@/views/admin/AdminUsersView.vue');
+const AdminAreasView = () => import('@/views/admin/AdminAreasView.vue');
+const AdminAuditView = () => import('@/views/admin/AdminAuditView.vue');
+const AdminReportsView = () => import('@/views/admin/AdminReportsView.vue');
 
 const routes = [
   {
@@ -160,6 +162,37 @@ const routes = [
 export const router = createRouter({
   history: createWebHistory(),
   routes,
+});
+
+function safeUiStore() {
+  try {
+    return useUiStore();
+  } catch {
+    return null;
+  }
+}
+
+let routeLoading = false;
+
+router.beforeEach(() => {
+  if (!routeLoading) {
+    routeLoading = true;
+    safeUiStore()?.startRequest();
+  }
+});
+
+router.afterEach(() => {
+  if (routeLoading) {
+    routeLoading = false;
+    safeUiStore()?.finishRequest();
+  }
+});
+
+router.onError(() => {
+  if (routeLoading) {
+    routeLoading = false;
+    safeUiStore()?.finishRequest();
+  }
 });
 
 registerRouterGuards(router);

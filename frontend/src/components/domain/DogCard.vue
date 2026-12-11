@@ -34,6 +34,9 @@ const { canViewGuardianPhone } = usePermissions();
           <PawPrint class="w-4 h-4" />
         </span>
         <span>{{ dog.dog_code }}</span>
+        <span v-if="dog.dog_name" class="font-sans font-medium text-[var(--color-text-secondary)]">
+          ({{ dog.dog_name }})
+        </span>
       </RouterLink>
 
       <StatusBadge :status="dog.status" />

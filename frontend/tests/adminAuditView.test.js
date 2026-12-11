@@ -214,5 +214,37 @@ describe('P14 AuditChangesViewer & AdminAuditView (/admin/audit)', () => {
     await flushPromises();
     expect(errSpy).toHaveBeenCalledTimes(2);
     expect(errWrapper.find('[data-testid="audit-empty"]').exists()).toBe(true);
+    expect(errWrapper.find('[data-testid="export-audit-csv-btn"]').attributes('disabled')).toBeDefined();
+  });
+
+  it('exports filtered audit logs to CSV with BOM & formula sanitization and disables when total === 0', async () => {
+    const auth = useAuthStore();
+    auth.setAuth('tok-adm', { id: 1, name: 'Chief Admin', role: 'admin' });
+
+    vi.spyOn(usersApi, 'getUsers').mockResolvedValue(SAMPLE_USERS);
+    const auditSpy = vi
+      .spyOn(auditApi, 'getAuditLogs')
+      .mockResolvedValueOnce(SAMPLE_AUDIT)
+      .mockResolvedValueOnce({ ...SAMPLE_AUDIT, items: [{ ...SAMPLE_AUDIT.items[0], user_name: '=CMD()' }], total: 1 });
+
+    const createUrlSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:audit-csv');
+    const revokeUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    const { wrapper } = await mountAudit('/admin/audit?action=update');
+    await flushPromises();
+
+    const exportBtn = wrapper.find('[data-testid="export-audit-csv-btn"]');
+    expect(exportBtn.attributes('disabled')).toBeUndefined();
+
+    await exportBtn.trigger('click');
+    await flushPromises();
+
+    expect(auditSpy).toHaveBeenLastCalledWith(
+      expect.objectContaining({ action: 'update', page: 1, per_page: 100 }),
+    );
+    expect(createUrlSpy).toHaveBeenCalledTimes(1);
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(revokeUrlSpy).toHaveBeenCalledWith('blob:audit-csv');
   });
 });

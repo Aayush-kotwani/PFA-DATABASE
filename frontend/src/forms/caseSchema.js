@@ -29,6 +29,7 @@ export const caseSchema = z
     pickup_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Pickup date is required'),
     pickup_location: optionalTrimmed(200),
     picked_by: optionalTrimmed(100),
+    case_issue: optionalTrimmed(null),
     surgery_date: optionalDate,
     procedure: optionalTrimmed(100),
     surgeon_name: optionalTrimmed(100),

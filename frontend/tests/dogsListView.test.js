@@ -52,6 +52,7 @@ const SAMPLE_DOGS = {
     {
       id: 11,
       dog_code: 'ZAL-011',
+      dog_name: 'Sheru',
       status: 'released',
       sex: 'female',
       age_group: 'adult',

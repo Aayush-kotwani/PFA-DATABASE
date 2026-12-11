@@ -189,6 +189,13 @@ watch(token, () => {
                   >
                     {{ dog.dog_code }}
                   </p>
+                  <span
+                    v-if="dog.dog_name"
+                    data-testid="public-dog-name"
+                    class="text-xl sm:text-2xl font-bold text-[var(--color-text-secondary)]"
+                  >
+                    · {{ dog.dog_name }}
+                  </span>
                   <StatusBadge v-if="dog.status" :status="dog.status" />
                 </div>
               </div>

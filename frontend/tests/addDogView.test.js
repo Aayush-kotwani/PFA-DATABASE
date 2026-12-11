@@ -62,15 +62,17 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     vi.restoreAllMocks();
   });
 
-  it('dogSchema validates required area_id, lat/lng ranges, weight_kg, and rejects invalid enums', () => {
-    expect(validateDogStep(2, { area_id: '' }).success).toBe(false);
-    expect(validateDogStep(2, { area_id: 1, latitude: 95 }).success).toBe(false);
-    expect(validateDogStep(2, { area_id: 1, longitude: -190 }).success).toBe(false);
-    expect(validateDogStep(2, { area_id: 1, latitude: 19.07, longitude: 72.87 }).success).toBe(true);
+  it('dogSchema validates required area_id, landmark, sex, lat/lng ranges, weight_kg, and rejects invalid enums', () => {
+    expect(validateDogStep(2, { area_id: '', landmark: 'Near Gate' }).success).toBe(false);
+    expect(validateDogStep(2, { area_id: 1, landmark: '' }).success).toBe(false);
+    expect(validateDogStep(2, { area_id: 1, landmark: 'Near Gate', latitude: 95 }).success).toBe(false);
+    expect(validateDogStep(2, { area_id: 1, landmark: 'Near Gate', longitude: -190 }).success).toBe(false);
+    expect(validateDogStep(2, { area_id: 1, landmark: 'Near Gate', latitude: 19.07, longitude: 72.87 }).success).toBe(true);
 
+    expect(validateDogStep(3, { sex: '', status: 'registered' }).success).toBe(false);
     expect(validateDogStep(3, { sex: 'invalid', status: 'registered' }).success).toBe(false);
     expect(validateDogStep(3, { sex: 'female', weight_kg: 155, status: 'registered' }).success).toBe(false);
-    expect(validateDogStep(3, { sex: 'female', weight_kg: 14.5, status: 'registered' }).success).toBe(true);
+    expect(validateDogStep(3, { dog_name: 'Sheru', sex: 'female', weight_kg: 14.5, status: 'registered' }).success).toBe(true);
   });
 
   it('useDogDraft saves/restores draft with timestamp and clears on clearDraft or logout()', () => {
@@ -163,12 +165,19 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     const wrapper = await mountAddDog();
     await flushPromises();
 
-    // Attach photo on Step 1
+    // Skip button is removed and Next without photo stays on Step 1 with role="alert"
+    expect(wrapper.find('[data-testid="skip-photo-btn"]').exists()).toBe(false);
+    await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click');
+    expect(wrapper.find('[data-testid="photo-error"]').attributes('role')).toBe('alert');
+    expect(wrapper.find('[data-testid="step2-area-select"]').exists()).toBe(false);
+
+    // Attach photo on Step 1 (clears required error)
     const fileInput = wrapper.find('[data-testid="photo-gallery-input"]');
     const validFile = new File(['img'], 'intake.jpg', { type: 'image/jpeg' });
     Object.defineProperty(fileInput.element, 'files', { value: [validFile], configurable: true });
     await fileInput.trigger('change');
     await flushPromises();
+    expect(wrapper.find('[data-testid="photo-error"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="photo-preview-box"]').exists()).toBe(true);
 
     // Step 1 -> Step 2
@@ -177,9 +186,15 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click');
     expect(wrapper.find('[data-testid="step2-area-select"]').exists()).toBe(true);
 
-    // Select area and advance to Step 5
+    // Select area and landmark, then advance to Step 3
     await wrapper.find('[data-testid="step2-area-select"]').setValue('1');
+    await wrapper.find('#dog-landmark').setValue('Near Main Gate');
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click'); // -> 3
+    // Step 3 requires explicit sex selection
+    await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click');
+    expect(wrapper.find('#err-sex').exists()).toBe(true);
+    await wrapper.find('[data-testid="dog-name-input"]').setValue('Sheru');
+    await wrapper.find('[data-testid="sex-btn-unknown"]').trigger('click');
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click'); // -> 4
     await wrapper.find('[data-testid="step4-phone-input"]').setValue('+91-98111-00000');
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click'); // -> 5
@@ -189,6 +204,9 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     await flushPromises();
 
     expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(createSpy.mock.calls[0][0].dog_name).toBe('Sheru');
+    expect(createSpy.mock.calls[0][0].landmark).toBe('Near Main Gate');
+    expect(createSpy.mock.calls[0][0].sex).toBe('unknown');
     expect(uploadSpy).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem(ADD_DOG_DRAFT_KEY)).toBeNull();
     expect(wrapper.find('[data-testid="photo-retry-card"]').exists()).toBe(true);
@@ -198,8 +216,12 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     await flushPromises();
 
     expect(createSpy).toHaveBeenCalledTimes(1);
+    expect(createSpy.mock.calls[0][0].dog_name).toBe('Sheru');
+    expect(createSpy.mock.calls[0][0].landmark).toBe('Near Main Gate');
+    expect(createSpy.mock.calls[0][0].sex).toBe('unknown');
     expect(uploadSpy).toHaveBeenCalledTimes(2);
     expect(wrapper.find('[data-testid="dog-saved-success"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="saved-dog-code"]').text()).toBe('ZAL-077');
+    expect(wrapper.find('[data-testid="saved-dog-photo"]').attributes('src')).toBe('blob:mock-preview');
   });
 });

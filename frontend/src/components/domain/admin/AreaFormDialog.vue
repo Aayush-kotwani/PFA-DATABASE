@@ -10,6 +10,7 @@ import AreaChip from '@/components/domain/AreaChip.vue';
 const props = defineProps({
   open: { type: Boolean, default: false },
   area: { type: Object, default: null },
+  existingShortCodes: { type: Array, default: () => [] },
   saving: { type: Boolean, default: false },
   serverError: { type: String, default: '' },
 });
@@ -41,8 +42,12 @@ const isShortCodeLocked = computed(() => Boolean(props.area && props.area.last_d
 const previewHex = computed(() => (HEX_COLOR_REGEX.test(form.color_hex) ? form.color_hex.toUpperCase() : '#0D9488'));
 
 function onNameInput() {
-  if (!isEdit.value && !shortCodeManual.value) {
-    form.short_code = suggestShortCode(form.name);
+  if (!isShortCodeLocked.value && !shortCodeManual.value) {
+    form.short_code = suggestShortCode(
+      form.name,
+      props.existingShortCodes,
+      props.area?.short_code || '',
+    );
   }
 }
 
@@ -95,8 +100,8 @@ watch(
   async ([isOpen, area]) => {
     if (isOpen) {
       prevFocused = document.activeElement;
-      shortCodeManual.value = Boolean(area);
-      colorNameManual.value = Boolean(area);
+      shortCodeManual.value = false;
+      colorNameManual.value = false;
       Object.assign(
         form,
         area

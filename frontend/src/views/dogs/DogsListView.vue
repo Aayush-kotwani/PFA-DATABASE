@@ -37,23 +37,23 @@ const areas = computed(() => areasQuery.data.value?.items || []);
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <h2 class="m-0 text-xl font-bold text-[var(--color-text-primary)]">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <h2 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
           {{ t('dogs.title') }}
         </h2>
-        <p class="mt-1 mb-0 text-sm text-[var(--color-text-muted)]">
+        <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
           {{ t('dogs.subtitle') }}
         </p>
       </div>
 
       <RouterLink
         to="/dogs/new"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[var(--color-primary)] text-white text-sm font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
+        class="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-xl bg-[var(--color-primary)] text-white text-base font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
       >
-        <Plus class="w-4 h-4" aria-hidden="true" />
+        <Plus class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('nav.addDog') }}</span>
       </RouterLink>
     </div>

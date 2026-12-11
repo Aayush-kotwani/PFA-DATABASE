@@ -37,11 +37,15 @@ export const step2Schema = z.object({
   latitude: optionalNumberInRange(-90, 90),
   longitude: optionalNumberInRange(-180, 180),
   capture_address: optionalTrimmedString(null),
-  landmark: optionalTrimmedString(200),
+  landmark: z.string().trim().min(1, 'Landmark is required').max(200),
 });
 
 export const step3Schema = z.object({
-  sex: z.enum(DOG_SEXES).default('unknown'),
+  dog_name: optionalTrimmedString(100),
+  sex: z.preprocess(
+    (val) => (val === '' || val === null ? undefined : val),
+    z.enum(DOG_SEXES, { required_error: 'Sex is required', invalid_type_error: 'Sex is required' }),
+  ),
   approx_age: optionalTrimmedString(30),
   age_group: optionalEnum(DOG_AGE_GROUPS),
   coat_description: optionalTrimmedString(200),
@@ -116,7 +120,7 @@ export const dogUpdateSchema = z
     latitude: optionalNumberInRange(-90, 90),
     longitude: optionalNumberInRange(-180, 180),
     capture_address: optionalTrimmedString(null),
-    landmark: optionalTrimmedString(200),
+    landmark: z.string().trim().min(1, 'Landmark is required').max(200),
   })
   .merge(step3Schema)
   .merge(step4Schema)

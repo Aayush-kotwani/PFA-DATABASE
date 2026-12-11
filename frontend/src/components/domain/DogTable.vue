@@ -21,19 +21,19 @@ const { canViewGuardianPhone } = usePermissions();
     data-testid="dogs-table-wrapper"
     class="hidden lg:block rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)] overflow-x-auto"
   >
-    <table class="w-full border-collapse text-left text-base">
+    <table class="w-full border-collapse text-left text-base lg:text-[17px]">
       <thead>
-        <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm font-semibold text-[var(--color-text-muted)]">
-          <th class="py-4 px-5">{{ t('dogs.colCode') }}</th>
-          <th class="py-4 px-5">{{ t('dogs.colArea') }}</th>
-          <th class="py-4 px-5">{{ t('dogs.colStatus') }}</th>
-          <th class="py-4 px-5">{{ t('dogs.colSexAge') }}</th>
-          <th class="py-4 px-5">{{ t('dogs.colEarNotch') }}</th>
-          <th class="py-4 px-5">{{ t('dogs.colMaps') }}</th>
-          <th v-if="canViewGuardianPhone" data-testid="col-guardian-phone" class="py-4 px-5">
+        <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm lg:text-[15px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">
+          <th class="py-5 px-6">{{ t('dogs.colCode') }}</th>
+          <th class="py-5 px-6">{{ t('dogs.colArea') }}</th>
+          <th class="py-5 px-6">{{ t('dogs.colStatus') }}</th>
+          <th class="py-5 px-6">{{ t('dogs.colSexAge') }}</th>
+          <th class="py-5 px-6">{{ t('dogs.colEarNotch') }}</th>
+          <th class="py-5 px-6">{{ t('dogs.colMaps') }}</th>
+          <th v-if="canViewGuardianPhone" data-testid="col-guardian-phone" class="py-5 px-6">
             {{ t('dogs.colGuardianPhone') }}
           </th>
-          <th class="py-4 px-5 text-right">{{ t('dogs.colActions') }}</th>
+          <th class="py-5 px-6 text-right">{{ t('dogs.colActions') }}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[var(--color-border)]">
@@ -42,7 +42,7 @@ const { canViewGuardianPhone } = usePermissions();
           :key="dog.id"
           class="hover:bg-[var(--color-surface-subtle)] transition-colors"
         >
-          <td class="py-4 px-5">
+          <td class="py-5 px-6">
             <RouterLink
               :to="`/dogs/${dog.id}`"
               class="inline-flex items-center gap-3 font-mono text-base font-semibold text-[var(--color-primary)] hover:underline min-h-[44px]"
@@ -54,6 +54,9 @@ const { canViewGuardianPhone } = usePermissions();
                 <PawPrint class="w-5 h-5" />
               </span>
               <span>{{ dog.dog_code }}</span>
+              <span v-if="dog.dog_name" class="font-sans font-medium text-[var(--color-text-secondary)]">
+                ({{ dog.dog_name }})
+              </span>
             </RouterLink>
           </td>
 

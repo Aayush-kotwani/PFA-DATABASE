@@ -13,7 +13,7 @@
       <span>{{ bannerMessage }}</span>
     </div>
 
-    <form class="space-y-4" novalidate @submit.prevent="onSubmit">
+    <form class="space-y-5" novalidate @submit.prevent="onSubmit">
       <div>
         <label
           for="login-email"
@@ -21,19 +21,22 @@
         >
           {{ $t('auth.email') }}
         </label>
-        <input
-          id="login-email"
-          v-model="email"
-          v-bind="emailAttrs"
-          type="email"
-          autocomplete="username"
-          autocapitalize="none"
-          spellcheck="false"
-          class="min-h-[44px] w-full rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] px-3 text-sm text-[var(--color-ink-dark)]"
-          :placeholder="$t('auth.emailPlaceholder')"
-          :aria-invalid="Boolean(errors.email)"
-          :aria-describedby="errors.email ? 'login-email-error' : undefined"
-        />
+        <div class="relative flex items-center">
+          <Mail class="pointer-events-none absolute left-3.5 h-[18px] w-[18px] text-[var(--color-text-muted)]" :stroke-width="1.75" aria-hidden="true" />
+          <input
+            id="login-email"
+            v-model="email"
+            v-bind="emailAttrs"
+            type="email"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            class="min-h-[54px] w-full rounded-[12px] border border-[var(--color-border-control)] bg-[var(--color-surface)] pl-10 pr-3.5 text-[15px] text-[var(--color-ink-dark)]"
+            :placeholder="$t('auth.emailPlaceholder')"
+            :aria-invalid="Boolean(errors.email)"
+            :aria-describedby="errors.email ? 'login-email-error' : undefined"
+          />
+        </div>
         <p
           v-if="errors.email"
           id="login-email-error"
@@ -58,7 +61,7 @@
             v-bind="passwordAttrs"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
-            class="min-h-[44px] w-full rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] pr-12 pl-3 text-sm text-[var(--color-ink-dark)]"
+            class="min-h-[54px] w-full rounded-[12px] border border-[var(--color-border-control)] bg-[var(--color-surface)] pr-12 pl-3.5 text-[15px] text-[var(--color-ink-dark)]"
             :placeholder="$t('auth.passwordPlaceholder')"
             :aria-invalid="Boolean(errors.password)"
             :aria-describedby="errors.password ? 'login-password-error' : undefined"
@@ -83,10 +86,28 @@
         </p>
       </div>
 
+      <div class="flex justify-end">
+        <button
+          type="button"
+          class="min-h-[36px] text-[13px] font-semibold text-[var(--color-link)] hover:underline cursor-pointer"
+          :aria-expanded="showHelpNotice"
+          @click="showHelpNotice = !showHelpNotice"
+        >
+          {{ $t('auth.forgotPassword') }}
+        </button>
+      </div>
+
+      <p
+        v-if="showHelpNotice"
+        class="m-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--color-text-secondary)]"
+      >
+        {{ $t('auth.forgotPasswordHelp') }}
+      </p>
+
       <AppButton
         type="submit"
         variant="primary"
-        class="w-full"
+        class="w-full min-h-[54px] rounded-[12px] text-base"
         :loading="isSubmitting"
         :disabled="isSubmitting || rateLimitSeconds > 0"
       >
@@ -94,8 +115,8 @@
       </AppButton>
     </form>
 
-    <p class="mt-5 mb-0 text-center text-xs text-[var(--color-text-muted)]">
-      {{ $t('auth.contactAdmin') }}
+    <p class="mt-5 mb-0 text-center text-[13px] text-[var(--color-text-muted)]">
+      {{ $t('auth.needAccess') }}
     </p>
   </AuthLayout>
 </template>
@@ -106,7 +127,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
-import { CircleAlert, Eye, EyeOff } from 'lucide-vue-next';
+import { CircleAlert, Eye, EyeOff, Mail } from 'lucide-vue-next';
 import { login as loginRequest } from '@/api/auth';
 import AppButton from '@/components/base/AppButton.vue';
 import { createLoginSchema } from '@/forms/authSchema';
@@ -120,6 +141,7 @@ const router = useRouter();
 const auth = useAuthStore();
 
 const showPassword = ref(false);
+const showHelpNotice = ref(false);
 const passwordInputRef = ref(null);
 const serverError = ref('');
 const rateLimitSeconds = ref(0);

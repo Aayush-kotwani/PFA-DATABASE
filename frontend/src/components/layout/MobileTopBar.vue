@@ -32,40 +32,40 @@ function toggleLocale() {
 <template>
   <header
     data-testid="mobile-top-bar"
-    class="flex md:hidden items-center justify-between h-14 px-3 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0 print:hidden"
+    class="flex md:hidden items-center justify-between h-20 px-4 sticky top-0 z-20 border-b border-[var(--color-border)] bg-[var(--color-surface)] shrink-0 print:hidden"
   >
-    <div class="flex items-center gap-2.5 min-w-0">
+    <div class="flex items-center gap-3 min-w-0">
       <div
-        class="w-8 h-8 rounded-lg bg-[var(--color-primary)] text-white flex items-center justify-center shrink-0"
+        class="w-11 h-11 rounded-xl bg-[var(--color-primary)] text-white flex items-center justify-center shrink-0"
       >
-        <PawPrint class="w-4 h-4" aria-hidden="true" />
+        <PawPrint class="w-6 h-6" aria-hidden="true" />
       </div>
-      <h1 class="text-sm font-semibold text-[var(--color-text-primary)] truncate">
+      <h1 class="text-lg font-bold text-[var(--color-text-primary)] truncate">
         {{ pageTitle }}
       </h1>
       <span
-        class="w-2 h-2 rounded-full shrink-0"
+        class="w-3 h-3 rounded-full shrink-0"
         :class="isOnline ? 'bg-[var(--color-success-text)]' : 'bg-[var(--color-danger-text)]'"
         :title="isOnline ? t('common.online') : t('common.offline')"
         :aria-label="isOnline ? t('common.online') : t('common.offline')"
       />
     </div>
 
-    <div class="flex items-center gap-0.5">
+    <div class="flex items-center gap-1">
       <button
         type="button"
         data-testid="mobile-search-trigger"
-        class="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-xl text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
         :aria-label="t('nav.openSearch')"
         @click="emit('open-search')"
       >
-        <Search class="w-5 h-5" aria-hidden="true" />
+        <Search class="w-6 h-6" aria-hidden="true" />
       </button>
 
       <button
         type="button"
         data-testid="mobile-locale-toggle"
-        class="inline-flex items-center justify-center min-w-[44px] h-11 px-2 rounded-lg text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
+        class="inline-flex items-center justify-center min-w-[48px] h-12 px-2.5 rounded-xl text-sm font-bold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
         :aria-label="locale === 'en' ? 'Switch to Hindi' : 'Switch to English'"
         @click="toggleLocale"
       >
@@ -75,11 +75,11 @@ function toggleLocale() {
       <button
         type="button"
         data-testid="mobile-theme-toggle"
-        class="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-xl text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)]"
         :aria-label="t('common.toggleDark')"
         @click="toggleTheme"
       >
-        <component :is="isDark ? Sun : Moon" class="w-5 h-5" aria-hidden="true" />
+        <component :is="isDark ? Sun : Moon" class="w-6 h-6" aria-hidden="true" />
       </button>
     </div>
   </header>

@@ -6,6 +6,7 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 import AdminAreasView from '@/views/admin/AdminAreasView.vue';
 import { registerRouterGuards } from '@/router/guards';
 import { validateAreaForm } from '@/forms/areaSchema';
+import { suggestColorName, suggestShortCode } from '@/utils/areaHelpers';
 import { AppApiError } from '@/utils/errors';
 import { i18n, setLocale } from '@/i18n';
 import { useAuthStore } from '@/stores/auth';
@@ -231,5 +232,88 @@ describe('P13 areaSchema & AdminAreasView (/admin/areas)', () => {
     await flushPromises();
     expect(errSpy).toHaveBeenCalledTimes(2);
     expect(errWrapper.find('[data-testid="admin-areas-empty"]').exists()).toBe(true);
+  });
+
+  it('dynamically updates short_code (when unlocked) and color_name during Edit mode', async () => {
+    const auth = useAuthStore();
+    auth.setAuth('tok-adm', { id: 1, name: 'Chief Admin', role: 'admin' });
+
+    vi.spyOn(areasApi, 'getAreas').mockResolvedValue(SAMPLE_AREAS);
+
+    const { wrapper } = await mountAdminAreas();
+    await flushPromises();
+
+    // Edit area 1 (last_dog_number: 12) -> name change keeps short_code locked, colour change still updates color_name
+    await wrapper.find('[data-testid="edit-area-btn-1"]').trigger('click');
+    await flushPromises();
+    await wrapper.find('[data-testid="area-name-input"]').setValue('North Sector Renamed');
+    expect(wrapper.find('[data-testid="area-short-code-input"]').element.value).toBe('NRT');
+    await wrapper.find('[data-testid="area-color-picker"]').setValue('#e11d48');
+    expect(wrapper.find('[data-testid="area-color-name-input"]').element.value).toBe('Vivid Rose');
+    await wrapper.find('[data-testid="area-form-dialog"] button').trigger('click');
+    await flushPromises();
+
+    // Edit area 2 (last_dog_number: 0) -> name change updates short_code & colour change updates color_name
+    await wrapper.find('[data-testid="edit-area-btn-2"]').trigger('click');
+    await flushPromises();
+    await wrapper.find('[data-testid="area-name-input"]').setValue('South Market');
+    expect(wrapper.find('[data-testid="area-short-code-input"]').element.value).toBe('SOM');
+    await wrapper.find('[data-testid="area-color-hex-input"]').setValue('#2563EB');
+    expect(wrapper.find('[data-testid="area-color-name-input"]').element.value).toBe('Bright Azure');
+  });
+
+  it('generates valid colour names for 250+ colours and zero short_code collisions across 120+ similar areas', () => {
+    // 1. 256+ colours across RGB spectrum
+    const generatedColorNames = new Set();
+    for (let r = 0; r <= 255; r += 51) {
+      for (let g = 0; g <= 255; g += 51) {
+        for (let b = 0; b <= 255; b += 51) {
+          const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+          const name = suggestColorName(hex);
+          expect(name.length).toBeGreaterThan(0);
+          expect(name.length).toBeLessThanOrEqual(30);
+          generatedColorNames.add(name);
+        }
+      }
+    }
+    expect(generatedColorNames.size).toBeGreaterThan(40);
+
+    // 2. 120+ similar-sounding and numbered area names -> 0 short_code collisions
+    const areaNames = [
+      'Ankur Vihar',
+      'Anand Vihar',
+      'Anant Vihar',
+      'Civil Lines',
+      'City Lights',
+      'City Lane',
+      'Nehru Nagar',
+      'Nehru Niketan',
+      'Nehru Enclave',
+      'Rajouri Garden',
+      'Rajendra Place',
+      'Rajendra Park',
+      'North Sector',
+      'North Station',
+      'North Street',
+      'East Garden',
+      'East Gate',
+      'East Gali',
+      ...Array.from({ length: 30 }, (_, i) => `Sector ${i + 1}`),
+      ...Array.from({ length: 25 }, (_, i) => `Rohini Sector ${i + 1}`),
+      ...Array.from({ length: 25 }, (_, i) => `Model Town Phase ${i + 1}`),
+      ...Array.from({ length: 25 }, (_, i) => `Ward ${i + 1}`),
+    ];
+    expect(areaNames.length).toBeGreaterThan(120);
+
+    const existing = [];
+    const seen = new Set();
+    for (const areaName of areaNames) {
+      const code = suggestShortCode(areaName, existing);
+      expect(code).toMatch(/^[A-Z0-9]{1,10}$/);
+      expect(seen.has(code)).toBe(false);
+      seen.add(code);
+      existing.push(code);
+    }
+    expect(seen.size).toBe(areaNames.length);
   });
 });

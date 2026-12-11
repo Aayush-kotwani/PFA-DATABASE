@@ -69,9 +69,13 @@ describe('P8 DogTagPrintView', () => {
 
     expect(wrapper.find('[data-testid="tag-dog-code"]').text()).toBe('ZAL-011');
     const banner = wrapper.find('[data-testid="tag-area-banner"]');
+    expect(banner.text()).toContain('AREA:');
     expect(banner.text()).toContain('Zone Alpha');
     expect(banner.text()).toContain('ZAL');
     expect(banner.attributes('style')).toContain('#0D9488');
+    expect(wrapper.text()).toContain('Print settings');
+    expect(wrapper.text()).toContain('85 mm × 54 mm');
+    expect(wrapper.text()).toContain('QR actions');
 
     const img = wrapper.find('[data-testid="tag-qr-img"]');
     expect(img.attributes('src')).toBe('blob:tag-qr-1');

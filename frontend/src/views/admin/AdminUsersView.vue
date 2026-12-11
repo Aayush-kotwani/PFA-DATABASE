@@ -1,7 +1,7 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { UserPlus, Users } from 'lucide-vue-next';
+import { Search, UserPlus, Users, X } from 'lucide-vue-next';
 import { useUsers } from '@/composables/useUsers';
 import { usePermissions } from '@/composables/usePermissions';
 import { useAuthStore } from '@/stores/auth';
@@ -32,6 +32,18 @@ const {
   updateMutation,
   resetPasswordMutation,
 } = useUsers();
+
+const search = ref('');
+const filteredItems = computed(() => {
+  const q = search.value.trim().toLowerCase();
+  if (!q) return items.value;
+  return items.value.filter(
+    (u) =>
+      String(u.name || '').toLowerCase().includes(q) ||
+      String(u.email || '').toLowerCase().includes(q) ||
+      String(u.role || '').toLowerCase().includes(q),
+  );
+});
 
 const createDialog = ref({ open: false, error: '' });
 const editDialog = ref({ open: false, user: null, error: '' });
@@ -105,23 +117,23 @@ async function handleReset(payload) {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h1 class="m-0 text-2xl font-bold text-[var(--color-text-primary)]">
+  <div class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
             {{ t('adminUsers.title') }}
           </h1>
           <span
             v-if="!usersQuery.isPending.value && !usersQuery.isError.value"
             data-testid="users-total-pill"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)] tabular-nums"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-4 py-2 text-sm sm:text-base font-semibold text-[var(--color-text-secondary)] tabular-nums"
           >
-            <Users class="w-3.5 h-3.5" aria-hidden="true" />
+            <Users class="w-5 h-5" aria-hidden="true" />
             <span>{{ t('adminUsers.totalCount', { count: total }) }}</span>
           </span>
         </div>
-        <p class="m-0 text-sm text-[var(--color-text-muted)]">
+        <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
           {{ t('adminUsers.subtitle') }}
         </p>
       </div>
@@ -129,13 +141,40 @@ async function handleReset(payload) {
       <AppButton
         v-if="canManageUsers"
         data-testid="add-user-btn"
-        class="shrink-0"
+        class="shrink-0 min-h-[54px] px-6 text-base"
         @click="openCreate"
       >
-        <UserPlus class="w-4 h-4" aria-hidden="true" />
+        <UserPlus class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('adminUsers.addUser') }}</span>
       </AppButton>
     </header>
+
+    <!-- Search Bar -->
+    <div class="relative max-w-xl">
+      <label for="admin-users-search" class="sr-only">{{ t('adminUsers.searchLabel') }}</label>
+      <Search
+        class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--color-text-muted)]"
+        aria-hidden="true"
+      />
+      <input
+        id="admin-users-search"
+        v-model="search"
+        data-testid="users-search-input"
+        type="search"
+        :placeholder="t('adminUsers.searchPlaceholder')"
+        class="w-full min-h-[48px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] pl-12 pr-11 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+      />
+      <button
+        v-if="search"
+        type="button"
+        data-testid="users-clear-search-btn"
+        :aria-label="t('adminUsers.clearSearch')"
+        class="absolute right-1.5 top-1/2 -translate-y-1/2 grid min-h-[44px] min-w-[44px] place-items-center rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+        @click="search = ''"
+      >
+        <X class="w-4 h-4" aria-hidden="true" />
+      </button>
+    </div>
 
     <div v-if="usersQuery.isPending.value" data-testid="users-loading" class="space-y-3">
       <AppSkeleton height="52px" />
@@ -157,9 +196,27 @@ async function handleReset(payload) {
       :description="t('adminUsers.emptyDesc')"
     />
 
+    <EmptyState
+      v-else-if="filteredItems.length === 0"
+      data-testid="users-search-empty"
+      :title="t('adminUsers.searchEmptyTitle')"
+      :description="t('adminUsers.searchEmptyDesc')"
+    >
+      <template #action>
+        <AppButton
+          variant="secondary"
+          class="min-h-[44px]"
+          data-testid="users-empty-clear-btn"
+          @click="search = ''"
+        >
+          {{ t('adminUsers.clearSearch') }}
+        </AppButton>
+      </template>
+    </EmptyState>
+
     <template v-else>
       <UserDirectoryList
-        :items="items"
+        :items="filteredItems"
         :current-user-id="authStore.user?.id ?? null"
         :can-manage="canManageUsers"
         @edit="openEdit"

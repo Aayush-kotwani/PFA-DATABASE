@@ -8,9 +8,10 @@ const props = defineProps({
   compressedSize: { type: Number, default: 0 },
   compressing: { type: Boolean, default: false },
   error: { type: String, default: '' },
+  requiredError: { type: String, default: '' },
 });
 
-const emit = defineEmits(['select-file', 'remove', 'skip']);
+const emit = defineEmits(['select-file', 'remove']);
 
 const { t } = useI18n();
 const cameraInputRef = ref(null);
@@ -22,6 +23,8 @@ const errorMessage = computed(() => {
   if (props.error === 'IMAGE_TOO_LARGE') return t('addDog.imageTooLarge');
   return t('addDog.compressionFailed');
 });
+
+const displayError = computed(() => errorMessage.value || props.requiredError);
 
 const sizeKb = computed(() => Math.max(1, Math.round(props.compressedSize / 1024)));
 
@@ -36,7 +39,7 @@ function onFileChange(event) {
 
 <template>
   <div class="space-y-4">
-    <p class="m-0 text-xs text-[var(--color-text-muted)]">
+    <p class="m-0 text-sm lg:text-base text-[var(--color-text-muted)]">
       {{ t('addDog.photoLimitHint') }}
     </p>
 
@@ -58,15 +61,41 @@ function onFileChange(event) {
       @change="onFileChange"
     />
 
+    <div
+      v-if="!previewUrl"
+      class="min-h-[260px] lg:min-h-[320px] rounded-2xl border-2 border-dashed border-[var(--color-border-control)] bg-[var(--color-surface-subtle)] flex flex-col items-center justify-center p-6 text-center space-y-3"
+    >
+      <div class="relative flex items-center justify-center">
+        <svg viewBox="0 0 120 90" class="w-28 h-20 text-[var(--color-text-muted)] opacity-55" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 72V50c0-10 7-18 16-20l8-14 10 8h14l8-10 8 14c7 4 10 12 10 22v22" />
+          <path d="M40 72v-14M80 72v-14M24 54c-6-2-10-8-8-14" />
+          <circle cx="52" cy="40" r="2" fill="currentColor" />
+          <circle cx="70" cy="40" r="2" fill="currentColor" />
+          <path d="M58 48l3 3 3-3" />
+        </svg>
+        <span class="absolute -bottom-1 -right-2 grid w-11 h-11 place-items-center rounded-full bg-[var(--color-primary)] text-white shadow-[var(--shadow-sm)]">
+          <Camera class="w-5 h-5" aria-hidden="true" />
+        </span>
+      </div>
+      <div class="space-y-1 max-w-sm">
+        <p class="m-0 text-base lg:text-lg font-bold text-[var(--color-text-primary)]">
+          {{ t('addDog.takeClearPhoto') }}
+        </p>
+        <p class="m-0 text-sm text-[var(--color-text-muted)]">
+          {{ t('addDog.photoHelpsIdentify') }}
+        </p>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <button
         type="button"
         data-testid="take-photo-btn"
         :disabled="compressing"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] disabled:opacity-50"
+        class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-base font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] disabled:opacity-50"
         @click="cameraInputRef?.click()"
       >
-        <Camera class="w-4 h-4 shrink-0" aria-hidden="true" />
+        <Camera class="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{{ t('addDog.takePhoto') }}</span>
       </button>
 
@@ -74,10 +103,10 @@ function onFileChange(event) {
         type="button"
         data-testid="choose-gallery-btn"
         :disabled="compressing"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] disabled:opacity-50"
+        class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-base font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-primary)] disabled:opacity-50"
         @click="galleryInputRef?.click()"
       >
-        <ImagePlus class="w-4 h-4 shrink-0" aria-hidden="true" />
+        <ImagePlus class="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{{ t('addDog.chooseGallery') }}</span>
       </button>
     </div>
@@ -87,12 +116,12 @@ function onFileChange(event) {
     </p>
 
     <p
-      v-if="errorMessage"
+      v-if="displayError"
       role="alert"
       data-testid="photo-error"
       class="m-0 rounded-lg bg-[var(--color-danger-bg)] text-[var(--color-danger-text)] px-3 py-2 text-xs font-medium"
     >
-      {{ errorMessage }}
+      {{ displayError }}
     </p>
 
     <div
@@ -119,17 +148,6 @@ function onFileChange(event) {
           <span>{{ t('addDog.removePhoto') }}</span>
         </button>
       </div>
-    </div>
-
-    <div v-if="!previewUrl" class="pt-1">
-      <button
-        type="button"
-        data-testid="skip-photo-btn"
-        class="inline-flex items-center justify-center min-h-[44px] px-3 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] underline"
-        @click="emit('skip')"
-      >
-        {{ t('addDog.skipPhoto') }}
-      </button>
     </div>
   </div>
 </template>

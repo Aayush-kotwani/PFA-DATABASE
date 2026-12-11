@@ -39,6 +39,7 @@ async function mountEditDog(id = '11') {
 const SAMPLE_DOG = {
   id: 11,
   dog_code: 'ZAL-011',
+  dog_name: 'Sheru',
   area_id: 1,
   status: 'recovering',
   sex: 'female',
@@ -72,15 +73,18 @@ describe('P7 EditDogView & dogUpdateSchema', () => {
   });
 
   it('dogUpdateSchema validates ranges and buildDogUpdatePayload excludes area_id and conditional guardian_phone', () => {
-    expect(validateDogUpdate({ sex: 'female', status: 'released', weight_kg: 155 }).success).toBe(false);
-    expect(validateDogUpdate({ sex: 'female', status: 'released', latitude: 95 }).success).toBe(false);
-    expect(validateDogUpdate({ sex: 'female', status: 'released', longitude: -185 }).success).toBe(false);
+    expect(validateDogUpdate({ sex: 'female', status: 'released', landmark: '' }).success).toBe(false);
+    expect(validateDogUpdate({ sex: 'female', status: 'released', landmark: 'Gate', weight_kg: 155 }).success).toBe(false);
+    expect(validateDogUpdate({ sex: 'female', status: 'released', landmark: 'Gate', latitude: 95 }).success).toBe(false);
+    expect(validateDogUpdate({ sex: 'female', status: 'released', landmark: 'Gate', longitude: -185 }).success).toBe(false);
 
     const parsed = validateDogUpdate({
       area_id: 99,
       dog_code: 'X',
+      dog_name: 'Sheru',
       sex: 'female',
       status: 'released',
+      landmark: 'Near Clock Tower',
       weight_kg: 15,
       guardian_phone: '+91-99000-11111',
     });

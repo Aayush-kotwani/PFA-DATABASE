@@ -167,6 +167,9 @@ describe('P3b Dashboard Helpers & DashboardView', () => {
     expect(wrapper.find('[data-testid="kpi-in-recovery"]').text()).toContain('5');
     expect(wrapper.find('[data-testid="kpi-vaccinations-due"]').text()).toContain('5');
     expect(wrapper.find('[data-testid="sterilization-bar-chart"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="sterilization-kde-svg"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="sterilization-kde-path"]').attributes('d')).toContain('M ');
+    expect(wrapper.findAll('[data-testid="area-bar-fill"]')).toHaveLength(2);
     expect(wrapper.find('[data-testid="needs-attention-card"]').text()).toContain('ZBT-012');
     expect(wrapper.find('[data-testid="needs-attention-card"]').text()).toContain('ZAL-009');
 

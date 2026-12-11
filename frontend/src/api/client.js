@@ -3,6 +3,14 @@ import { useAuthStore } from '@/stores/auth';
 import { useUiStore } from '@/stores/ui';
 import { normalizeApiError } from '@/utils/errors';
 
+function safeUiStore() {
+  try {
+    return useUiStore();
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Create and configure the shared Axios instance.
  * Exported as factory for unit testing with mocked router/stores.
@@ -18,6 +26,9 @@ export function createApiClient({ routerRef = null } = {}) {
   });
 
   client.interceptors.request.use((config) => {
+    if (!config.skipGlobalLoader) {
+      safeUiStore()?.startRequest();
+    }
     const auth = useAuthStore();
     if (auth.token) {
       config.headers = config.headers || {};
@@ -27,8 +38,16 @@ export function createApiClient({ routerRef = null } = {}) {
   });
 
   client.interceptors.response.use(
-    (response) => response,
+    (response) => {
+      if (!response?.config?.skipGlobalLoader) {
+        safeUiStore()?.finishRequest();
+      }
+      return response;
+    },
     async (error) => {
+      if (!error?.config?.skipGlobalLoader) {
+        safeUiStore()?.finishRequest();
+      }
       if (error?.response?.data && typeof error.response.data.text === 'function') {
         try {
           const text = await error.response.data.text();

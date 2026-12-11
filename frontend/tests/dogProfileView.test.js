@@ -45,6 +45,7 @@ async function mountProfile(id = '11', query = '') {
 const SAMPLE_DOG = {
   id: 11,
   dog_code: 'ZAL-011',
+  dog_name: 'Sheru',
   status: 'recovering',
   sex: 'female',
   age_group: 'adult',
@@ -78,6 +79,7 @@ const SAMPLE_CASES = {
       procedure: 'Ovariohysterectomy',
       surgeon_name: 'Dr. Rao',
       surgery_outcome: 'success',
+      case_issue: 'Limping on right hind leg',
       post_op_notes: 'Stable',
     },
   ],

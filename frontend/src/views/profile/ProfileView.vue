@@ -52,11 +52,11 @@ async function handleSignOut() {
 
 <template>
   <div class="space-y-5">
-    <header>
-      <h1 class="m-0 text-2xl font-bold text-[var(--color-ink-dark)]">
+    <header class="space-y-1.5">
+      <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-ink-dark)]">
         {{ t('profile.title') }}
       </h1>
-      <p class="mt-1 mb-0 text-sm text-[var(--color-text-muted)]">
+      <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
         {{ t('profile.subtitle') }}
       </p>
     </header>

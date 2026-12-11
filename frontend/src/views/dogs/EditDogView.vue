@@ -36,6 +36,7 @@ const form = reactive({
   longitude: '',
   capture_address: '',
   landmark: '',
+  dog_name: '',
   sex: 'unknown',
   approx_age: '',
   age_group: '',
@@ -132,7 +133,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <div ref="formRef" class="max-w-3xl md:max-w-4xl mx-auto space-y-5">
+  <div ref="formRef" class="max-w-6xl mx-auto space-y-6">
     <div v-if="dogQuery.isPending.value" data-testid="edit-dog-loading" class="space-y-4">
       <AppSkeleton height="88px" />
       <AppSkeleton height="320px" />
@@ -166,154 +167,171 @@ async function handleSubmit() {
       <!-- Header -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="space-y-1">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <h2 class="m-0 text-xl md:text-2xl font-bold text-[var(--color-text-primary)]">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h2 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
               {{ t('editDog.title') }}: <span class="font-mono">{{ dog.dog_code }}</span>
             </h2>
             <AreaChip v-if="dog.area" :name="dog.area.name" :color-hex="dog.area.color_hex" />
           </div>
-          <p class="m-0 text-xs md:text-sm text-[var(--color-text-muted)]">
+          <p class="m-0 text-sm lg:text-base text-[var(--color-text-muted)]">
             {{ t('editDog.areaImmutableNote') }}
           </p>
         </div>
 
         <RouterLink
           :to="`/dogs/${dog.id}`"
-          class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] shrink-0"
+          class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-xl border border-[var(--color-border)] text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] shrink-0"
         >
           {{ t('common.cancel') }}
         </RouterLink>
       </div>
 
-      <!-- Location & GPS -->
-      <AppCard :title="t('editDog.locationSection')">
-        <div class="space-y-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <AppButton variant="secondary" :loading="gpsLoading" :disabled="gpsLoading" @click="handleLocate">
-              <MapPin class="w-4 h-4" aria-hidden="true" />
-              <span>{{ gpsLoading ? t('addDog.locating') : t('addDog.useCurrentLocation') }}</span>
-            </AppButton>
-            <span v-if="accuracy !== null" class="text-xs md:text-sm text-[var(--color-text-muted)]">
-              {{ t('addDog.gpsAccuracy', { meters: accuracy }) }}
-            </span>
-            <a
-              v-if="previewMapsUrl"
-              :href="previewMapsUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 min-h-[44px] text-xs md:text-sm font-medium text-[var(--color-link)] hover:underline"
-            >
-              <span>{{ t('addDog.previewMap') }}</span>
-              <ExternalLink class="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          </div>
-          <p v-if="gpsError" role="alert" class="m-0 text-xs text-[var(--color-warning-text)]">
-            {{ gpsError === 'GEOLOCATION_DENIED' ? t('addDog.gpsDenied') : t('addDog.gpsFailed') }}
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-            <div>
-              <label for="edit-lat" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-                {{ t('addDog.latitude') }}
-              </label>
-              <input
-                id="edit-lat"
-                data-testid="edit-lat-input"
-                :value="form.latitude"
-                type="number"
-                step="any"
-                :aria-invalid="Boolean(fieldErrors.latitude)"
-                :aria-describedby="fieldErrors.latitude ? 'edit-err-lat' : undefined"
-                class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-                @input="updateField('latitude', $event.target.value)"
-              />
-              <p v-if="fieldErrors.latitude" id="edit-err-lat" role="alert" class="mt-1 mb-0 text-xs text-[var(--color-danger-text)]">
-                {{ fieldErrors.latitude }}
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-start">
+        <!-- Left Column: Area & Location + Medical Information -->
+        <div class="space-y-6">
+          <AppCard :title="t('editDog.locationSection')">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <AppButton variant="secondary" class="min-h-[48px] px-4 text-sm lg:text-base" :loading="gpsLoading" :disabled="gpsLoading" @click="handleLocate">
+                  <MapPin class="w-5 h-5" aria-hidden="true" />
+                  <span>{{ gpsLoading ? t('addDog.locating') : t('addDog.useCurrentLocation') }}</span>
+                </AppButton>
+                <span v-if="accuracy !== null" class="text-sm text-[var(--color-text-muted)]">
+                  {{ t('addDog.gpsAccuracy', { meters: accuracy }) }}
+                </span>
+                <a
+                  v-if="previewMapsUrl"
+                  :href="previewMapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 min-h-[48px] text-sm lg:text-base font-semibold text-[var(--color-link)] hover:underline"
+                >
+                  <span>{{ t('addDog.previewMap') }}</span>
+                  <ExternalLink class="w-5 h-5" aria-hidden="true" />
+                </a>
+              </div>
+              <p v-if="gpsError" role="alert" class="m-0 text-sm text-[var(--color-warning-text)]">
+                {{ gpsError === 'GEOLOCATION_DENIED' ? t('addDog.gpsDenied') : t('addDog.gpsFailed') }}
               </p>
-            </div>
-            <div>
-              <label for="edit-lng" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-                {{ t('addDog.longitude') }}
-              </label>
-              <input
-                id="edit-lng"
-                data-testid="edit-lng-input"
-                :value="form.longitude"
-                type="number"
-                step="any"
-                :aria-invalid="Boolean(fieldErrors.longitude)"
-                :aria-describedby="fieldErrors.longitude ? 'edit-err-lng' : undefined"
-                class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-                @input="updateField('longitude', $event.target.value)"
-              />
-              <p v-if="fieldErrors.longitude" id="edit-err-lng" role="alert" class="mt-1 mb-0 text-xs text-[var(--color-danger-text)]">
-                {{ fieldErrors.longitude }}
-              </p>
-            </div>
-            <div>
-              <label for="edit-address" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-                {{ t('addDog.captureAddress') }}
-              </label>
-              <input id="edit-address" :value="form.capture_address" type="text" class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" @input="updateField('capture_address', $event.target.value)" />
-            </div>
-            <div>
-              <label for="edit-landmark" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-                {{ t('addDog.landmark') }}
-              </label>
-              <input id="edit-landmark" :value="form.landmark" type="text" maxlength="200" class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" @input="updateField('landmark', $event.target.value)" />
-            </div>
-          </div>
-        </div>
-      </AppCard>
 
-      <!-- Physical & Status -->
-      <AppCard :title="t('editDog.detailsSection')">
-        <StepDogDetails :form="form" :errors="fieldErrors" @update-field="updateField" />
-      </AppCard>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="edit-lat" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                    {{ t('addDog.latitude') }}
+                  </label>
+                  <input
+                    id="edit-lat"
+                    data-testid="edit-lat-input"
+                    :value="form.latitude"
+                    type="number"
+                    step="any"
+                    :aria-invalid="Boolean(fieldErrors.latitude)"
+                    :aria-describedby="fieldErrors.latitude ? 'edit-err-lat' : undefined"
+                    class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                    @input="updateField('latitude', $event.target.value)"
+                  />
+                  <p v-if="fieldErrors.latitude" id="edit-err-lat" role="alert" class="mt-1 mb-0 text-xs text-[var(--color-danger-text)]">
+                    {{ fieldErrors.latitude }}
+                  </p>
+                </div>
+                <div>
+                  <label for="edit-lng" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                    {{ t('addDog.longitude') }}
+                  </label>
+                  <input
+                    id="edit-lng"
+                    data-testid="edit-lng-input"
+                    :value="form.longitude"
+                    type="number"
+                    step="any"
+                    :aria-invalid="Boolean(fieldErrors.longitude)"
+                    :aria-describedby="fieldErrors.longitude ? 'edit-err-lng' : undefined"
+                    class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                    @input="updateField('longitude', $event.target.value)"
+                  />
+                  <p v-if="fieldErrors.longitude" id="edit-err-lng" role="alert" class="mt-1 mb-0 text-xs text-[var(--color-danger-text)]">
+                    {{ fieldErrors.longitude }}
+                  </p>
+                </div>
+                <div>
+                  <label for="edit-address" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                    {{ t('addDog.captureAddress') }}
+                  </label>
+                  <input id="edit-address" :value="form.capture_address" type="text" class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]" @input="updateField('capture_address', $event.target.value)" />
+                </div>
+                <div>
+                  <label for="edit-landmark" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                    {{ t('addDog.landmark') }} *
+                  </label>
+                  <input
+                    id="edit-landmark"
+                    data-testid="edit-landmark-input"
+                    :value="form.landmark"
+                    type="text"
+                    maxlength="200"
+                    :aria-invalid="Boolean(fieldErrors.landmark)"
+                    :aria-describedby="fieldErrors.landmark ? 'edit-err-landmark' : undefined"
+                    class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                    @input="updateField('landmark', $event.target.value)"
+                  />
+                  <p v-if="fieldErrors.landmark" id="edit-err-landmark" role="alert" class="mt-1 mb-0 text-xs text-[var(--color-danger-text)]">
+                    {{ fieldErrors.landmark }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </AppCard>
 
-      <!-- Guardian -->
-      <AppCard :title="t('editDog.guardianSection')">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-          <div>
-            <label for="edit-guardian-name" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-              {{ t('addDog.guardianName') }}
-            </label>
-            <input id="edit-guardian-name" :value="form.guardian_name" type="text" maxlength="100" class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" @input="updateField('guardian_name', $event.target.value)" />
-          </div>
-          <div v-if="canViewGuardianPhone">
-            <label for="edit-guardian-phone" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-              {{ t('addDog.guardianPhone') }}
-            </label>
-            <input
-              id="edit-guardian-phone"
-              data-testid="edit-guardian-phone"
-              :value="form.guardian_phone"
-              type="tel"
-              maxlength="20"
-              class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-              @input="updateField('guardian_phone', $event.target.value)"
-            />
-          </div>
+          <AppCard :title="t('editDog.medicalSection')">
+            <div class="space-y-4">
+              <div>
+                <label for="edit-med-cond" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                  {{ t('addDog.medicalConditions') }}
+                </label>
+                <textarea id="edit-med-cond" :value="form.medical_conditions" rows="3" class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]" @input="updateField('medical_conditions', $event.target.value)" />
+              </div>
+              <div>
+                <label for="edit-med-hist" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                  {{ t('addDog.medicalHistory') }}
+                </label>
+                <textarea id="edit-med-hist" :value="form.medical_history" rows="3" class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]" @input="updateField('medical_history', $event.target.value)" />
+              </div>
+            </div>
+          </AppCard>
         </div>
-      </AppCard>
 
-      <!-- Medical -->
-      <AppCard :title="t('editDog.medicalSection')">
-        <div class="space-y-3 md:space-y-4">
-          <div>
-            <label for="edit-med-cond" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-              {{ t('addDog.medicalConditions') }}
-            </label>
-            <textarea id="edit-med-cond" :value="form.medical_conditions" rows="2" class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" @input="updateField('medical_conditions', $event.target.value)" />
-          </div>
-          <div>
-            <label for="edit-med-hist" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-              {{ t('addDog.medicalHistory') }}
-            </label>
-            <textarea id="edit-med-hist" :value="form.medical_history" rows="2" class="w-full p-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]" @input="updateField('medical_history', $event.target.value)" />
-          </div>
+        <!-- Right Column: Physical Details + Guardian -->
+        <div class="space-y-6">
+          <AppCard :title="t('editDog.detailsSection')">
+            <StepDogDetails :form="form" :errors="fieldErrors" @update-field="updateField" />
+          </AppCard>
+
+          <AppCard :title="t('editDog.guardianSection')">
+            <div class="space-y-4">
+              <div>
+                <label for="edit-guardian-name" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                  {{ t('addDog.guardianName') }}
+                </label>
+                <input id="edit-guardian-name" :value="form.guardian_name" type="text" maxlength="100" class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]" @input="updateField('guardian_name', $event.target.value)" />
+              </div>
+              <div v-if="canViewGuardianPhone">
+                <label for="edit-guardian-phone" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+                  {{ t('addDog.guardianPhone') }}
+                </label>
+                <input
+                  id="edit-guardian-phone"
+                  data-testid="edit-guardian-phone"
+                  :value="form.guardian_phone"
+                  type="tel"
+                  maxlength="20"
+                  class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                  @input="updateField('guardian_phone', $event.target.value)"
+                />
+              </div>
+            </div>
+          </AppCard>
         </div>
-      </AppCard>
+      </div>
 
       <p
         v-if="submitError"
@@ -324,8 +342,8 @@ async function handleSubmit() {
         {{ submitError }}
       </p>
 
-      <div class="flex justify-end gap-3">
-        <AppButton data-testid="edit-save-btn" type="submit" variant="primary" :loading="saving" :disabled="saving">
+      <div class="flex justify-end gap-3 pt-2">
+        <AppButton data-testid="edit-save-btn" type="submit" variant="primary" class="min-h-[48px] px-6 text-base" :loading="saving" :disabled="saving">
           {{ saving ? t('editDog.savingChanges') : t('editDog.saveChanges') }}
         </AppButton>
       </div>

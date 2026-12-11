@@ -167,4 +167,21 @@ describe('Axios API client interceptors', () => {
       query: { redirect: '/dogs/12?tab=cases' },
     });
   });
+
+  it('tracks activeRequests in uiStore on request/response unless skipGlobalLoader is set', async () => {
+    const ui = useUiStore();
+    const reqHandler = client.interceptors.request.handlers[0].fulfilled;
+    const resHandler = client.interceptors.response.handlers[0].fulfilled;
+
+    expect(ui.activeRequests).toBe(0);
+    reqHandler({ headers: {} });
+    expect(ui.activeRequests).toBe(1);
+    expect(ui.isLoading).toBe(true);
+
+    resHandler({ config: {}, data: { ok: true } });
+    expect(ui.activeRequests).toBe(0);
+
+    reqHandler({ headers: {}, skipGlobalLoader: true });
+    expect(ui.activeRequests).toBe(0);
+  });
 });

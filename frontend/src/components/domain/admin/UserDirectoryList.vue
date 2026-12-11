@@ -31,15 +31,15 @@ function formatDate(iso) {
       data-testid="users-table-wrap"
       class="hidden lg:block overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-xs)]"
     >
-      <table class="w-full border-collapse text-left text-sm">
+      <table class="w-full border-collapse text-left text-base lg:text-[17px]">
         <thead>
-          <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colUser') }}</th>
-            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colEmail') }}</th>
-            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colRole') }}</th>
-            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colStatus') }}</th>
-            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colCreated') }}</th>
-            <th v-if="canManage" scope="col" class="px-4 py-3 text-right">{{ t('adminUsers.colActions') }}</th>
+          <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm lg:text-[15px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">
+            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colUser') }}</th>
+            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colEmail') }}</th>
+            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colRole') }}</th>
+            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colStatus') }}</th>
+            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colCreated') }}</th>
+            <th v-if="canManage" scope="col" class="px-6 py-5 text-right">{{ t('adminUsers.colActions') }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--color-border)]">
@@ -49,29 +49,29 @@ function formatDate(iso) {
             :data-testid="`user-row-${user.id}`"
             class="hover:bg-[var(--color-surface-subtle)] transition-colors"
           >
-            <td class="px-4 py-3">
-              <div class="flex items-center gap-3">
+            <td class="px-6 py-5">
+              <div class="flex items-center gap-3.5">
                 <span
-                  class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-primary-tint)] text-xs font-bold text-[var(--color-primary-on-tint)]"
+                  class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--color-primary-tint)] text-sm font-bold text-[var(--color-primary-on-tint)]"
                   aria-hidden="true"
                 >
                   {{ initials(user.name) }}
                 </span>
-                <div class="flex items-center gap-2 font-semibold text-[var(--color-text-primary)]">
+                <div class="flex items-center gap-2.5 font-semibold text-[var(--color-text-primary)]">
                   <span>{{ user.name }}</span>
                   <span
                     v-if="user.id === currentUserId"
-                    class="rounded-full bg-[var(--color-info-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-info-text)]"
+                    class="rounded-full bg-[var(--color-info-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--color-info-text)]"
                   >
                     {{ t('adminUsers.youBadge') }}
                   </span>
                 </div>
               </div>
             </td>
-            <td class="px-4 py-3 text-[var(--color-text-secondary)]">{{ user.email }}</td>
-            <td class="px-4 py-3">
+            <td class="px-6 py-5 text-[var(--color-text-secondary)]">{{ user.email }}</td>
+            <td class="px-6 py-5">
               <span
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                class="inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold"
                 :class="
                   user.role === 'admin'
                     ? 'bg-[var(--color-primary-tint)] text-[var(--color-primary-on-tint)]'
@@ -81,9 +81,9 @@ function formatDate(iso) {
                 {{ user.role === 'admin' ? t('adminUsers.roleAdmin') : t('adminUsers.roleVolunteer') }}
               </span>
             </td>
-            <td class="px-4 py-3">
+            <td class="px-6 py-5">
               <span
-                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                class="inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold"
                 :class="
                   user.is_active
                     ? 'bg-[var(--color-success-bg)] text-[var(--color-success-text)]'
@@ -93,18 +93,18 @@ function formatDate(iso) {
                 {{ user.is_active ? t('adminUsers.activeBadge') : t('adminUsers.inactiveBadge') }}
               </span>
             </td>
-            <td class="px-4 py-3 text-xs text-[var(--color-text-muted)] tabular-nums">
+            <td class="px-6 py-5 text-sm lg:text-base text-[var(--color-text-muted)] tabular-nums">
               {{ formatDate(user.created_at) }}
             </td>
-            <td v-if="canManage" class="px-4 py-3">
-              <div class="flex items-center justify-end gap-2">
+            <td v-if="canManage" class="px-6 py-5">
+              <div class="flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   :data-testid="`edit-user-btn-${user.id}`"
-                  class="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
+                  class="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
                   @click="emit('edit', user)"
                 >
-                  <Pencil class="w-3.5 h-3.5" aria-hidden="true" />
+                  <Pencil class="w-4 h-4" aria-hidden="true" />
                   <span>{{ t('adminUsers.editAction') }}</span>
                 </button>
                 <button

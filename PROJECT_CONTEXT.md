@@ -212,8 +212,9 @@ pfa new db app/
 - [x] **P13**: Admin — Area Setup & Colours (`/admin/areas`) — create, edit, colour picker (with auto-generated `short_code` from area name and HSL intensity-aware `color_name` from picked `#RRGGBB`), `short_code` lock when `last_dog_number > 0`, 409 duplicate handling, deactivate + unit tests.
 - [x] **P14**: Admin — Audit Log (`/admin/audit`) — filters, paginated diff viewer + unit tests.
 - [x] **P15**: Admin — Reports & Exports (`/admin/reports`) — Excel workbook + Analytics CSV/JSON (anonymized default) + unit tests.
-- [ ] **P16**: Polish — complete Hindi (`hi.json`) translations, PWA install/caching, offline drafts, WCAG AA accessibility & performance pass + unit tests.
+- [x] **P16**: Polish — complete Hindi (`hi.json`) translations, PWA install/caching, offline drafts, WCAG AA accessibility & performance pass + unit tests.
   - *Note*: Verify contrast for all theme and preset combinations and respect `prefers-reduced-motion`.
+- [ ] **BT4** *(after P16)*: Add optional `dog_name` (`VARCHAR(100)`, searchable & exported) to `dogs`, add optional `case_issue` (`TEXT`, what the issue with the dog was) to `cases` (model/migration/schemas/services/OpenAPI/exports), and make `landmark` and `sex` (with `'unknown'` as an explicit choice, no silent default) mandatory alongside `area_id` across backend + frontend.
 - [ ] **P17**: Security & E2E Tests — frontend security audit (no `v-html`, CSP, logout cleanup), full Vitest suite, Playwright E2E tests (login, add dog, add case, vaccination, role restrictions).
 - [ ] **P18**: Deploy & Final Verification — Cloudflare Pages production deploy, Render `CORS_ORIGINS` & `PUBLIC_BASE_URL` wiring, verify `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` (480) & `ENABLE_PUBLIC_ENDPOINT=false` in Render production, and scan test of a real printed QR code.
 

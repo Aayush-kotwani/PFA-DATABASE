@@ -5,6 +5,7 @@ import {
   DOG_BODY_CONDITIONS,
   DOG_SEXES,
   DOG_STATUSES,
+  DOG_TEMPERAMENTS,
 } from '@/utils/constants';
 
 defineProps({
@@ -26,37 +27,88 @@ function onSexChange(val) {
 <template>
   <div class="space-y-4">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-      <div>
-        <label for="dog-sex" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
-          {{ t('dogs.sexLabel') }}
+      <div class="sm:col-span-2">
+        <label for="dog-name" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
+          {{ t('addDog.dogName') }}
         </label>
-        <select
-          id="dog-sex"
-          :value="form.sex"
+        <input
+          id="dog-name"
+          data-testid="dog-name-input"
+          type="text"
+          maxlength="100"
+          :value="form.dog_name"
+          :placeholder="t('addDog.dogNamePlaceholder')"
           class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-          @change="onSexChange($event.target.value)"
-        >
-          <option v-for="sx in DOG_SEXES" :key="sx" :value="sx">
-            {{ t(`dogs.sex.${sx}`) }}
-          </option>
-        </select>
+          @input="emit('update-field', 'dog_name', $event.target.value)"
+        />
       </div>
 
-      <div>
-        <label for="dog-age-group" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
+      <div class="sm:col-span-2">
+        <label for="dog-sex" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1.5">
+          {{ t('dogs.sexLabel') }} *
+        </label>
+        <div
+          id="dog-sex"
+          role="group"
+          :aria-label="t('dogs.sexLabel')"
+          :aria-invalid="Boolean(errors.sex)"
+          :aria-describedby="errors.sex ? 'err-sex' : undefined"
+          class="grid grid-cols-3 gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1"
+        >
+          <button
+            v-for="sx in DOG_SEXES"
+            :key="sx"
+            type="button"
+            :data-testid="`sex-btn-${sx}`"
+            :aria-pressed="form.sex === sx"
+            class="min-h-[44px] rounded-lg px-3 text-sm lg:text-base transition-all cursor-pointer"
+            :class="
+              form.sex === sx
+                ? 'bg-[var(--color-surface)] text-[var(--color-text-primary)] font-bold shadow-[var(--shadow-xs)]'
+                : 'text-[var(--color-text-muted)] font-medium hover:text-[var(--color-text-primary)]'
+            "
+            @click="onSexChange(sx)"
+          >
+            {{ t(`dogs.sex.${sx}`) }}
+          </button>
+        </div>
+        <p
+          v-if="errors.sex"
+          id="err-sex"
+          role="alert"
+          class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+        >
+          {{ errors.sex }}
+        </p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="dog-age-group" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1.5">
           {{ t('addDog.ageGroup') }}
         </label>
-        <select
+        <div
           id="dog-age-group"
-          :value="form.age_group"
-          class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-          @change="emit('update-field', 'age_group', $event.target.value)"
+          role="group"
+          :aria-label="t('addDog.ageGroup')"
+          class="grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1"
         >
-          <option value="">{{ t('addDog.none') }}</option>
-          <option v-for="ag in DOG_AGE_GROUPS" :key="ag" :value="ag">
+          <button
+            v-for="ag in DOG_AGE_GROUPS"
+            :key="ag"
+            type="button"
+            :data-testid="`age-group-btn-${ag}`"
+            :aria-pressed="form.age_group === ag"
+            class="min-h-[44px] rounded-lg px-3 text-sm lg:text-base transition-all cursor-pointer"
+            :class="
+              form.age_group === ag
+                ? 'bg-[var(--color-surface)] text-[var(--color-text-primary)] font-bold shadow-[var(--shadow-xs)]'
+                : 'text-[var(--color-text-muted)] font-medium hover:text-[var(--color-text-primary)]'
+            "
+            @click="emit('update-field', 'age_group', form.age_group === ag ? '' : ag)"
+          >
             {{ t(`dogs.ageGroup.${ag}`) }}
-          </option>
-        </select>
+          </button>
+        </div>
       </div>
 
       <div>
@@ -151,13 +203,20 @@ function onSexChange(val) {
       <label for="dog-temperament" class="block text-xs md:text-sm font-medium md:font-semibold text-[var(--color-text-muted)] md:text-[var(--color-text-primary)] mb-1">
         {{ t('addDog.temperament') }}
       </label>
-      <input
+      <select
         id="dog-temperament"
-        type="text"
         :value="form.temperament"
         class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
-        @input="emit('update-field', 'temperament', $event.target.value)"
-      />
+        @change="emit('update-field', 'temperament', $event.target.value)"
+      >
+        <option value="">{{ t('addDog.none') }}</option>
+        <option v-for="tp in DOG_TEMPERAMENTS" :key="tp" :value="tp">
+          {{ t(`addDog.temperaments.${tp.toLowerCase()}`) }}
+        </option>
+        <option v-if="form.temperament && !DOG_TEMPERAMENTS.includes(form.temperament)" :value="form.temperament">
+          {{ form.temperament }}
+        </option>
+      </select>
     </div>
 
     <div class="flex flex-wrap gap-6 pt-1">

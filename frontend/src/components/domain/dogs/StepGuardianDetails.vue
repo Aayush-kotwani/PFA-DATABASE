@@ -16,14 +16,14 @@ const { t } = useI18n();
     <div
       class="flex items-start gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-info-bg)] text-[var(--color-info-text)] p-3 text-xs"
     >
-      <ShieldAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-      <p class="m-0">{{ t('addDog.guardianPhoneNotice') }}</p>
+      <ShieldAlert class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+      <p class="m-0 text-sm">{{ t('addDog.guardianPhoneNotice') }}</p>
     </div>
 
     <div>
       <label
         for="dog-guardian-name"
-        class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+        class="block text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] mb-1"
       >
         {{ t('addDog.guardianName') }}
       </label>
@@ -34,7 +34,7 @@ const { t } = useI18n();
         :value="form.guardian_name"
         :aria-invalid="Boolean(errors.guardian_name)"
         :aria-describedby="errors.guardian_name ? 'err-guardian-name' : undefined"
-        class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+        class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
         @input="emit('update-field', 'guardian_name', $event.target.value)"
       />
       <p
@@ -50,7 +50,7 @@ const { t } = useI18n();
     <div>
       <label
         for="dog-guardian-phone"
-        class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+        class="block text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] mb-1"
       >
         {{ t('addDog.guardianPhone') }}
       </label>
@@ -62,7 +62,7 @@ const { t } = useI18n();
         :value="form.guardian_phone"
         :aria-invalid="Boolean(errors.guardian_phone)"
         :aria-describedby="errors.guardian_phone ? 'err-guardian-phone' : undefined"
-        class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+        class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
         @input="emit('update-field', 'guardian_phone', $event.target.value)"
       />
       <p

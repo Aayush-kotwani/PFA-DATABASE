@@ -81,11 +81,62 @@ export function suggestColorName(hex) {
 }
 
 /**
- * Generate an uppercase short code (1..10 chars) from an area name.
+ * Build candidate short codes (1..10 chars) from tokenized area words.
+ * Preserves full numeric tokens (e.g. "Sector 10" -> "SEC10") and provides
+ * progressively more specific prefixes for disambiguation.
+ * @param {string[]} words
+ * @returns {string[]}
+ */
+function buildShortCodeCandidates(words) {
+  const isDigits = (w) => /^\d+$/.test(w);
+  const candidates = [];
+
+  if (words.length === 1) {
+    for (let len = 3; len <= Math.min(words[0].length, 10); len += 1) {
+      candidates.push(words[0].slice(0, len));
+    }
+    if (candidates.length === 0) candidates.push(words[0].slice(0, 10));
+    return candidates;
+  }
+
+  if (words.length === 2 && isDigits(words[1])) {
+    for (let len = 3; len <= Math.min(words[0].length, 10 - words[1].length); len += 1) {
+      candidates.push(`${words[0].slice(0, len)}${words[1]}`.slice(0, 10));
+    }
+    if (candidates.length === 0) {
+      candidates.push(`${words[0].slice(0, 2)}${words[1]}`.slice(0, 10));
+    }
+    return candidates;
+  }
+
+  const base = words.map((w) => (isDigits(w) ? w : w[0])).join('').slice(0, 10);
+  if (words.length === 2) {
+    candidates.push(`${words[0].slice(0, 2)}${words[1][0]}`.slice(0, 10));
+    candidates.push(`${words[0].slice(0, 3)}${words[1][0]}`.slice(0, 10));
+    candidates.push(`${words[0].slice(0, 2)}${words[1].slice(0, 2)}`.slice(0, 10));
+    candidates.push(`${words[0].slice(0, 3)}${words[1].slice(0, 2)}`.slice(0, 10));
+    candidates.push(`${words[0].slice(0, 4)}${words[1].slice(0, 2)}`.slice(0, 10));
+  } else {
+    candidates.push(base);
+    candidates.push(
+      words.map((w, idx) => (isDigits(w) ? w : idx === 0 ? w.slice(0, 2) : w[0])).join('').slice(0, 10),
+    );
+    candidates.push(
+      words.map((w) => (isDigits(w) ? w : w.slice(0, 2))).join('').slice(0, 10),
+    );
+  }
+  return [...new Set(candidates.filter(Boolean))];
+}
+
+/**
+ * Generate an uppercase short code (1..10 chars) from an area name,
+ * disambiguating against existingCodes when provided.
  * @param {string} name
+ * @param {string[]} [existingCodes=[]]
+ * @param {string} [currentCode='']
  * @returns {string}
  */
-export function suggestShortCode(name) {
+export function suggestShortCode(name, existingCodes = [], currentCode = '') {
   const words = String(name || '')
     .toUpperCase()
     .replace(/[^A-Z0-9\s]/g, ' ')
@@ -93,7 +144,24 @@ export function suggestShortCode(name) {
     .split(/\s+/)
     .filter(Boolean);
   if (words.length === 0) return '';
-  if (words.length === 1) return words[0].slice(0, 3);
-  if (words.length === 2) return `${words[0].slice(0, 2)}${words[1][0]}`.slice(0, 10);
-  return words.map((w) => w[0]).join('').slice(0, 10);
+
+  const currentUpper = String(currentCode || '').trim().toUpperCase();
+  const taken = new Set(
+    (existingCodes || [])
+      .map((c) => String(c || '').trim().toUpperCase())
+      .filter((c) => c && c !== currentUpper),
+  );
+
+  const candidates = buildShortCodeCandidates(words);
+  for (const cand of candidates) {
+    if (!taken.has(cand)) return cand;
+  }
+
+  const base = candidates[0];
+  for (let n = 2; n < 1000; n += 1) {
+    const suffix = String(n);
+    const next = `${base.slice(0, 10 - suffix.length)}${suffix}`;
+    if (!taken.has(next)) return next;
+  }
+  return base;
 }

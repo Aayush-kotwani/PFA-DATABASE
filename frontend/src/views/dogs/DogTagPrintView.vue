@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { ArrowLeft, Download, Printer } from 'lucide-vue-next';
+import { Download, Printer } from 'lucide-vue-next';
 import { getDog, getDogQrBlob } from '@/api/dogs';
 import AppButton from '@/components/base/AppButton.vue';
 import AppSkeleton from '@/components/base/AppSkeleton.vue';
@@ -43,6 +43,13 @@ function getContrastTextColor(hex) {
 const bannerTextColor = computed(() =>
   getContrastTextColor(dog.value?.area?.color_hex),
 );
+
+const bannerAreaLabel = computed(() => {
+  const name = dog.value?.area?.name || '';
+  const shortCode = dog.value?.area?.short_code || '';
+  if (!name && !shortCode) return '';
+  return shortCode ? `${name} • ${shortCode}` : name;
+});
 
 async function loadTagData() {
   if (!dogId.value) return;
@@ -85,37 +92,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="max-w-2xl mx-auto space-y-5">
-    <!-- Screen-only toolbar -->
-    <div class="print:hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <RouterLink
-        :to="`/dogs/${dogId}`"
-        class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] self-start"
-      >
-        <ArrowLeft class="w-4 h-4" aria-hidden="true" />
-        <span>{{ t('dogTag.backToProfile') }}</span>
-      </RouterLink>
-
-      <div v-if="dog && qrObjectUrl" class="flex flex-wrap items-center gap-2">
-        <a
-          data-testid="download-qr-link"
-          :href="qrObjectUrl"
-          :download="`${dog.dog_code}_qr.png`"
-          class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
-        >
-          <Download class="w-4 h-4" aria-hidden="true" />
-          <span>{{ t('dogTag.downloadQr') }}</span>
-        </a>
-
-        <AppButton data-testid="print-tag-btn" variant="primary" @click="handlePrint">
-          <Printer class="w-4 h-4" aria-hidden="true" />
-          <span>{{ t('dogTag.printTag') }}</span>
-        </AppButton>
-      </div>
-    </div>
+  <div class="max-w-6xl lg:max-w-[1440px] mx-auto space-y-6 print:max-w-none print:space-y-0">
+    <!-- Screen-only Page Header -->
+    <header class="print:hidden space-y-1.5">
+      <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+        {{ t('dogTag.pageTitle') }}
+      </h1>
+      <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
+        {{ t('dogTag.pageSubtitle') }}
+      </p>
+    </header>
 
     <div v-if="loading" data-testid="tag-loading" class="space-y-4">
-      <AppSkeleton height="220px" />
+      <AppSkeleton height="280px" />
     </div>
 
     <EmptyState
@@ -142,59 +131,111 @@ onBeforeUnmount(() => {
       @retry="loadTagData"
     />
 
-    <template v-else-if="dog">
-      <p
-        class="print:hidden m-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-info-bg)] text-[var(--color-info-text)] px-4 py-3 text-xs"
-      >
-        {{ t('dogTag.p18Notice', { id: dog.id }) }}
-      </p>
-
-      <!-- Printable 85mm x 54mm Collar/Kennel Tag -->
-      <div class="flex justify-center py-2">
-        <article
-          data-testid="printable-dog-tag"
-          class="printable-tag w-[85mm] min-h-[54mm] max-w-full rounded-xl border-2 border-[#0F2922] bg-white text-[#0F2922] overflow-hidden shadow-[var(--shadow-md)] print:shadow-none flex flex-col"
-        >
-          <header
-            data-testid="tag-area-banner"
-            class="px-3 py-2 border-b-2 border-[#0F2922] flex items-center justify-between gap-2"
-            :style="{
-              backgroundColor: dog.area?.color_hex || '#E2E8F0',
-              color: bannerTextColor,
-            }"
+    <div v-else-if="dog" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start print:block">
+      <!-- Left Column: Preview Stage (7 cols) -->
+      <div class="lg:col-span-7 print:w-full">
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-6 sm:p-10 lg:p-14 flex items-center justify-center print:p-0 print:border-0 print:bg-transparent">
+          <article
+            data-testid="printable-dog-tag"
+            class="printable-tag bg-white text-[#0F2922] rounded-2xl shadow-[var(--shadow-lg)] overflow-hidden w-full max-w-[400px] lg:max-w-[680px] print:w-[85mm] print:min-h-[54mm] print:rounded-xl print:border-2 print:border-[#0F2922] print:shadow-none flex flex-col"
           >
-            <span class="text-xs font-bold leading-tight truncate">
-              {{ dog.area?.name || '' }}
-            </span>
-            <span class="text-[11px] font-bold uppercase tracking-wider shrink-0">
-              {{ dog.area?.short_code || '' }}
-            </span>
-          </header>
+            <header
+              data-testid="tag-area-banner"
+              class="px-4 py-3 lg:px-8 lg:py-5 text-center"
+              :style="{
+                backgroundColor: dog.area?.color_hex || '#E2E8F0',
+                color: bannerTextColor,
+              }"
+            >
+              <span class="text-xs sm:text-sm lg:text-2xl font-bold uppercase tracking-wider leading-tight">
+                {{ t('dogTag.areaPrefix') }} {{ bannerAreaLabel }}
+              </span>
+            </header>
 
-          <div class="flex-1 p-3 flex items-center gap-3">
-            <img
-              v-if="qrObjectUrl"
-              data-testid="tag-qr-img"
-              :src="qrObjectUrl"
-              :alt="t('dogTag.qrAlt', { code: dog.dog_code })"
-              class="w-24 h-24 shrink-0 border border-[#CBD5E1] bg-white p-1 object-contain"
-            />
+            <div class="p-6 lg:p-10 flex items-center justify-between gap-4 lg:gap-8 flex-1">
+              <div class="min-w-0 space-y-1.5 lg:space-y-3">
+                <p
+                  data-testid="tag-dog-code"
+                  class="m-0 text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight tabular-nums text-[#0F2922] break-all"
+                >
+                  {{ dog.dog_code }}
+                </p>
+                <p class="m-0 text-xs sm:text-sm lg:text-xl font-medium text-[#475569]">
+                  {{ t('dogTag.staffIdSubtitle') }}
+                </p>
+              </div>
 
-            <div class="min-w-0 space-y-1">
-              <p class="m-0 text-[10px] font-bold uppercase tracking-wider text-[#475569]">
-                {{ t('dogTag.staffTagLabel') }}
-              </p>
-              <p
-                data-testid="tag-dog-code"
-                class="m-0 text-xl font-extrabold tracking-tight tabular-nums text-[#0F2922] break-all"
-              >
-                {{ dog.dog_code }}
-              </p>
+              <img
+                v-if="qrObjectUrl"
+                data-testid="tag-qr-img"
+                :src="qrObjectUrl"
+                :alt="t('dogTag.qrAlt', { code: dog.dog_code })"
+                class="w-28 h-28 sm:w-32 sm:h-32 lg:w-64 lg:h-64 shrink-0 bg-white object-contain"
+              />
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </template>
+
+      <!-- Right Column: Print Settings, Notice & Actions (5 cols) -->
+      <aside class="lg:col-span-5 print:hidden space-y-4 lg:space-y-6">
+        <section class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 lg:p-8 shadow-[var(--shadow-xs)] space-y-3 lg:space-y-5">
+          <h2 class="m-0 text-lg lg:text-3xl font-bold text-[var(--color-text-primary)]">
+            {{ t('dogTag.printSettingsTitle') }}
+          </h2>
+          <dl class="m-0 space-y-2 lg:space-y-3.5 text-sm lg:text-xl text-[var(--color-text-secondary)]">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-text-muted)]">{{ t('dogTag.tagSizeLabel') }}</dt>
+              <dd class="m-0 font-semibold text-[var(--color-text-primary)] tabular-nums">{{ t('dogTag.tagSizeValue') }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-text-muted)]">{{ t('dogTag.paperTypeLabel') }}</dt>
+              <dd class="m-0 font-semibold text-[var(--color-text-primary)]">{{ t('dogTag.paperTypeValue') }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-text-muted)]">{{ t('dogTag.copiesLabel') }}</dt>
+              <dd class="m-0 font-semibold text-[var(--color-text-primary)] tabular-nums">1</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 lg:p-8 shadow-[var(--shadow-xs)] space-y-3 lg:space-y-4">
+          <h2 class="m-0 text-lg lg:text-3xl font-bold text-[var(--color-text-primary)]">
+            {{ t('dogTag.qrActionsTitle') }}
+          </h2>
+
+          <AppButton
+            data-testid="print-tag-btn"
+            variant="primary"
+            class="w-full min-h-[48px] lg:min-h-[72px] text-base lg:text-2xl"
+            @click="handlePrint"
+          >
+            <Printer class="w-5 h-5 lg:w-7 lg:h-7" aria-hidden="true" />
+            <span>{{ t('dogTag.printTag') }}</span>
+          </AppButton>
+
+          <a
+            v-if="qrObjectUrl"
+            data-testid="download-qr-link"
+            :href="qrObjectUrl"
+            :download="`${dog.dog_code}_qr.png`"
+            class="w-full inline-flex items-center justify-center gap-2 lg:gap-3 min-h-[48px] lg:min-h-[72px] px-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-base lg:text-2xl font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
+          >
+            <Download class="w-5 h-5 lg:w-7 lg:h-7" aria-hidden="true" />
+            <span>{{ t('dogTag.downloadQr') }}</span>
+          </a>
+
+          <div class="pt-1 text-center">
+            <RouterLink
+              :to="`/dogs/${dogId}`"
+              class="inline-flex items-center justify-center min-h-[44px] lg:min-h-[56px] px-4 text-sm lg:text-xl font-semibold text-[var(--color-link)] hover:underline"
+            >
+              {{ t('dogTag.backToDogProfile') }}
+            </RouterLink>
+          </div>
+        </section>
+      </aside>
+    </div>
   </div>
 </template>
 

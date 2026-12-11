@@ -18,8 +18,8 @@ const { canDeleteRecord } = usePermissions();
 <template>
   <div data-testid="dog-vaccinations-tab" class="space-y-4">
     <div class="flex justify-end">
-      <AppButton data-testid="add-vaccination-btn" variant="primary" @click="emit('add')">
-        <Plus class="w-4 h-4" aria-hidden="true" />
+      <AppButton data-testid="add-vaccination-btn" variant="primary" class="min-h-[48px] px-4 text-sm lg:text-base" @click="emit('add')">
+        <Plus class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('dogProfile.addVaccination') }}</span>
       </AppButton>
     </div>
@@ -32,26 +32,26 @@ const { canDeleteRecord } = usePermissions();
 
     <div v-else class="space-y-3">
       <AppCard v-for="v in vaccinations" :key="v.id" :title="v.vaccine_name">
-        <div class="space-y-3 text-sm">
+        <div class="space-y-3 text-base">
           <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 m-0">
             <div>
-              <dt class="text-xs text-[var(--color-text-muted)]">{{ t('dogProfile.dateGiven') }}</dt>
+              <dt class="text-sm font-semibold text-[var(--color-text-muted)]">{{ t('dogProfile.dateGiven') }}</dt>
               <dd class="m-0 font-medium">{{ v.date_given }}</dd>
             </div>
             <div>
-              <dt class="text-xs text-[var(--color-text-muted)]">{{ t('dogProfile.nextDueDate') }}</dt>
+              <dt class="text-sm font-semibold text-[var(--color-text-muted)]">{{ t('dogProfile.nextDueDate') }}</dt>
               <dd class="m-0 font-medium">{{ v.next_due_date || t('addDog.none') }}</dd>
             </div>
             <div>
-              <dt class="text-xs text-[var(--color-text-muted)]">{{ t('dogProfile.batchNo') }}</dt>
-              <dd class="m-0 font-mono text-xs">{{ v.batch_no || t('addDog.none') }}</dd>
+              <dt class="text-sm font-semibold text-[var(--color-text-muted)]">{{ t('dogProfile.batchNo') }}</dt>
+              <dd class="m-0 font-mono text-sm">{{ v.batch_no || t('addDog.none') }}</dd>
             </div>
             <div v-if="v.given_by">
-              <dt class="text-xs text-[var(--color-text-muted)]">{{ t('dogProfile.givenBy') }}</dt>
+              <dt class="text-sm font-semibold text-[var(--color-text-muted)]">{{ t('dogProfile.givenBy') }}</dt>
               <dd class="m-0 font-medium">{{ v.given_by }}</dd>
             </div>
             <div v-if="v.notes" class="sm:col-span-3">
-              <dt class="text-xs text-[var(--color-text-muted)]">{{ t('dogProfile.notes') }}</dt>
+              <dt class="text-sm font-semibold text-[var(--color-text-muted)]">{{ t('dogProfile.notes') }}</dt>
               <dd class="m-0 whitespace-pre-line">{{ v.notes }}</dd>
             </div>
           </dl>
@@ -60,10 +60,10 @@ const { canDeleteRecord } = usePermissions();
             <button
               type="button"
               data-testid="edit-vaccination-btn"
-              class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
+              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)]"
               @click="emit('edit', v)"
             >
-              <Edit class="w-3.5 h-3.5" aria-hidden="true" />
+              <Edit class="w-5 h-5" aria-hidden="true" />
               <span>{{ t('dogProfile.editAction') }}</span>
             </button>
 
@@ -71,10 +71,10 @@ const { canDeleteRecord } = usePermissions();
               v-if="canDeleteRecord"
               type="button"
               data-testid="delete-vaccination-btn"
-              class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[var(--color-border)] text-xs font-semibold text-[var(--color-danger-text)] hover:bg-[var(--color-danger-bg)]"
+              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-lg border border-[var(--color-border)] text-sm font-semibold text-[var(--color-danger-text)] hover:bg-[var(--color-danger-bg)]"
               @click="emit('delete', v)"
             >
-              <Trash2 class="w-3.5 h-3.5" aria-hidden="true" />
+              <Trash2 class="w-5 h-5" aria-hidden="true" />
               <span>{{ t('dogProfile.deleteAction') }}</span>
             </button>
           </div>

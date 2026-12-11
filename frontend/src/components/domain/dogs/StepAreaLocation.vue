@@ -46,7 +46,7 @@ const gpsErrorText = computed(() => {
   <div class="space-y-4">
     <!-- Area -->
     <div>
-      <label for="dog-area-id" class="block text-xs font-medium text-[var(--color-text-muted)] mb-1">
+      <label for="dog-area-id" class="block text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] mb-1">
         {{ t('dogs.areaLabel') }} *
       </label>
       <select
@@ -55,7 +55,7 @@ const gpsErrorText = computed(() => {
         :value="form.area_id"
         :aria-invalid="Boolean(errors.area_id)"
         :aria-describedby="errors.area_id ? 'err-area-id' : undefined"
-        class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+        class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
         @change="emit('update-field', 'area_id', $event.target.value)"
       >
         <option value="">{{ t('addDog.selectArea') }}</option>
@@ -87,10 +87,10 @@ const gpsErrorText = computed(() => {
           type="button"
           data-testid="gps-locate-btn"
           :disabled="gpsLoading"
-          class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[var(--color-primary)] text-white text-xs font-semibold hover:bg-[var(--color-primary-hover)] disabled:opacity-50"
+          class="inline-flex items-center gap-2 min-h-[48px] px-4 rounded-lg bg-[var(--color-primary)] text-white text-sm lg:text-base font-semibold hover:bg-[var(--color-primary-hover)] disabled:opacity-50"
           @click="emit('locate')"
         >
-          <MapPin class="w-4 h-4" aria-hidden="true" />
+          <MapPin class="w-5 h-5" aria-hidden="true" />
           <span>{{ gpsLoading ? t('addDog.locating') : t('addDog.useCurrentLocation') }}</span>
         </button>
 
@@ -189,7 +189,7 @@ const gpsErrorText = computed(() => {
 
     <div>
       <label for="dog-landmark" class="block text-xs font-medium text-[var(--color-text-muted)] mb-1">
-        {{ t('addDog.landmark') }}
+        {{ t('addDog.landmark') }} *
       </label>
       <input
         id="dog-landmark"

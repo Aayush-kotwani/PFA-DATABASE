@@ -19,6 +19,8 @@ export const DOG_AGE_GROUPS = ['puppy', 'young', 'adult', 'senior'];
 
 export const DOG_BODY_CONDITIONS = ['underweight', 'normal', 'overweight'];
 
+export const DOG_TEMPERAMENTS = ['Friendly', 'Calm', 'Shy', 'Fearful', 'Aggressive', 'Unknown'];
+
 export const PHOTO_TYPES = ['intake', 'post_surgery', 'release', 'other'];
 
 export const SURGERY_OUTCOMES = ['success', 'complication', 'death'];

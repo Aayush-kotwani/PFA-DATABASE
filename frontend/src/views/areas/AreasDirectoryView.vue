@@ -25,24 +25,24 @@ const {
 </script>
 
 <template>
-  <div class="space-y-5">
+  <div class="space-y-6">
     <!-- Page Header -->
-    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="space-y-1">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h1 class="m-0 text-2xl font-bold text-[var(--color-text-primary)]">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
             {{ t('areas.title') }}
           </h1>
           <span
             v-if="!areasQuery.isPending.value && !areasQuery.isError.value"
             data-testid="areas-total-pill"
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--color-text-secondary)] tabular-nums"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-4 py-2 text-sm sm:text-base font-semibold text-[var(--color-text-secondary)] tabular-nums"
           >
-            <MapPinned class="w-3.5 h-3.5" aria-hidden="true" />
+            <MapPinned class="w-5 h-5" aria-hidden="true" />
             <span>{{ t('areas.totalCount', { count: total }) }}</span>
           </span>
         </div>
-        <p class="m-0 text-sm text-[var(--color-text-muted)]">
+        <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
           {{ t('areas.subtitle') }}
         </p>
       </div>
@@ -51,19 +51,19 @@ const {
         v-if="canManageAreas"
         to="/admin/areas"
         data-testid="manage-areas-btn"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[var(--color-primary)] text-sm font-semibold text-white shadow-[var(--shadow-xs)] hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
+        class="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-xl bg-[var(--color-primary)] text-base font-semibold text-white shadow-[var(--shadow-xs)] hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
       >
-        <Settings2 class="w-4 h-4" aria-hidden="true" />
+        <Settings2 class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('areas.manageAreas') }}</span>
       </RouterLink>
     </header>
 
     <!-- Search, Status Filter, and Cards/Table Toggle -->
-    <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div class="relative flex-1 max-w-md">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="relative flex-1 max-w-xl">
         <label for="areas-search-input" class="sr-only">{{ t('areas.searchLabel') }}</label>
         <Search
-          class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--color-text-muted)]"
+          class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--color-text-muted)]"
           aria-hidden="true"
         />
         <input
@@ -72,16 +72,16 @@ const {
           type="search"
           :value="search"
           :placeholder="t('areas.searchPlaceholder')"
-          class="w-full min-h-[44px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] pl-9 pr-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+          class="w-full min-h-[54px] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] pl-12 pr-4 text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
           @input="setSearch($event.target.value)"
         />
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-3">
         <div
           role="group"
           :aria-label="t('areas.statusFilterLabel')"
-          class="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1"
+          class="inline-flex items-center gap-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1.5"
         >
           <button
             v-for="key in AREA_STATUS_FILTERS"
@@ -89,7 +89,7 @@ const {
             type="button"
             :data-testid="`area-filter-${key}`"
             :aria-pressed="statusFilter === key"
-            class="min-h-[44px] min-w-[44px] px-3 rounded-lg text-xs font-semibold transition-colors"
+            class="min-h-[50px] min-w-[50px] px-5 rounded-xl text-sm sm:text-base font-semibold transition-colors"
             :class="
               statusFilter === key
                 ? 'bg-[var(--color-primary)] text-white shadow-[var(--shadow-xs)]'
@@ -110,13 +110,13 @@ const {
         <div
           role="group"
           :aria-label="t('areas.viewToggleLabel')"
-          class="hidden md:inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1"
+          class="hidden md:inline-flex items-center gap-1.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1.5"
         >
           <button
             type="button"
             data-testid="view-cards-btn"
             :aria-pressed="viewMode === 'cards'"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-colors"
+            class="inline-flex items-center gap-2 min-h-[50px] px-5 rounded-xl text-sm sm:text-base font-semibold transition-colors"
             :class="
               viewMode === 'cards'
                 ? 'bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)]'
@@ -124,14 +124,14 @@ const {
             "
             @click="viewMode = 'cards'"
           >
-            <LayoutGrid class="w-3.5 h-3.5" aria-hidden="true" />
+            <LayoutGrid class="w-5 h-5" aria-hidden="true" />
             <span>{{ t('areas.viewCards') }}</span>
           </button>
           <button
             type="button"
             data-testid="view-table-btn"
             :aria-pressed="viewMode === 'table'"
-            class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-semibold transition-colors"
+            class="inline-flex items-center gap-2 min-h-[50px] px-5 rounded-xl text-sm sm:text-base font-semibold transition-colors"
             :class="
               viewMode === 'table'
                 ? 'bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-[var(--shadow-xs)]'
@@ -139,7 +139,7 @@ const {
             "
             @click="viewMode = 'table'"
           >
-            <Table2 class="w-3.5 h-3.5" aria-hidden="true" />
+            <Table2 class="w-5 h-5" aria-hidden="true" />
             <span>{{ t('areas.viewTable') }}</span>
           </button>
         </div>

@@ -27,20 +27,20 @@ const { t } = useI18n();
 <template>
   <section
     aria-label="Dog filters"
-    class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-xs)] space-y-3"
+    class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-[var(--shadow-xs)] space-y-4"
   >
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
       <!-- Search -->
       <div class="sm:col-span-2">
         <label
           for="dogs-search"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.searchLabel') }}
         </label>
         <div class="relative">
           <Search
-            class="w-4 h-4 text-[var(--color-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            class="w-5 h-5 text-[var(--color-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -49,7 +49,7 @@ const { t } = useI18n();
             type="search"
             :value="search"
             :placeholder="t('dogs.searchPlaceholder')"
-            class="w-full min-h-[44px] pl-9 pr-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-placeholder)]"
+            class="w-full min-h-[52px] pl-11 pr-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)] placeholder:text-[var(--color-text-placeholder)]"
             @input="emit('update:search', $event.target.value)"
           />
         </div>
@@ -59,7 +59,7 @@ const { t } = useI18n();
       <div>
         <label
           for="dogs-area"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.areaLabel') }}
         </label>
@@ -67,7 +67,7 @@ const { t } = useI18n();
           id="dogs-area"
           data-testid="dogs-area-select"
           :value="areaId"
-          class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+          class="w-full min-h-[52px] px-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)]"
           @change="emit('filter', 'area_id', $event.target.value)"
         >
           <option value="">{{ t('dogs.allAreas') }}</option>
@@ -81,7 +81,7 @@ const { t } = useI18n();
       <div>
         <label
           for="dogs-status"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.statusLabel') }}
         </label>
@@ -89,7 +89,7 @@ const { t } = useI18n();
           id="dogs-status"
           data-testid="dogs-status-select"
           :value="status"
-          class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+          class="w-full min-h-[52px] px-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)]"
           @change="emit('filter', 'status', $event.target.value)"
         >
           <option value="">{{ t('dogs.allStatuses') }}</option>
@@ -103,7 +103,7 @@ const { t } = useI18n();
       <div>
         <label
           for="dogs-sex"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.sexLabel') }}
         </label>
@@ -111,7 +111,7 @@ const { t } = useI18n();
           id="dogs-sex"
           data-testid="dogs-sex-select"
           :value="sex"
-          class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+          class="w-full min-h-[52px] px-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)]"
           @change="emit('filter', 'sex', $event.target.value)"
         >
           <option value="">{{ t('dogs.allSexes') }}</option>
@@ -127,7 +127,7 @@ const { t } = useI18n();
           type="button"
           data-testid="dogs-clear-filters"
           :disabled="!hasActiveFilters"
-          class="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-xl border border-[var(--color-border)] text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-subtle)] disabled:opacity-50 disabled:cursor-not-allowed"
           @click="emit('clear')"
         >
           <X class="w-4 h-4" aria-hidden="true" />
@@ -137,11 +137,11 @@ const { t } = useI18n();
     </div>
 
     <!-- Date Range Row -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 pt-1">
       <div>
         <label
           for="dogs-created-from"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.dateFrom') }}
         </label>
@@ -150,7 +150,7 @@ const { t } = useI18n();
           data-testid="dogs-date-from"
           type="date"
           :value="createdFrom"
-          class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+          class="w-full min-h-[52px] px-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)]"
           @change="emit('filter', 'created_from', $event.target.value)"
         />
       </div>
@@ -158,7 +158,7 @@ const { t } = useI18n();
       <div>
         <label
           for="dogs-created-to"
-          class="block text-xs font-medium text-[var(--color-text-muted)] mb-1"
+          class="block text-sm font-semibold text-[var(--color-text-secondary)] mb-1.5"
         >
           {{ t('dogs.dateTo') }}
         </label>
@@ -167,7 +167,7 @@ const { t } = useI18n();
           data-testid="dogs-date-to"
           type="date"
           :value="createdTo"
-          class="w-full min-h-[44px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm text-[var(--color-text-primary)]"
+          class="w-full min-h-[52px] px-3.5 rounded-xl border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base text-[var(--color-text-primary)]"
           @change="emit('filter', 'created_to', $event.target.value)"
         />
       </div>

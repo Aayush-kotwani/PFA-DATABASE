@@ -63,21 +63,21 @@ const needsAttentionItems = computed(() =>
 <template>
   <div class="space-y-6">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="min-w-0">
-        <h2 class="m-0 text-xl font-bold text-[var(--color-text-primary)] truncate">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="min-w-0 space-y-1.5">
+        <h2 class="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-text-primary)] truncate">
           {{ t('dashboard.greeting', { name: authStore.user?.name || '' }) }}
         </h2>
-        <p class="mt-1 mb-0 text-sm text-[var(--color-text-muted)]">
+        <p class="m-0 text-base sm:text-lg text-[var(--color-text-muted)]">
           {{ t('dashboard.subtitle') }}
         </p>
       </div>
 
       <RouterLink
         to="/dogs/new"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[var(--color-primary)] text-white text-sm font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
+        class="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-xl bg-[var(--color-primary)] text-white text-base font-semibold hover:bg-[var(--color-primary-hover)] transition-colors shrink-0"
       >
-        <Plus class="w-4 h-4" aria-hidden="true" />
+        <Plus class="w-5 h-5" aria-hidden="true" />
         <span>{{ t('nav.addDog') }}</span>
       </RouterLink>
     </div>
