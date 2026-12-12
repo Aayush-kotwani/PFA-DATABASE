@@ -86,7 +86,7 @@ describe('P7 EditDogView & dogUpdateSchema', () => {
       status: 'released',
       landmark: 'Near Clock Tower',
       weight_kg: 15,
-      guardian_phone: '+91-99000-11111',
+      guardian_phone: '9900011111',
     });
     expect(parsed.success).toBe(true);
 
@@ -97,7 +97,7 @@ describe('P7 EditDogView & dogUpdateSchema', () => {
     expect(volPayload).not.toHaveProperty('guardian_phone');
 
     const admPayload = buildDogUpdatePayload(parsed.data, true);
-    expect(admPayload.guardian_phone).toBe('+91-99000-11111');
+    expect(admPayload.guardian_phone).toBe('9900011111');
   });
 
   it('Admin pre-fills guardian_phone, submits PATCH /api/dogs/{id}, and navigates to /dogs/:id', async () => {
@@ -111,17 +111,18 @@ describe('P7 EditDogView & dogUpdateSchema', () => {
     const { wrapper, router } = await mountEditDog('11');
     await flushPromises();
 
+    expect(wrapper.find('[data-testid="edit-phone-prefix-91"]').text()).toBe('+91');
     const phoneInput = wrapper.find('[data-testid="edit-guardian-phone"]');
     expect(phoneInput.exists()).toBe(true);
-    expect(phoneInput.element.value).toBe('+91-99000-11111');
+    expect(phoneInput.element.value).toBe('9900011111');
 
-    await phoneInput.setValue('+91-99000-33333');
+    await phoneInput.setValue('9900033333');
     await wrapper.find('form').trigger('submit.prevent');
     await flushPromises();
 
     expect(patchSpy).toHaveBeenCalledTimes(1);
     expect(patchSpy.mock.calls[0][0]).toBe('11');
-    expect(patchSpy.mock.calls[0][1].guardian_phone).toBe('+91-99000-33333');
+    expect(patchSpy.mock.calls[0][1].guardian_phone).toBe('9900033333');
     expect(patchSpy.mock.calls[0][1]).not.toHaveProperty('area_id');
     expect(uiStore.toasts.some((t) => t.severity === 'success')).toBe(true);
     expect(router.currentRoute.value.path).toBe('/dogs/11');

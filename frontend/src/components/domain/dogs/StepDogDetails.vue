@@ -38,9 +38,19 @@ function onSexChange(val) {
           maxlength="100"
           :value="form.dog_name"
           :placeholder="t('addDog.dogNamePlaceholder')"
+          :aria-invalid="Boolean(errors.dog_name)"
+          :aria-describedby="errors.dog_name ? 'err-dog-name' : undefined"
           class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
           @input="emit('update-field', 'dog_name', $event.target.value)"
         />
+        <p
+          v-if="errors.dog_name"
+          id="err-dog-name"
+          role="alert"
+          class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+        >
+          {{ errors.dog_name }}
+        </p>
       </div>
 
       <div class="sm:col-span-2">

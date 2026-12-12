@@ -16,6 +16,46 @@ const optionalTrimmedString = (maxLen) =>
     maxLen ? z.string().max(maxLen).nullable() : z.string().nullable(),
   );
 
+/**
+ * Strip non-digits (and optional leading 91 country code) and cap at 10 digits.
+ * @param {unknown} raw
+ * @returns {string}
+ */
+export function normalizePhone10Digits(raw) {
+  let digits = String(raw ?? '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  }
+  return digits.slice(0, 10);
+}
+
+const optionalNameString = (maxLen) =>
+  z.preprocess(
+    (val) => {
+      if (val === undefined || val === null) return null;
+      const trimmed = String(val).trim();
+      return trimmed === '' ? null : trimmed;
+    },
+    z
+      .string()
+      .max(maxLen)
+      .refine((v) => !/\d/.test(v), 'Name cannot contain numbers')
+      .nullable(),
+  );
+
+const optionalPhone10Digits = () =>
+  z.preprocess(
+    (val) => {
+      if (val === undefined || val === null) return null;
+      const trimmed = String(val).trim();
+      return trimmed === '' ? null : trimmed;
+    },
+    z
+      .string()
+      .regex(/^\d{10}$/, 'Phone number must be exactly 10 digits')
+      .nullable(),
+  );
+
 const optionalNumberInRange = (min, max) =>
   z.preprocess((val) => {
     if (val === undefined || val === null || val === '') return null;
@@ -41,7 +81,7 @@ export const step2Schema = z.object({
 });
 
 export const step3Schema = z.object({
-  dog_name: optionalTrimmedString(100),
+  dog_name: optionalNameString(100),
   sex: z.preprocess(
     (val) => (val === '' || val === null ? undefined : val),
     z.enum(DOG_SEXES, { required_error: 'Sex is required', invalid_type_error: 'Sex is required' }),
@@ -58,8 +98,8 @@ export const step3Schema = z.object({
 });
 
 export const step4Schema = z.object({
-  guardian_name: optionalTrimmedString(100),
-  guardian_phone: optionalTrimmedString(20),
+  guardian_name: optionalNameString(100),
+  guardian_phone: optionalPhone10Digits(),
 });
 
 export const step5Schema = z.object({

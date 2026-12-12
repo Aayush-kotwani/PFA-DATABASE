@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
 import { ShieldAlert } from 'lucide-vue-next';
+import { normalizePhone10Digits } from '@/forms/dogSchema';
 
 defineProps({
   form: { type: Object, required: true },
@@ -9,6 +10,14 @@ defineProps({
 
 const emit = defineEmits(['update-field']);
 const { t } = useI18n();
+
+function onPhoneInput(e) {
+  const digits = normalizePhone10Digits(e.target.value);
+  if (e.target.value !== digits) {
+    e.target.value = digits;
+  }
+  emit('update-field', 'guardian_phone', digits);
+}
 </script>
 
 <template>
@@ -54,17 +63,29 @@ const { t } = useI18n();
       >
         {{ t('addDog.guardianPhone') }}
       </label>
-      <input
-        id="dog-guardian-phone"
-        data-testid="step4-phone-input"
-        type="tel"
-        maxlength="20"
-        :value="form.guardian_phone"
-        :aria-invalid="Boolean(errors.guardian_phone)"
-        :aria-describedby="errors.guardian_phone ? 'err-guardian-phone' : undefined"
-        class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
-        @input="emit('update-field', 'guardian_phone', $event.target.value)"
-      />
+      <div
+        class="flex items-stretch rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]"
+      >
+        <span
+          data-testid="phone-prefix-91"
+          class="inline-flex items-center px-3 bg-[var(--color-surface-subtle)] border-r border-[var(--color-border)] text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] select-none shrink-0"
+          aria-hidden="true"
+        >
+          +91
+        </span>
+        <input
+          id="dog-guardian-phone"
+          data-testid="step4-phone-input"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          :value="form.guardian_phone"
+          :aria-invalid="Boolean(errors.guardian_phone)"
+          :aria-describedby="errors.guardian_phone ? 'err-guardian-phone' : undefined"
+          class="w-full min-h-[48px] px-3 bg-transparent border-0 outline-none text-base lg:text-[17px] text-[var(--color-text-primary)] tabular-nums"
+          @input="onPhoneInput"
+        />
+      </div>
       <p
         v-if="errors.guardian_phone"
         id="err-guardian-phone"

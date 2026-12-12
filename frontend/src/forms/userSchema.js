@@ -5,8 +5,15 @@ import { USER_ROLES } from '@/utils/constants';
  * Zod schemas mirroring backend/app/schemas/user.py:
  * UserCreateInSchema, UserUpdateInSchema, and UserResetPasswordInSchema.
  */
+const personNameSchema = z
+  .string()
+  .trim()
+  .min(1, 'Name is required')
+  .max(100, 'Max 100 characters')
+  .refine((v) => !/\d/.test(v), 'Name cannot contain numbers');
+
 export const userCreateSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required').max(100, 'Max 100 characters'),
+  name: personNameSchema,
   email: z.string().trim().email('Enter a valid email').max(120, 'Max 120 characters'),
   password: z
     .string()
@@ -17,7 +24,7 @@ export const userCreateSchema = z.object({
 });
 
 export const userUpdateSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required').max(100, 'Max 100 characters'),
+  name: personNameSchema,
   role: z.enum(USER_ROLES),
   is_active: z.boolean(),
 });

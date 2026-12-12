@@ -16,7 +16,13 @@ export const areaSchema = z.object({
     .trim()
     .regex(HEX_COLOR_REGEX, 'Colour hex must be in format #RRGGBB'),
   landmark: z.string().trim().max(200, 'Max 200 characters').optional().or(z.literal('')),
-  animal_lover_name: z.string().trim().max(100, 'Max 100 characters').optional().or(z.literal('')),
+  animal_lover_name: z
+    .string()
+    .trim()
+    .max(100, 'Max 100 characters')
+    .refine((v) => !v || !/\d/.test(v), 'Name cannot contain numbers')
+    .optional()
+    .or(z.literal('')),
   animal_lover_phone: z.string().trim().max(20, 'Max 20 characters').optional().or(z.literal('')),
   is_active: z.boolean().optional(),
 });

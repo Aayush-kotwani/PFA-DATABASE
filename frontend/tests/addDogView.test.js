@@ -72,7 +72,11 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     expect(validateDogStep(3, { sex: '', status: 'registered' }).success).toBe(false);
     expect(validateDogStep(3, { sex: 'invalid', status: 'registered' }).success).toBe(false);
     expect(validateDogStep(3, { sex: 'female', weight_kg: 155, status: 'registered' }).success).toBe(false);
+    expect(validateDogStep(3, { dog_name: 'Sheru1', sex: 'female', status: 'registered' }).success).toBe(false);
     expect(validateDogStep(3, { dog_name: 'Sheru', sex: 'female', weight_kg: 14.5, status: 'registered' }).success).toBe(true);
+    expect(validateDogStep(4, { guardian_name: 'Ramesh2', guardian_phone: '' }).success).toBe(false);
+    expect(validateDogStep(4, { guardian_name: 'Ramesh', guardian_phone: '12345' }).success).toBe(false);
+    expect(validateDogStep(4, { guardian_name: 'Ramesh', guardian_phone: '9811100000' }).success).toBe(true);
   });
 
   it('useDogDraft saves/restores draft with timestamp and clears on clearDraft or logout()', () => {
@@ -196,7 +200,8 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     await wrapper.find('[data-testid="dog-name-input"]').setValue('Sheru');
     await wrapper.find('[data-testid="sex-btn-unknown"]').trigger('click');
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click'); // -> 4
-    await wrapper.find('[data-testid="step4-phone-input"]').setValue('+91-98111-00000');
+    expect(wrapper.find('[data-testid="phone-prefix-91"]').text()).toBe('+91');
+    await wrapper.find('[data-testid="step4-phone-input"]').setValue('9811100000');
     await wrapper.find('[data-testid="wizard-next-btn"]').trigger('click'); // -> 5
 
     // Save: dog succeeds, first photo upload fails
@@ -207,6 +212,7 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     expect(createSpy.mock.calls[0][0].dog_name).toBe('Sheru');
     expect(createSpy.mock.calls[0][0].landmark).toBe('Near Main Gate');
     expect(createSpy.mock.calls[0][0].sex).toBe('unknown');
+    expect(createSpy.mock.calls[0][0].guardian_phone).toBe('9811100000');
     expect(uploadSpy).toHaveBeenCalledTimes(1);
     expect(localStorage.getItem(ADD_DOG_DRAFT_KEY)).toBeNull();
     expect(wrapper.find('[data-testid="photo-retry-card"]').exists()).toBe(true);
@@ -219,6 +225,7 @@ describe('P5 Add Dog Schema, Composables & Wizard', () => {
     expect(createSpy.mock.calls[0][0].dog_name).toBe('Sheru');
     expect(createSpy.mock.calls[0][0].landmark).toBe('Near Main Gate');
     expect(createSpy.mock.calls[0][0].sex).toBe('unknown');
+    expect(createSpy.mock.calls[0][0].guardian_phone).toBe('9811100000');
     expect(uploadSpy).toHaveBeenCalledTimes(2);
     expect(wrapper.find('[data-testid="dog-saved-success"]').exists()).toBe(true);
     expect(wrapper.find('[data-testid="saved-dog-code"]').text()).toBe('ZAL-077');

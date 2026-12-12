@@ -27,8 +27,9 @@ test('volunteer creates dog with guardian_phone, sees dog_code, and never sees g
   await page.getByTestId('sex-btn-female').click();
   await page.getByTestId('wizard-next-btn').click();
 
-  // Step 4: Guardian Phone entered by volunteer
-  await page.getByTestId('step4-phone-input').fill('+91 90000 12345');
+  // Step 4: Guardian Phone entered by volunteer (fixed +91 prefix, 10 digits only)
+  await expect(page.getByTestId('phone-prefix-91')).toHaveText('+91');
+  await page.getByTestId('step4-phone-input').fill('9000012345');
   await page.getByTestId('wizard-next-btn').click();
 
   // Step 5: Save
@@ -38,11 +39,11 @@ test('volunteer creates dog with guardian_phone, sees dog_code, and never sees g
   // Volunteer checks /dogs and /dogs/13 — guardian_phone must NEVER be visible
   await page.goto('/dogs');
   await expect(page.getByText('ZAL-013').locator('visible=true').first()).toBeVisible();
-  await expect(page.getByText('+91 90000 12345')).toHaveCount(0);
+  await expect(page.getByText('9000012345')).toHaveCount(0);
 
   await page.goto('/dogs/13');
   await expect(page.getByTestId('dog-profile-hero')).toContainText('ZAL-013');
-  await expect(page.getByText('+91 90000 12345')).toHaveCount(0);
+  await expect(page.getByText('9000012345')).toHaveCount(0);
 
   // Switch to Admin session: guardian_phone IS visible on /dogs and /dogs/11
   api.setRole('admin');

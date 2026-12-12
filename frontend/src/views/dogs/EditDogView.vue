@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useQuery, useQueryClient } from '@tanstack/vue-query';
 import { MapPin, ExternalLink } from 'lucide-vue-next';
 import { getDog, updateDog } from '@/api/dogs';
-import { buildDogUpdatePayload, validateDogUpdate } from '@/forms/dogSchema';
+import { buildDogUpdatePayload, normalizePhone10Digits, validateDogUpdate } from '@/forms/dogSchema';
 import { usePermissions } from '@/composables/usePermissions';
 import { useGeolocation } from '@/composables/useGeolocation';
 import { useUiStore } from '@/stores/ui';
@@ -69,6 +69,8 @@ watch(
     for (const key of Object.keys(form)) {
       if (key === 'ear_notch_done' || key === 'is_pregnant') {
         form[key] = Boolean(val[key]);
+      } else if (key === 'guardian_phone') {
+        form[key] = val[key] ? normalizePhone10Digits(val[key]) : '';
       } else {
         form[key] = val[key] ?? '';
       }
@@ -90,6 +92,14 @@ function updateField(key, value) {
     delete next[key];
     fieldErrors.value = next;
   }
+}
+
+function onPhoneInput(e) {
+  const digits = normalizePhone10Digits(e.target.value);
+  if (e.target.value !== digits) {
+    e.target.value = digits;
+  }
+  updateField('guardian_phone', digits);
 }
 
 async function handleLocate() {
@@ -312,21 +322,60 @@ async function handleSubmit() {
                 <label for="edit-guardian-name" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
                   {{ t('addDog.guardianName') }}
                 </label>
-                <input id="edit-guardian-name" :value="form.guardian_name" type="text" maxlength="100" class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]" @input="updateField('guardian_name', $event.target.value)" />
+                <input
+                  id="edit-guardian-name"
+                  :value="form.guardian_name"
+                  type="text"
+                  maxlength="100"
+                  :aria-invalid="Boolean(fieldErrors.guardian_name)"
+                  :aria-describedby="fieldErrors.guardian_name ? 'err-edit-guardian-name' : undefined"
+                  class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                  @input="updateField('guardian_name', $event.target.value)"
+                />
+                <p
+                  v-if="fieldErrors.guardian_name"
+                  id="err-edit-guardian-name"
+                  role="alert"
+                  class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+                >
+                  {{ fieldErrors.guardian_name }}
+                </p>
               </div>
               <div v-if="canViewGuardianPhone">
                 <label for="edit-guardian-phone" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
                   {{ t('addDog.guardianPhone') }}
                 </label>
-                <input
-                  id="edit-guardian-phone"
-                  data-testid="edit-guardian-phone"
-                  :value="form.guardian_phone"
-                  type="tel"
-                  maxlength="20"
-                  class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
-                  @input="updateField('guardian_phone', $event.target.value)"
-                />
+                <div
+                  class="flex items-stretch rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]"
+                >
+                  <span
+                    data-testid="edit-phone-prefix-91"
+                    class="inline-flex items-center px-3 bg-[var(--color-surface-subtle)] border-r border-[var(--color-border)] text-sm lg:text-base font-semibold text-[var(--color-text-secondary)] select-none shrink-0"
+                    aria-hidden="true"
+                  >
+                    +91
+                  </span>
+                  <input
+                    id="edit-guardian-phone"
+                    data-testid="edit-guardian-phone"
+                    :value="form.guardian_phone"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    :aria-invalid="Boolean(fieldErrors.guardian_phone)"
+                    :aria-describedby="fieldErrors.guardian_phone ? 'err-edit-guardian-phone' : undefined"
+                    class="w-full min-h-[48px] px-3 bg-transparent border-0 outline-none text-base lg:text-[17px] text-[var(--color-text-primary)] tabular-nums"
+                    @input="onPhoneInput"
+                  />
+                </div>
+                <p
+                  v-if="fieldErrors.guardian_phone"
+                  id="err-edit-guardian-phone"
+                  role="alert"
+                  class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+                >
+                  {{ fieldErrors.guardian_phone }}
+                </p>
               </div>
             </div>
           </AppCard>
