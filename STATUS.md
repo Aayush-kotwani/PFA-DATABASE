@@ -1,12 +1,10 @@
 # Project Execution Status
 
 - **Current Branch**: `backend-tweaks`
-- **Current Step**: Pre-Frontend Backend Tweaks & Dev Seeding (Completed; awaiting PASS before committing)
+- **Current Step**: `BT2` — Dashboard Stats Additions (Ready for review; awaiting PASS before ticking and committing)
 - **Steps Completed**:
-  - Phase A (A1–A6), Phase B (B1–B10), Security Hardening (`SEC-01`–`SEC-15`), and Deployment Prep (`D1`–`D5`) merged into `main`.
-  - Added `ENABLE_PUBLIC_ENDPOINT` flag (default `false`: 404 on `/api/public/dogs/<token>` and staff-only `<PUBLIC_BASE_URL>/dogs/<id>` QR URLs).
-  - Updated `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` default to `480` (8 hours).
-  - Re-exported `backend/openapi.json`, updated `test_public_endpoint.py`, and confirmed `42 passed` in `pytest`.
-  - Created & ran idempotent `backend/scripts/seed_dev_data.py` against `pfa-dog-sterilization-db` (12 `TEST-` dogs, 10 cases, 12 vaccinations, 4 WebP photos).
-- **Next Step**: Merge `backend-tweaks` into `main`, redeploy Render, and begin Vue 3 Frontend (Phase C).
+  - Phase A (A1–A6), Phase B (B1–B10), Security Hardening (`SEC-01`–`SEC-15`), Deployment Prep (`D1`–`D5`), and `BT1` merged into `main`.
+  - `BT2` (awaiting PASS): Added `sterilized_last_month`, `monthly_sterilizations` (6 months oldest-to-current), and `recovery_attention` (recovering dogs > 3 days post-surgery with `drop_date is None`, max 20, zero PII) to `GET /api/dashboard/stats`, regenerated `backend/openapi.json`, and added `backend/tests/test_dashboard.py` (`46 passed` in `pytest`).
+- **Next Step**: Merge `backend-tweaks` into `main` (and into `frontend`) after `BT2` PASS, then continue frontend `P3b` (Dashboard).
 - **Known Issues**: None
+- **Notes**: Uncommitted `P3a` frontend work is safely stashed on `frontend` (`WIP P3a awaiting PASS`).

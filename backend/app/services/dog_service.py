@@ -35,6 +35,7 @@ def list_dogs(filters: dict[str, Any]) -> dict[str, Any]:
         query = query.filter(
             or_(
                 Dog.dog_code.ilike(term, escape="\\"),
+                Dog.dog_name.ilike(term, escape="\\"),
                 Dog.guardian_name.ilike(term, escape="\\"),
                 Dog.landmark.ilike(term, escape="\\"),
             )
@@ -89,9 +90,10 @@ def create_dog(data: dict[str, Any], actor: User) -> Dog:
 
         dog = Dog(
             dog_code=dog_code,
+            dog_name=data.get("dog_name"),
             public_token=secrets.token_urlsafe(32),
             area_id=area.id,
-            sex=data.get("sex", "unknown"),
+            sex=data["sex"],
             approx_age=data.get("approx_age"),
             age_group=data.get("age_group"),
             coat_description=data.get("coat_description"),
@@ -145,7 +147,7 @@ def update_dog(dog_id: int, data: dict[str, Any], actor: User) -> Dog:
     dog = get_dog(dog_id)
 
     editable_fields = [
-        "sex", "approx_age", "age_group", "coat_description", "weight_kg",
+        "dog_name", "sex", "approx_age", "age_group", "coat_description", "weight_kg",
         "body_condition", "is_pregnant", "temperament", "guardian_name",
         "capture_address", "landmark", "latitude", "longitude",
         "ear_notch_done", "status", "medical_conditions", "medical_history",

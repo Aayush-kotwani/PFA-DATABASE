@@ -68,7 +68,11 @@ def test_photo_upload_processing_primary_and_soft_delete(app, client):
     storage_keys: list[str] = []
 
     try:
-        dog_res = client.post("/api/dogs", json={"area_id": area_id, "sex": "female"}, headers=vol_headers)
+        dog_res = client.post(
+            "/api/dogs",
+            json={"area_id": area_id, "sex": "female", "landmark": "Photo Test Gate"},
+            headers=vol_headers,
+        )
         assert dog_res.status_code == 201
         dog_id = dog_res.get_json()["id"]
 

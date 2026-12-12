@@ -8,7 +8,7 @@ def test_volunteer_forbidden_and_admin_allowed_on_admin_routes(
     # Create a dog as volunteer so DELETE /api/dogs/<id> has a real target
     dog_res = client.post(
         "/api/dogs",
-        json={"area_id": sample_area.id, "sex": "male"},
+        json={"area_id": sample_area.id, "sex": "male", "landmark": "Role Test Gate"},
         headers=volunteer_headers,
     )
     assert dog_res.status_code == 201

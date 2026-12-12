@@ -55,7 +55,7 @@ def build_excel_export() -> bytes:
         .all()
     )
     dog_headers = [
-        "ID", "Dog Code", "Area Name", "Area Code", "Sex", "Approx Age",
+        "ID", "Dog Code", "Dog Name", "Area Name", "Area Code", "Sex", "Approx Age",
         "Age Group", "Coat Description", "Weight (kg)", "Body Condition",
         "Is Pregnant", "Temperament", "Guardian Name", "Guardian Phone",
         "Capture Address", "Landmark", "Latitude", "Longitude", "Maps URL",
@@ -64,7 +64,7 @@ def build_excel_export() -> bytes:
     ]
     dog_rows = [
         [
-            d.id, d.dog_code, d.area.name, d.area.short_code, d.sex,
+            d.id, d.dog_code, d.dog_name, d.area.name, d.area.short_code, d.sex,
             d.approx_age, d.age_group, d.coat_description, d.weight_kg,
             d.body_condition, d.is_pregnant, d.temperament, d.guardian_name,
             d.guardian_phone, d.capture_address, d.landmark, d.latitude,
@@ -85,7 +85,7 @@ def build_excel_export() -> bytes:
         .all()
     )
     case_headers = [
-        "ID", "Dog Code", "Pickup Date", "Pickup Location", "Picked By",
+        "ID", "Dog Code", "Pickup Date", "Pickup Location", "Picked By", "Case Issue",
         "Surgery Date", "Procedure", "Surgeon Name", "Surgery Outcome",
         "Complication Type", "Recovery Days", "Pre-Op Notes", "Post-Op Notes",
         "Prescription Details", "Complications", "Drop Date", "Drop Location",
@@ -94,7 +94,7 @@ def build_excel_export() -> bytes:
     case_rows = [
         [
             c.id, c.dog.dog_code, c.pickup_date, c.pickup_location, c.picked_by,
-            c.surgery_date, c.procedure, c.surgeon_name, c.surgery_outcome,
+            c.case_issue, c.surgery_date, c.procedure, c.surgeon_name, c.surgery_outcome,
             c.complication_type, c.recovery_days, c.pre_op_notes, c.post_op_notes,
             c.prescription_details, c.complications, c.drop_date, c.drop_location,
             c.released_same_spot, c.created_at,

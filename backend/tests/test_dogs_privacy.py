@@ -14,6 +14,7 @@ def test_guardian_phone_role_isolation_and_analytics_privacy(
             "guardian_name": "Sunita Devi",
             "guardian_phone": "+91-98765-11111",
             "capture_address": "22 Temple Road",
+            "landmark": "Near Temple Road",
             "latitude": 19.076,
             "longitude": 72.8777,
         },

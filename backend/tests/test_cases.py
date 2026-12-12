@@ -41,7 +41,11 @@ def test_case_pickup_to_drop_flow_and_permissions(app, client):
     case_id = None
     try:
         # Create a dog for testing cases
-        dog_res = client.post("/api/dogs", json={"area_id": area_id, "sex": "female"}, headers=vol_headers)
+        dog_res = client.post(
+            "/api/dogs",
+            json={"area_id": area_id, "sex": "female", "landmark": "Clock Tower Gate"},
+            headers=vol_headers,
+        )
         assert dog_res.status_code == 201
         dog_id = dog_res.get_json()["id"]
 
@@ -52,6 +56,7 @@ def test_case_pickup_to_drop_flow_and_permissions(app, client):
                 "pickup_date": "2026-11-20",
                 "pickup_location": "Clock Tower Gate",
                 "picked_by": "NGO Volunteer",
+                "case_issue": "Routine ABC sterilization pickup",
             },
             headers=vol_headers,
         )
@@ -60,6 +65,7 @@ def test_case_pickup_to_drop_flow_and_permissions(app, client):
         case_id = case_data["id"]
         assert case_data["dog_id"] == dog_id
         assert case_data["pickup_date"] == "2026-11-20"
+        assert case_data["case_issue"] == "Routine ABC sterilization pickup"
         # B5-01: dog status auto-advances to picked_up
         assert client.get(f"/api/dogs/{dog_id}", headers=vol_headers).get_json()["status"] == "picked_up"
 

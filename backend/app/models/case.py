@@ -25,6 +25,7 @@ class Case(db.Model, TimestampMixin, SoftDeleteMixin):
     pickup_date = db.Column(Date, nullable=False, index=True)
     pickup_location = db.Column(String(200), nullable=True)
     picked_by = db.Column(String(100), nullable=True)
+    case_issue = db.Column(Text, nullable=True)
 
     surgery_date = db.Column(Date, nullable=True, index=True)
     procedure = db.Column(String(100), nullable=True)

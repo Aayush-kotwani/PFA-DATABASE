@@ -456,6 +456,12 @@
       "CaseCreateInSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "maxLength": 100,
             "type": [
@@ -619,6 +625,12 @@
       "CaseOutSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "type": [
               "string",
@@ -765,6 +777,12 @@
       "CaseOutSchema1": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "type": [
               "string",
@@ -911,6 +929,12 @@
       "CaseUpdateInSchema": {
         "additionalProperties": false,
         "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "complication_type": {
             "maxLength": 100,
             "type": [
@@ -1059,6 +1083,22 @@
             },
             "type": "object"
           },
+          "monthly_sterilizations": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlySterilizationSchema"
+            },
+            "type": "array"
+          },
+          "recovery_attention": {
+            "items": {
+              "$ref": "#/components/schemas/RecoveryAttentionItemSchema"
+            },
+            "type": "array"
+          },
+          "sterilized_last_month": {
+            "example": 10,
+            "type": "integer"
+          },
           "sterilized_this_month": {
             "example": 14,
             "type": "integer"
@@ -1074,6 +1114,9 @@
         "required": [
           "by_area",
           "by_status",
+          "monthly_sterilizations",
+          "recovery_attention",
+          "sterilized_last_month",
           "sterilized_this_month",
           "total_dogs",
           "vaccinations_due"
@@ -1165,6 +1208,13 @@
               "null"
             ]
           },
+          "dog_name": {
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "default": false,
             "type": "boolean"
@@ -1191,10 +1241,8 @@
           },
           "landmark": {
             "maxLength": 200,
-            "type": [
-              "string",
-              "null"
-            ]
+            "minLength": 1,
+            "type": "string"
           },
           "latitude": {
             "maximum": 90.0,
@@ -1225,7 +1273,6 @@
             ]
           },
           "sex": {
-            "default": "unknown",
             "enum": [
               "male",
               "female",
@@ -1262,7 +1309,9 @@
           }
         },
         "required": [
-          "area_id"
+          "area_id",
+          "landmark",
+          "sex"
         ],
         "type": "object"
       },
@@ -1364,6 +1413,13 @@
           "dog_code": {
             "example": "CTR-0001",
             "type": "string"
+          },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "ear_notch_done": {
             "example": false,
@@ -1541,6 +1597,13 @@
             "example": "CTR-0001",
             "type": "string"
           },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "example": false,
             "type": "boolean"
@@ -1709,6 +1772,13 @@
               "null"
             ]
           },
+          "dog_name": {
+            "maxLength": 100,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ear_notch_done": {
             "type": "boolean"
           },
@@ -1734,10 +1804,8 @@
           },
           "landmark": {
             "maxLength": 200,
-            "type": [
-              "string",
-              "null"
-            ]
+            "minLength": 1,
+            "type": "string"
           },
           "latitude": {
             "maximum": 90.0,
@@ -1976,6 +2044,29 @@
         ],
         "type": "object"
       },
+      "MonthlySterilizationSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "example": 12,
+            "type": "integer"
+          },
+          "label": {
+            "example": "Nov",
+            "type": "string"
+          },
+          "month": {
+            "example": "2026-11",
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "label",
+          "month"
+        ],
+        "type": "object"
+      },
       "PhotoListOutSchema": {
         "additionalProperties": false,
         "properties": {
@@ -2184,9 +2275,66 @@
         ],
         "type": "object"
       },
+      "PublicCaseSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "case_issue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drop_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pickup_date": {
+            "format": "date",
+            "type": "string"
+          },
+          "procedure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surgery_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surgery_outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pickup_date"
+        ],
+        "type": "object"
+      },
       "PublicDogOutSchema": {
         "additionalProperties": false,
         "properties": {
+          "age_group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "approx_age": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "area_color_hex": {
             "example": "#0D9488",
             "type": "string"
@@ -2199,18 +2347,106 @@
             "example": "Central Zone - Ward 1",
             "type": "string"
           },
+          "body_condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capture_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/PublicCaseSchema"
+            },
+            "type": "array"
+          },
+          "coat_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "dog_code": {
             "example": "CTR-0001",
             "type": "string"
           },
+          "dog_name": {
+            "example": "Sheru",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ear_notch_done": {
+            "type": "boolean"
+          },
+          "guardian_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guardian_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_pregnant": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "landmark": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "latest_vaccination": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/PublicVaccinationSchema"
+                "$ref": "#/components/schemas/PublicLatestVaccinationSchema"
               },
               {
                 "type": "null"
               }
+            ]
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maps_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "medical_conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "medical_history": {
+            "type": [
+              "string",
+              "null"
             ]
           },
           "ngo_contact": {
@@ -2223,22 +2459,52 @@
               "null"
             ]
           },
+          "sex": {
+            "type": "string"
+          },
+          "status": {
+            "example": "released",
+            "type": "string"
+          },
           "sterilized": {
             "example": true,
             "type": "boolean"
+          },
+          "temperament": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vaccinations": {
+            "items": {
+              "$ref": "#/components/schemas/PublicVaccinationSchema"
+            },
+            "type": "array"
+          },
+          "weight_kg": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "required": [
           "area_color_hex",
           "area_color_name",
           "area_name",
+          "cases",
           "dog_code",
+          "ear_notch_done",
           "ngo_contact",
-          "sterilized"
+          "sex",
+          "status",
+          "sterilized",
+          "vaccinations"
         ],
         "type": "object"
       },
-      "PublicVaccinationSchema": {
+      "PublicLatestVaccinationSchema": {
         "additionalProperties": false,
         "properties": {
           "date_given": {
@@ -2254,6 +2520,75 @@
         "required": [
           "date_given",
           "vaccine_name"
+        ],
+        "type": "object"
+      },
+      "PublicVaccinationSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "date_given": {
+            "example": "2026-11-20",
+            "format": "date",
+            "type": "string"
+          },
+          "next_due_date": {
+            "format": "date",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vaccine_name": {
+            "example": "Anti-Rabies",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_given",
+          "vaccine_name"
+        ],
+        "type": "object"
+      },
+      "RecoveryAttentionItemSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "area_color_hex": {
+            "example": "#0D9488",
+            "type": "string"
+          },
+          "area_id": {
+            "example": 1,
+            "type": "integer"
+          },
+          "area_name": {
+            "example": "Central Zone - Ward 1",
+            "type": "string"
+          },
+          "days_in_recovery": {
+            "example": 5,
+            "type": "integer"
+          },
+          "dog_code": {
+            "example": "CTR-001",
+            "type": "string"
+          },
+          "dog_id": {
+            "example": 10,
+            "type": "integer"
+          },
+          "surgery_date": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "area_color_hex",
+          "area_id",
+          "area_name",
+          "days_in_recovery",
+          "dog_code",
+          "dog_id",
+          "surgery_date"
         ],
         "type": "object"
       },
@@ -3606,7 +3941,7 @@
             }
           },
           {
-            "description": "Search dog_code, guardian_name, or landmark",
+            "description": "Search dog_code, dog_name, guardian_name, or landmark",
             "in": "query",
             "name": "search",
             "required": false,
@@ -5569,11 +5904,6 @@
       }
     }
   },
-  "servers": [
-    {
-      "url": "http://localhost/"
-    }
-  ],
   "tags": [
     {
       "name": "Health"

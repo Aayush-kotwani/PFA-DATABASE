@@ -46,6 +46,7 @@ class DogOutSchema(Schema):
 
     id = Integer(required=True, metadata={"example": 1})
     dog_code = String(required=True, metadata={"example": "CTR-0001"})
+    dog_name = String(allow_none=True, metadata={"example": "Sheru"})
     public_token = String(required=True)
     area_id = Integer(required=True, metadata={"example": 1})
     area = Nested(DogAreaSummarySchema, required=True)
@@ -98,7 +99,7 @@ class DogListQuerySchema(PaginationQuerySchema):
 
     search = String(
         required=False,
-        metadata={"description": "Search dog_code, guardian_name, or landmark"},
+        metadata={"description": "Search dog_code, dog_name, guardian_name, or landmark"},
     )
     area_id = Integer(required=False, metadata={"description": "Filter by area ID"})
     status = String(
@@ -134,7 +135,8 @@ class DogCreateInSchema(Schema):
     """Payload schema for registering a new dog."""
 
     area_id = Integer(required=True, metadata={"example": 1})
-    sex = String(load_default="unknown", validate=OneOf(DOG_SEXES))
+    dog_name = String(required=False, allow_none=True, validate=Length(max=100))
+    sex = String(required=True, validate=OneOf(DOG_SEXES))
     approx_age = String(required=False, allow_none=True, validate=Length(max=30))
     age_group = String(required=False, allow_none=True, validate=OneOf(DOG_AGE_GROUPS))
     coat_description = String(required=False, allow_none=True, validate=Length(max=200))
@@ -147,7 +149,7 @@ class DogCreateInSchema(Schema):
     guardian_phone = String(required=False, allow_none=True, validate=Length(max=20))
 
     capture_address = String(required=False, allow_none=True)
-    landmark = String(required=False, allow_none=True, validate=Length(max=200))
+    landmark = String(required=True, validate=Length(min=1, max=200))
     latitude = Float(required=False, allow_none=True, validate=Range(min=-90, max=90))
     longitude = Float(required=False, allow_none=True, validate=Range(min=-180, max=180))
 
@@ -160,6 +162,7 @@ class DogCreateInSchema(Schema):
 class DogUpdateInSchema(Schema):
     """Payload schema for updating an existing dog."""
 
+    dog_name = String(required=False, allow_none=True, validate=Length(max=100))
     sex = String(required=False, validate=OneOf(DOG_SEXES))
     approx_age = String(required=False, allow_none=True, validate=Length(max=30))
     age_group = String(required=False, allow_none=True, validate=OneOf(DOG_AGE_GROUPS))
@@ -174,7 +177,7 @@ class DogUpdateInSchema(Schema):
     guardian_phone = String(required=False, allow_none=True, validate=Length(max=20))
 
     capture_address = String(required=False, allow_none=True)
-    landmark = String(required=False, allow_none=True, validate=Length(max=200))
+    landmark = String(required=False, validate=Length(min=1, max=200))
     latitude = Float(required=False, allow_none=True, validate=Range(min=-90, max=90))
     longitude = Float(required=False, allow_none=True, validate=Range(min=-180, max=180))
 
