@@ -216,7 +216,8 @@ pfa new db app/
   - *Note*: Verify contrast for all theme and preset combinations and respect `prefers-reduced-motion`.
 - [x] **BT4** *(after P16)*: Add optional `dog_name` (`VARCHAR(100)`, searchable & exported) to `dogs`, add optional `case_issue` (`TEXT`, what the issue with the dog was) to `cases` (model/migration/schemas/services/OpenAPI/exports), and make `landmark` and `sex` (with `'unknown'` as an explicit choice, no silent default) mandatory alongside `area_id` across backend + frontend.
 - [x] **P17**: Security & E2E Tests — frontend security audit (no `v-html`, CSP, logout cleanup), full Vitest suite, Playwright E2E tests (login, add dog, add case, vaccination, role restrictions).
-- [ ] **P18**: Deploy & Final Verification — Cloudflare Pages production deploy, Render `CORS_ORIGINS` & `PUBLIC_BASE_URL` wiring, verify `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` (480) & `ENABLE_PUBLIC_ENDPOINT=false` in Render production, and scan test of a real printed QR code.
+- [ ] **P18**: Deploy & Final Verification — Cloudflare Pages production deploy (`https://pfa-dog-sterilization.pages.dev`), Render `CORS_ORIGINS` & `PUBLIC_BASE_URL` wiring (`https://pfa-dog-sterilization-api.onrender.com`), verify `JWT_ACCESS_TOKEN_EXPIRES_MINUTES` (480) & `ENABLE_PUBLIC_ENDPOINT=false` in Render production, and scan test of a real printed QR code.
+  - *P18 Live Notes (awaiting PASS)*: Live HTTPS smoke (`1280px` & `390px`), deep-link refresh (`/login`, `/dogs`, `/dogs/1` -> `200 OK`), CSP/`_headers`, `/api/health` (`200 OK`), `/docs` (`404`), and CORS preflight (`Access-Control-Allow-Origin: https://pfa-dog-sterilization.pages.dev`, `Access-Control-Expose-Headers: Retry-After`) verified. Ready to merge `frontend` -> `main` after P18 `PASS`.
 
 ---
 
