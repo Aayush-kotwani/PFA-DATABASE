@@ -21,14 +21,14 @@ const { t } = useI18n();
     <table class="w-full border-collapse text-left text-base lg:text-[17px]">
       <thead>
         <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm lg:text-[15px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colDogCode') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colArea') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colVaccine') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colDateGiven') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colNextDue') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colStatus') }}</th>
-          <th class="py-5 px-6">{{ t('vaccinationsDue.colGivenBy') }}</th>
-          <th class="py-5 px-6 text-right">{{ t('vaccinationsDue.colActions') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colDogCode') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colArea') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colVaccine') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colDateGiven') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colNextDue') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colStatus') }}</th>
+          <th class="py-3 px-4">{{ t('vaccinationsDue.colGivenBy') }}</th>
+          <th class="py-3 px-4 text-right">{{ t('vaccinationsDue.colActions') }}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-[var(--color-border)]">
@@ -37,7 +37,7 @@ const { t } = useI18n();
           :key="item.id"
           class="hover:bg-[var(--color-surface-subtle)] transition-colors"
         >
-          <td class="py-5 px-6">
+          <td class="py-3 px-4">
             <RouterLink
               :to="`/dogs/${item.dog_id}?tab=vaccinations`"
               class="inline-flex items-center min-h-[44px] font-mono text-base font-semibold text-[var(--color-primary)] hover:underline"
@@ -45,25 +45,25 @@ const { t } = useI18n();
               {{ item.dog_code }}
             </RouterLink>
           </td>
-          <td class="py-5 px-6">
+          <td class="py-3 px-4">
             <AreaChip :name="item.area_name" :color-hex="item.area_color_hex" />
           </td>
-          <td class="py-5 px-6 font-medium text-[var(--color-text-primary)]">
+          <td class="py-3 px-4 font-medium text-[var(--color-text-primary)]">
             {{ item.vaccine_name }}
           </td>
-          <td class="py-5 px-6 tabular-nums text-[var(--color-text-secondary)]">
+          <td class="py-3 px-4 tabular-nums text-[var(--color-text-secondary)]">
             {{ item.date_given }}
           </td>
-          <td class="py-5 px-6 tabular-nums font-medium text-[var(--color-text-primary)]">
+          <td class="py-3 px-4 tabular-nums font-medium text-[var(--color-text-primary)]">
             {{ item.next_due_date }}
           </td>
-          <td class="py-5 px-6">
+          <td class="py-3 px-4">
             <DueStatusPill :days-until-due="item.days_until_due" />
           </td>
-          <td class="py-5 px-6 text-[var(--color-text-secondary)]">
+          <td class="py-3 px-4 text-[var(--color-text-secondary)]">
             {{ item.given_by || '—' }}
           </td>
-          <td class="py-5 px-6 text-right">
+          <td class="py-3 px-4 text-right">
             <AppButton
               variant="primary"
               class="min-h-[44px] px-4 text-sm"

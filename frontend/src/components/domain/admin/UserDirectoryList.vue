@@ -34,12 +34,12 @@ function formatDate(iso) {
       <table class="w-full border-collapse text-left text-base lg:text-[17px]">
         <thead>
           <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] text-sm lg:text-[15px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">
-            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colUser') }}</th>
-            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colEmail') }}</th>
-            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colRole') }}</th>
-            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colStatus') }}</th>
-            <th scope="col" class="px-6 py-5">{{ t('adminUsers.colCreated') }}</th>
-            <th v-if="canManage" scope="col" class="px-6 py-5 text-right">{{ t('adminUsers.colActions') }}</th>
+            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colUser') }}</th>
+            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colEmail') }}</th>
+            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colRole') }}</th>
+            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colStatus') }}</th>
+            <th scope="col" class="px-4 py-3">{{ t('adminUsers.colCreated') }}</th>
+            <th v-if="canManage" scope="col" class="px-4 py-3 text-right">{{ t('adminUsers.colActions') }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--color-border)]">
@@ -49,7 +49,7 @@ function formatDate(iso) {
             :data-testid="`user-row-${user.id}`"
             class="hover:bg-[var(--color-surface-subtle)] transition-colors"
           >
-            <td class="px-6 py-5">
+            <td class="px-4 py-3">
               <div class="flex items-center gap-3.5">
                 <span
                   class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--color-primary-tint)] text-sm font-bold text-[var(--color-primary-on-tint)]"
@@ -68,8 +68,8 @@ function formatDate(iso) {
                 </div>
               </div>
             </td>
-            <td class="px-6 py-5 text-[var(--color-text-secondary)]">{{ user.email }}</td>
-            <td class="px-6 py-5">
+            <td class="px-4 py-3 text-[var(--color-text-secondary)]">{{ user.email }}</td>
+            <td class="px-4 py-3">
               <span
                 class="inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold"
                 :class="
@@ -81,7 +81,7 @@ function formatDate(iso) {
                 {{ user.role === 'admin' ? t('adminUsers.roleAdmin') : t('adminUsers.roleVolunteer') }}
               </span>
             </td>
-            <td class="px-6 py-5">
+            <td class="px-4 py-3">
               <span
                 class="inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-semibold"
                 :class="
@@ -93,10 +93,10 @@ function formatDate(iso) {
                 {{ user.is_active ? t('adminUsers.activeBadge') : t('adminUsers.inactiveBadge') }}
               </span>
             </td>
-            <td class="px-6 py-5 text-sm lg:text-base text-[var(--color-text-muted)] tabular-nums">
+            <td class="px-4 py-3 text-sm lg:text-base text-[var(--color-text-muted)] tabular-nums">
               {{ formatDate(user.created_at) }}
             </td>
-            <td v-if="canManage" class="px-6 py-5">
+            <td v-if="canManage" class="px-4 py-3">
               <div class="flex items-center justify-end gap-2.5">
                 <button
                   type="button"
