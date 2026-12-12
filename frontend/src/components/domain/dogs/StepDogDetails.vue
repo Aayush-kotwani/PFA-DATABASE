@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
+import { AlertCircle } from 'lucide-vue-next';
 import {
   DOG_AGE_GROUPS,
   DOG_BODY_CONDITIONS,
@@ -40,17 +41,21 @@ function onSexChange(val) {
           :placeholder="t('addDog.dogNamePlaceholder')"
           :aria-invalid="Boolean(errors.dog_name)"
           :aria-describedby="errors.dog_name ? 'err-dog-name' : undefined"
-          class="w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]"
+          :class="[
+            'w-full min-h-[44px] md:min-h-[48px] px-3 rounded-lg border bg-[var(--color-surface)] text-sm md:text-base text-[var(--color-text-primary)]',
+            errors.dog_name ? 'border-2 border-[var(--color-danger-text)]' : 'border-[var(--color-border-control)]',
+          ]"
           @input="emit('update-field', 'dog_name', $event.target.value)"
         />
-        <p
+        <div
           v-if="errors.dog_name"
           id="err-dog-name"
           role="alert"
-          class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+          class="mt-2 flex items-center gap-2 rounded-xl border border-[var(--color-danger-text)]/40 bg-[var(--color-danger-bg)] px-3.5 py-2.5 text-sm lg:text-base font-semibold text-[var(--color-danger-text)] shadow-[var(--shadow-sm)]"
         >
-          {{ errors.dog_name }}
-        </p>
+          <AlertCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span>{{ errors.dog_name }}</span>
+        </div>
       </div>
 
       <div class="sm:col-span-2">

@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n';
-import { ShieldAlert } from 'lucide-vue-next';
+import { AlertCircle, ShieldAlert } from 'lucide-vue-next';
 import { normalizePhone10Digits } from '@/forms/dogSchema';
 
 defineProps({
@@ -43,17 +43,21 @@ function onPhoneInput(e) {
         :value="form.guardian_name"
         :aria-invalid="Boolean(errors.guardian_name)"
         :aria-describedby="errors.guardian_name ? 'err-guardian-name' : undefined"
-        class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+        :class="[
+          'w-full min-h-[48px] px-3 rounded-lg border bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]',
+          errors.guardian_name ? 'border-2 border-[var(--color-danger-text)]' : 'border-[var(--color-border-control)]',
+        ]"
         @input="emit('update-field', 'guardian_name', $event.target.value)"
       />
-      <p
+      <div
         v-if="errors.guardian_name"
         id="err-guardian-name"
         role="alert"
-        class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+        class="mt-2 flex items-center gap-2 rounded-xl border border-[var(--color-danger-text)]/40 bg-[var(--color-danger-bg)] px-3.5 py-2.5 text-sm lg:text-base font-semibold text-[var(--color-danger-text)] shadow-[var(--shadow-sm)]"
       >
-        {{ errors.guardian_name }}
-      </p>
+        <AlertCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span>{{ errors.guardian_name }}</span>
+      </div>
     </div>
 
     <div>
@@ -64,7 +68,10 @@ function onPhoneInput(e) {
         {{ t('addDog.guardianPhone') }}
       </label>
       <div
-        class="flex items-stretch rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]"
+        :class="[
+          'flex items-stretch rounded-lg border bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]',
+          errors.guardian_phone ? 'border-2 border-[var(--color-danger-text)]' : 'border-[var(--color-border-control)]',
+        ]"
       >
         <span
           data-testid="phone-prefix-91"
@@ -86,14 +93,15 @@ function onPhoneInput(e) {
           @input="onPhoneInput"
         />
       </div>
-      <p
+      <div
         v-if="errors.guardian_phone"
         id="err-guardian-phone"
         role="alert"
-        class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+        class="mt-2 flex items-center gap-2 rounded-xl border border-[var(--color-danger-text)]/40 bg-[var(--color-danger-bg)] px-3.5 py-2.5 text-sm lg:text-base font-semibold text-[var(--color-danger-text)] shadow-[var(--shadow-sm)]"
       >
-        {{ errors.guardian_phone }}
-      </p>
+        <AlertCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span>{{ errors.guardian_phone }}</span>
+      </div>
     </div>
   </div>
 </template>

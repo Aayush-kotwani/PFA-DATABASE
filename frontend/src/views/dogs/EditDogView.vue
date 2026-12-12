@@ -3,7 +3,7 @@ import { computed, nextTick, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useQuery, useQueryClient } from '@tanstack/vue-query';
-import { MapPin, ExternalLink } from 'lucide-vue-next';
+import { AlertCircle, MapPin, ExternalLink } from 'lucide-vue-next';
 import { getDog, updateDog } from '@/api/dogs';
 import { buildDogUpdatePayload, normalizePhone10Digits, validateDogUpdate } from '@/forms/dogSchema';
 import { usePermissions } from '@/composables/usePermissions';
@@ -329,24 +329,31 @@ async function handleSubmit() {
                   maxlength="100"
                   :aria-invalid="Boolean(fieldErrors.guardian_name)"
                   :aria-describedby="fieldErrors.guardian_name ? 'err-edit-guardian-name' : undefined"
-                  class="w-full min-h-[48px] px-3 rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]"
+                  :class="[
+                    'w-full min-h-[48px] px-3 rounded-lg border bg-[var(--color-surface)] text-base lg:text-[17px] text-[var(--color-text-primary)]',
+                    fieldErrors.guardian_name ? 'border-2 border-[var(--color-danger-text)]' : 'border-[var(--color-border-control)]',
+                  ]"
                   @input="updateField('guardian_name', $event.target.value)"
                 />
-                <p
+                <div
                   v-if="fieldErrors.guardian_name"
                   id="err-edit-guardian-name"
                   role="alert"
-                  class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+                  class="mt-2 flex items-center gap-2 rounded-xl border border-[var(--color-danger-text)]/40 bg-[var(--color-danger-bg)] px-3.5 py-2.5 text-sm lg:text-base font-semibold text-[var(--color-danger-text)] shadow-[var(--shadow-sm)]"
                 >
-                  {{ fieldErrors.guardian_name }}
-                </p>
+                  <AlertCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>{{ fieldErrors.guardian_name }}</span>
+                </div>
               </div>
               <div v-if="canViewGuardianPhone">
                 <label for="edit-guardian-phone" class="block text-sm lg:text-base font-semibold text-[var(--color-text-primary)] mb-1">
                   {{ t('addDog.guardianPhone') }}
                 </label>
                 <div
-                  class="flex items-stretch rounded-lg border border-[var(--color-border-control)] bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]"
+                  :class="[
+                    'flex items-stretch rounded-lg border bg-[var(--color-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--color-link)]',
+                    fieldErrors.guardian_phone ? 'border-2 border-[var(--color-danger-text)]' : 'border-[var(--color-border-control)]',
+                  ]"
                 >
                   <span
                     data-testid="edit-phone-prefix-91"
@@ -368,14 +375,15 @@ async function handleSubmit() {
                     @input="onPhoneInput"
                   />
                 </div>
-                <p
+                <div
                   v-if="fieldErrors.guardian_phone"
                   id="err-edit-guardian-phone"
                   role="alert"
-                  class="mt-1 mb-0 text-xs font-medium text-[var(--color-danger-text)]"
+                  class="mt-2 flex items-center gap-2 rounded-xl border border-[var(--color-danger-text)]/40 bg-[var(--color-danger-bg)] px-3.5 py-2.5 text-sm lg:text-base font-semibold text-[var(--color-danger-text)] shadow-[var(--shadow-sm)]"
                 >
-                  {{ fieldErrors.guardian_phone }}
-                </p>
+                  <AlertCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>{{ fieldErrors.guardian_phone }}</span>
+                </div>
               </div>
             </div>
           </AppCard>
